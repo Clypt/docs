@@ -54,12 +54,12 @@ An operator requesting `lookback=20` receives exactly 20 ticks of historical dat
 Every operator must declare exactly how much history it needs through `Input` objects:
 
 ```python
-graph.add_node("sma_20", SMA(span=20),
+graph.add_node("sma_20", SMA(input=close, period=20),
     inputs=[
         Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20)
     ])
 
-graph.add_node("signal", CrossoverAlpha(),
+graph.add_node("signal", MomentumAlpha(),
     inputs=[
         Input("sma_fast", "1m", lookback=2),   # Only 2 ticks of SMA history
         Input("sma_slow", "1m", lookback=2),   # Only 2 ticks of SMA history

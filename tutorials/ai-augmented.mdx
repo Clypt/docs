@@ -40,20 +40,18 @@ Build the base technical signal (same pattern as [First Strategy](/tutorials/fir
 
 ```python
 from clyptq.apps.trading.operators.indicator import SMA, RSI
-from clyptq.apps.trading.operators.signal import CrossoverAlpha, RSIAlpha
+from clyptq.apps.trading.operators.signal import RSIAlpha
 
 # SMA crossover
-graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-graph.add_node("sma_slow", SMA(span=50), inputs=[close])
+graph.add_node("sma_fast", SMA(input=close, period=10))
+graph.add_node("sma_slow", SMA(input=close, period=50))
 
-graph.add_node("crossover", CrossoverAlpha(),
-    inputs=[
-        Input("sma_fast", "1m", lookback=2),
-        Input("sma_slow", "1m", lookback=2),
-    ])
+graph.add_node("crossover", MomentumAlpha(
+    input=Input("sma_fast", "1m", lookback=2),
+))
 
 # RSI signal
-graph.add_node("rsi", RSI(period=14), inputs=[close])
+graph.add_node("rsi", RSI(input=close, period=14))
 graph.add_node("rsi_signal", RSIAlpha(input=close))
 ```
 
@@ -205,10 +203,9 @@ graph.add_node("intention", FuturesTargetPositionIntention(
 ### Backtest (technical signals only)
 
 ```python
-from datetime import datetime, timezone
+from datetime import datetime
 from clyptq.apps.trading.spec.unified import TradingSpec
-from clyptq.apps.trading.spec.data import TradingDataSpec
-from clyptq.apps.trading.spec.strategy import TradingStrategySpec
+from clyptq.apps.trading.spec.unified import TradingDataSpec, TradingStrategySpec
 from clyptq.apps.trading.spec.execution import TradingExecutionSpec, AccountSpec
 from clyptq.apps.trading.spec.observation.crypto import OHLCVSpec
 from clyptq.apps.trading.driver import TradingDriver
@@ -217,8 +214,8 @@ spec = TradingSpec(
     data=TradingDataSpec(
         symbol_source_map=symbol_source_map,
         observations=[OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m")],
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 6, 30, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1),
+        end=datetime(2024, 6, 30),
     ),
     strategy=TradingStrategySpec(graph=graph, output_nodes=["equity", "combined"]),
     execution=TradingExecutionSpec(
@@ -259,7 +256,7 @@ flowchart TB
     CLOSE --> sma50["SMA(50)"]
     CLOSE --> rsi14["RSI(14)"]
 
-    sma10 --> crossover["CrossoverAlpha"]
+    sma10 --> crossover["MomentumAlpha"]
     sma50 --> crossover
 
     rsi14 --> rsi_alpha["RSIAlpha"]

@@ -122,15 +122,15 @@ Strategies are DAGs (Directed Acyclic Graphs) of operators. The graph is statele
 ```python
 from clyptq.system.graph import StatefulGraph, Input
 from clyptq.apps.trading.operators.indicator import SMA
-from clyptq.apps.trading.operators.signal import CrossoverAlpha
+from clyptq.apps.trading.operators.signal.alpha.alpha_operator import AlphaOperator
 
 graph = StatefulGraph()
 
 close = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=50)
-graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-graph.add_node("sma_slow", SMA(span=50), inputs=[close])
+graph.add_node("sma_fast", SMA(input=close, period=10))
+graph.add_node("sma_slow", SMA(input=close, period=50))
 
-graph.add_node("signal", CrossoverAlpha(),
+graph.add_node("signal", AlphaOperator(formula="sma_fast - sma_slow"),
     inputs=[
         Input("sma_fast", "1m", lookback=2),
         Input("sma_slow", "1m", lookback=2),

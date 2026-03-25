@@ -130,7 +130,7 @@ def handle_data(context, data):
 **ClyptQ:**
 ```python
 # Research = Backtest = Live: same graph
-graph.add_node("sma", SMA(span=20),
+graph.add_node("sma", SMA(input=close, period=20),
     inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20)])
 # mode="backtest" → mode="live": done
 ```

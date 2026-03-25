@@ -180,10 +180,9 @@ graph.add_node("intention", FuturesTargetPositionIntention(
 ## Step 7: Run and Analyze
 
 ```python
-from datetime import datetime, timezone
+from datetime import datetime
 from clyptq.apps.trading.spec.unified import TradingSpec
-from clyptq.apps.trading.spec.data import TradingDataSpec
-from clyptq.apps.trading.spec.strategy import TradingStrategySpec
+from clyptq.apps.trading.spec.unified import TradingDataSpec, TradingStrategySpec
 from clyptq.apps.trading.spec.execution import TradingExecutionSpec, AccountSpec
 from clyptq.apps.trading.spec.observation.crypto import OHLCVSpec
 from clyptq.apps.trading.driver import TradingDriver
@@ -192,8 +191,8 @@ spec = TradingSpec(
     data=TradingDataSpec(
         symbol_source_map=symbol_source_map,
         observations=[OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m")],
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 12, 31, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1),
+        end=datetime(2024, 12, 31),
     ),
     strategy=TradingStrategySpec(
         graph=graph,

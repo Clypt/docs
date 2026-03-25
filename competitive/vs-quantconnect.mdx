@@ -40,8 +40,7 @@ There is a **translation step** between research and production. The data access
 ```python
 # Same code in research, backtest, and live
 graph = StatefulGraph()
-graph.add_node("sma", SMA(span=20),
-    inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20)])
+graph.add_node("sma", SMA(input=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20), period=20))
 
 spec = TradingSpec(
     strategy=TradingStrategySpec(graph=graph, initial_cash=10_000.0),
@@ -171,10 +170,10 @@ class MyAlgo(QCAlgorithm):
             self.SetHoldings("SPY", 0.5)  # Signal + sizing + order in one line
 
 # ClyptQ: composable graph
-graph.add_node("signal", MomentumAlpha(), inputs=[close])
-graph.add_node("weights", EqualWeight(), inputs=[signal])
-graph.add_node("risk", MaxExposure(ratio=0.5), inputs=[weights, equity])
-graph.add_node("intention", TargetPositionIntention(...), inputs=[risk, book_size])
+graph.add_node("signal", MomentumAlpha(input=Input("close", "1m", lookback=1)))
+graph.add_node("weights", EqualWeight(input=Input("signal", "1m", lookback=1)))
+graph.add_node("risk", MaxExposure(inputs=[Input("weights", "1m", lookback=1), Input("equity", "1m", lookback=1)], ratio=0.5))
+graph.add_node("intention", TargetPositionIntention(inputs=[Input("risk", "1m", lookback=1), Input("book_size", "1m", lookback=1)]))
 # Each concern is a separate, testable, reusable node
 ```
 

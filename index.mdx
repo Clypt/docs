@@ -49,8 +49,8 @@ for result in driver:
   <Step title="Build">
     ```python
     graph = StatefulGraph()
-    graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-    graph.add_node("sma_slow", SMA(span=50), inputs=[close])
+    graph.add_node("sma_fast", SMA(input=close, period=10))
+    graph.add_node("sma_slow", SMA(input=close, period=50))
     ```
   </Step>
 

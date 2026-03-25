@@ -50,10 +50,7 @@ graph = StatefulGraph()
 # This operator needs Binance futures close prices
 # with 20 ticks of history at 1-minute resolution
 sma = graph.add_node("sma_20",
-    SMA(span=20),
-    inputs=[
-        Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20)
-    ]
+    SMA(input=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20), period=20),
 )
 ```
 
@@ -128,8 +125,7 @@ gateio_close  = Input("FIELD:gateio:futures:ohlcv:close", "1m", lookback=20)
 
 # Spread calculation between exchanges
 spread = graph.add_node("spread",
-    PriceDifference(),
-    inputs=[binance_close, gateio_close]
+    PriceDifference(inputs=[binance_close, gateio_close]),
 )
 ```
 
@@ -140,7 +136,7 @@ Without the FIELD protocol, you'd need complex disambiguation logic. With FIELD,
 The FIELD protocol connects to the data layer through `SymbolSourceMap`, which defines which symbols exist on which exchanges:
 
 ```python
-from clyptq.apps.trading.spec import SymbolSourceMap
+from clyptq.apps.trading.spec.symbol_source_map import SymbolSourceMap
 
 symbol_map = SymbolSourceMap({
     "binance:futures": ["BTC/USDT", "ETH/USDT"],
@@ -265,8 +261,8 @@ graph = StatefulGraph()
 close = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=50)
 volume = Input("FIELD:binance:futures:ohlcv:volume", "1m", lookback=20)
 
-sma = graph.add_node("sma", SMA(span=50), inputs=[close])
-vol_filter = graph.add_node("vol_filter", VolumeFilter(min_volume=1_000_000), inputs=[volume])
+sma = graph.add_node("sma", SMA(input=close, period=50))
+vol_filter = graph.add_node("vol_filter", VolumeFilter(input=volume, min_volume=1_000_000))
 ```
 
 ### Pattern 2: Cross-Exchange Arbitrage
@@ -276,7 +272,7 @@ vol_filter = graph.add_node("vol_filter", VolumeFilter(min_volume=1_000_000), in
 binance_price = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1)
 gateio_price  = Input("FIELD:gateio:futures:ohlcv:close", "1m", lookback=1)
 
-spread = graph.add_node("spread", SpreadCalculator(), inputs=[binance_price, gateio_price])
+spread = graph.add_node("spread", SpreadCalculator(inputs=[binance_price, gateio_price]))
 ```
 
 ### Pattern 3: Multi-Timeframe
@@ -287,8 +283,7 @@ close_fast = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=10)
 close_slow = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=50)
 
 crossover = graph.add_node("crossover",
-    CrossoverAlpha(),
-    inputs=[close_fast, close_slow]
+    MomentumAlpha(input=close_fast),
 )
 ```
 

@@ -322,11 +322,11 @@ from clyptq.apps.trading.spec import (
 
 # 1. Build strategy graph
 graph = StatefulGraph()
-graph.add_node("sma_fast", SMA(span=10),
+graph.add_node("sma_fast", SMA(input=close, period=10),
     inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=10)])
-graph.add_node("sma_slow", SMA(span=50),
+graph.add_node("sma_slow", SMA(input=close, period=50),
     inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=50)])
-graph.add_node("signal", CrossoverAlpha(),
+graph.add_node("signal", MomentumAlpha(),
     inputs=[
         Input("sma_fast", "1m", lookback=2),
         Input("sma_slow", "1m", lookback=2),

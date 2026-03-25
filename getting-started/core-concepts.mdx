@@ -33,9 +33,9 @@ Strategies are **DAGs** (Directed Acyclic Graphs) of operators. You add nodes an
 
 ```python
 graph = StatefulGraph()
-graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-graph.add_node("sma_slow", SMA(span=50), inputs=[close])
-graph.add_node("signal", CrossoverAlpha(), inputs=[sma_fast, sma_slow])
+graph.add_node("sma_fast", SMA(input=close, period=10))
+graph.add_node("sma_slow", SMA(input=close, period=50))
+graph.add_node("signal", MomentumAlpha(input=Input("sma_fast", "1m", lookback=2)))
 ```
 
 Operators are **stateless** — they receive inputs, compute, and return output. The graph manages all state via circular buffers.

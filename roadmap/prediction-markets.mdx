@@ -20,17 +20,13 @@ Prediction markets are growing rapidly as a new asset class:
 
 ### Data Integration
 
-New `ObservationSpec` types for prediction market data:
+Prediction market data uses the existing `OHLCVSpec` — no separate spec needed:
 
 ```python
-# Planned API (subject to change)
-from clyptq.apps.trading.spec.observation.prediction import PredictionSpec
+from clyptq.apps.trading.spec.observation.crypto import OHLCVSpec
 
-prediction_data = PredictionSpec(
-    platform="polymarket",
-    categories=["politics", "crypto", "sports"],
-    timeframe="1m",
-)
+# Polymarket and Kalshi data flows through the standard OHLCV pipeline
+prediction_data = OHLCVSpec(exchange="kalshi", market_type="prediction", timeframe="1m")
 ```
 
 ### New Operators

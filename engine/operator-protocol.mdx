@@ -70,7 +70,7 @@ ClyptQ's operator system is designed for extension. **Inherit from `BaseOperator
 ### Basic Custom Operator
 
 ```python
-from clyptq.apps.trading.operators.base import BaseOperator, OperatorRole
+from clyptq.system.operator import BaseOperator, OperatorRole
 from clyptq.system.tagged_tensor import TaggedArray
 import numpy as np
 
@@ -105,12 +105,10 @@ class MyMomentumAlpha(BaseOperator):
 ```python
 graph = StatefulGraph()
 
-graph.add_node("my_alpha", MyMomentumAlpha(fast_period=5, slow_period=20),
-    inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20)])
+graph.add_node("my_alpha", MyMomentumAlpha(input=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20), fast_period=5, slow_period=20))
 
 # Use in downstream nodes
-graph.add_node("normalized", ZScore(),
-    inputs=[Input("my_alpha", "1m", lookback=100)])
+graph.add_node("normalized", ZScore(input=Input("my_alpha", "1m", lookback=100)))
 ```
 
 ### Custom Filter
@@ -183,12 +181,11 @@ EMA(t) = α × close(t) + (1 - α) × EMA(t-1)
 ClyptQ supports self-referencing by declaring the operator's own node name as an input:
 
 ```python
-graph.add_node("ema_12", EMA(span=12),
-    inputs=[
-        Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),  # Current price
-        Input("ema_12", "1m", lookback=1),  # Self-reference: own previous output
-    ]
-)
+graph.add_node("ema_12", EMA(
+    input=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),  # Current price
+    self_ref=Input("ema_12", "1m", lookback=1),  # Self-reference: own previous output
+    span=12,
+))
 ```
 
 ### How It Works
@@ -335,25 +332,27 @@ Because STATE flows back into the graph as input, strategies can create **closed
 #   ^                                                                    |
 #   +----------------------- Feedback loop via STATE -------------------+
 
-graph.add_node("signal", MomentumAlpha(), inputs=[close])
-graph.add_node("equity", EquityCalculator(), inputs=[state_inputs...])
-graph.add_node("drawdown", RollingDrawdown(),
-    inputs=[Input("equity", "1m", lookback=252)])
+graph.add_node("signal", MomentumAlpha(input=close))
+graph.add_node("equity", EquityCalculator(
+    cash=Input("STATE:binance:futures:cash", "1m", lookback=1),
+    positions=Input("STATE:binance:futures:pos_quantity", "1m", lookback=1),
+    prices=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
+    entry_prices=Input("STATE:binance:futures:pos_entry_price", "1m", lookback=1),
+))
+graph.add_node("drawdown", RollingDrawdown(input=Input("equity", "1m", lookback=252)))
 
 # Risk adjustment based on drawdown (feedback from execution state)
-graph.add_node("risk_scaled_signal", RiskAdjuster(),
-    inputs=[
-        Input("signal", "1m", lookback=1),
-        Input("drawdown", "1m", lookback=1),
-    ])
+graph.add_node("risk_scaled_signal", RiskAdjuster(inputs=[
+    Input("signal", "1m", lookback=1),
+    Input("drawdown", "1m", lookback=1),
+]))
 
-graph.add_node("intention", TargetPositionIntention(),
-    inputs=[
-        Input("risk_scaled_signal", "1m", lookback=1),
-        Input("book_size", "1m", lookback=1),
-        Input("STATE:binance:futures:pos_quantity", "1m", lookback=0),
-        Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=0),
-    ])
+graph.add_node("intention", TargetPositionIntention(inputs=[
+    Input("risk_scaled_signal", "1m", lookback=1),
+    Input("book_size", "1m", lookback=1),
+    Input("STATE:binance:futures:pos_quantity", "1m", lookback=0),
+    Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=0),
+]))
 ```
 
 **Feedback control examples:**

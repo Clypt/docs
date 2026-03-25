@@ -79,7 +79,7 @@ Coinbase does **not** support `4h`. It supports `2h` and `6h` instead. Check [Su
 The data spec defines what data to load and for what period:
 
 ```python
-from clyptq.apps.trading.spec.data import TradingDataSpec
+from clyptq.apps.trading.spec.unified import TradingDataSpec
 from clyptq.apps.trading.spec.symbol_source_map import SymbolSourceMap
 
 data = TradingDataSpec(
@@ -89,8 +89,8 @@ data = TradingDataSpec(
     observations=[
         OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m"),
     ],
-    start=datetime(2024, 1, 1, tzinfo=timezone.utc),   # Backtest only
-    end=datetime(2024, 12, 31, tzinfo=timezone.utc),    # Backtest only
+    start=datetime(2024, 1, 1),   # Backtest only
+    end=datetime(2024, 12, 31),    # Backtest only
 )
 ```
 

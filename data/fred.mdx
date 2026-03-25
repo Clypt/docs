@@ -134,7 +134,7 @@ rate_indicators = collector.get_available_symbols(category="interest_rate")
 ### In a TradingDataSpec
 
 ```python
-from clyptq.apps.trading.spec.observation.macro import MacroSpec
+from clyptq.apps.trading.spec.observation.alternative import MacroIndicatorSpec as MacroSpec
 
 macro = MacroSpec(
     indicators=["DFF", "T10Y2Y", "VIXCLS", "WALCL", "RRPONTSYD", "WTREGEN"],

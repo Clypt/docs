@@ -138,11 +138,11 @@ Signal generation, position sizing, and order management are mixed in `on_bar()`
 
 ```python
 # ClyptQ: composable operator graph
-graph.add_node("sma", SMA(span=20), inputs=[close])
-graph.add_node("signal", CrossoverAlpha(), inputs=[sma_fast, sma_slow])
-graph.add_node("weights", EqualWeight(), inputs=[signal])
-graph.add_node("risk", MaxExposure(ratio=0.5), inputs=[weights, equity])
-graph.add_node("intention", TargetPositionIntention(...), inputs=[risk, book_size])
+graph.add_node("sma", SMA(input=close, period=20))
+graph.add_node("signal", MomentumAlpha(input=Input("sma_fast", "1m", lookback=2)))
+graph.add_node("weights", EqualWeight(input=Input("signal", "1m", lookback=1)))
+graph.add_node("risk", MaxExposure(inputs=[Input("weights", "1m", lookback=1), Input("equity", "1m", lookback=1)], ratio=0.5))
+graph.add_node("intention", TargetPositionIntention(inputs=[Input("risk", "1m", lookback=1), Input("book_size", "1m", lookback=1)]))
 ```
 
 Each node is testable in isolation. Swap the signal? Change one node. Add risk management? Add a node. The rest of the graph is untouched.

@@ -72,8 +72,8 @@ observations = [
 ### Onchain + Macro
 
 ```python
-from clyptq.apps.trading.spec.observation.onchain import OnChainSpec
-from clyptq.apps.trading.spec.observation.macro import MacroSpec
+from clyptq.apps.trading.spec.observation.onchain_global import OnChainSpec
+from clyptq.apps.trading.spec.observation.alternative import MacroIndicatorSpec as MacroSpec
 
 onchain = OnChainSpec(
     data_type="tvl",

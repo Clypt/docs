@@ -68,13 +68,12 @@ graph = StatefulGraph()
 # - Current prices (FIELD)
 # - Entry prices (STATE)
 equity = graph.add_node("equity",
-    EquityCalculator(),
-    inputs=[
-        Input("STATE:binance:futures:cash", "1m", lookback=1),
-        Input("STATE:binance:futures:pos_quantity", "1m", lookback=1),
-        Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
-        Input("STATE:binance:futures:pos_entry_price", "1m", lookback=1),
-    ]
+    EquityCalculator(
+        cash=Input("STATE:binance:futures:cash", "1m", lookback=1),
+        positions=Input("STATE:binance:futures:pos_quantity", "1m", lookback=1),
+        prices=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
+        entry_prices=Input("STATE:binance:futures:pos_entry_price", "1m", lookback=1),
+    ),
 )
 ```
 
@@ -143,21 +142,28 @@ gateio_pos  = Input("STATE:gateio:futures:pos_quantity", "1m", lookback=1)
 
 # Per-venue equity
 binance_equity = graph.add_node("binance_equity",
-    EquityCalculator(),
-    inputs=[binance_cash, binance_pos, binance_close, binance_entry]
+    EquityCalculator(
+        cash=binance_cash,
+        positions=binance_pos,
+        prices=binance_close,
+        entry_prices=binance_entry,
+    ),
 )
 gateio_equity = graph.add_node("gateio_equity",
-    EquityCalculator(),
-    inputs=[gateio_cash, gateio_pos, gateio_close, gateio_entry]
+    EquityCalculator(
+        cash=gateio_cash,
+        positions=gateio_pos,
+        prices=gateio_close,
+        entry_prices=gateio_entry,
+    ),
 )
 
 # Total equity across all venues
 total_equity = graph.add_node("total_equity",
-    TotalEquityCalculator(),
-    inputs=[
+    TotalEquityCalculator(inputs=[
         Input("binance_equity", "1m", lookback=1),
         Input("gateio_equity", "1m", lookback=1),
-    ]
+    ]),
 )
 ```
 
@@ -182,11 +188,11 @@ ClyptQ provides pre-built operators for common STATE queries:
 ```python
 book_size = graph.add_node("book_size",
     BookSize(
+        input=Input("total_equity", "1m", lookback=1),
         multiplier=1.0,       # Scale factor
         min_book_size=100.0,  # Floor
         max_book_size=50000.0 # Ceiling
     ),
-    inputs=[Input("total_equity", "1m", lookback=1)]
 )
 ```
 
@@ -196,18 +202,17 @@ book_size = graph.add_node("book_size",
 
 ```python
 # Scale signal based on current position
-signal = graph.add_node("raw_signal", MomentumAlpha(), inputs=[close])
-position = graph.add_node("position", PositionQuantity(),
-    inputs=[Input("STATE:binance:futures:pos_quantity", "1m", lookback=1)]
-)
+signal = graph.add_node("raw_signal", MomentumAlpha(input=close))
+position = graph.add_node("position", PositionQuantity(
+    input=Input("STATE:binance:futures:pos_quantity", "1m", lookback=1),
+))
 
 # Reduce signal if already heavily positioned
 adjusted = graph.add_node("adjusted_signal",
-    PositionAwareScaler(),
-    inputs=[
+    PositionAwareScaler(inputs=[
         Input("raw_signal", "1m", lookback=1),
         Input("position", "1m", lookback=1),
-    ]
+    ]),
 )
 ```
 
@@ -215,19 +220,21 @@ adjusted = graph.add_node("adjusted_signal",
 
 ```python
 # Size positions relative to equity, not fixed amounts
-equity = graph.add_node("equity", EquityCalculator(), inputs=[...])
-book = graph.add_node("book", BookSize(min_book_size=100.0),
-    inputs=[Input("equity", "1m", lookback=1)]
-)
+equity = graph.add_node("equity", EquityCalculator(
+    cash=Input("STATE:binance:futures:cash", "1m", lookback=1),
+    positions=Input("STATE:binance:futures:pos_quantity", "1m", lookback=1),
+    prices=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
+    entry_prices=Input("STATE:binance:futures:pos_entry_price", "1m", lookback=1),
+))
+book = graph.add_node("book", BookSize(input=Input("equity", "1m", lookback=1), min_book_size=100.0))
 
 # Target weights × book_size = target notional
 intention = graph.add_node("intention",
-    TargetPositionIntention(),
-    inputs=[
+    TargetPositionIntention(inputs=[
         Input("weights", "1m", lookback=1),
         Input("book", "1m", lookback=1),
         Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
-    ]
+    ]),
 )
 ```
 
@@ -235,18 +242,19 @@ intention = graph.add_node("intention",
 
 ```python
 # Track equity for drawdown detection
-equity = graph.add_node("equity", EquityCalculator(), inputs=[...])
+equity = graph.add_node("equity", EquityCalculator(
+    cash=Input("STATE:binance:futures:cash", "1m", lookback=1),
+    positions=Input("STATE:binance:futures:pos_quantity", "1m", lookback=1),
+    prices=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
+    entry_prices=Input("STATE:binance:futures:pos_entry_price", "1m", lookback=1),
+))
 
 # Rolling max and drawdown
-peak = graph.add_node("peak", AccumMax(),
-    inputs=[Input("equity", "1m", lookback=1)]
-)
-drawdown = graph.add_node("drawdown", DrawdownFromPeak(),
-    inputs=[
-        Input("equity", "1m", lookback=1),
-        Input("peak", "1m", lookback=1),
-    ]
-)
+peak = graph.add_node("peak", AccumMax(input=Input("equity", "1m", lookback=1)))
+drawdown = graph.add_node("drawdown", DrawdownFromPeak(inputs=[
+    Input("equity", "1m", lookback=1),
+    Input("peak", "1m", lookback=1),
+]))
 ```
 
 ## Memoryless Execution and Responsibility Separation
@@ -289,17 +297,19 @@ This means **all metrics and performance tracking are operators in the graph**, 
 
 ```python
 # Want custom Sharpe? Write an operator.
-graph.add_node("my_sharpe", CustomSharpe(risk_free=0.05),
-    inputs=[Input("returns", "1m", lookback=252)])
+graph.add_node("my_sharpe", CustomSharpe(input=Input("returns", "1m", lookback=252), risk_free=0.05))
 
 # Want custom win rate? Write an operator.
-graph.add_node("win_rate", CustomWinRate(),
-    inputs=[Input("trades", "1m", lookback=100)])
+graph.add_node("win_rate", CustomWinRate(input=Input("trades", "1m", lookback=100)))
 
 # Want equity curve tracking? Write an operator.
-graph.add_node("equity_curve", EquityCalculator(), inputs=[...])
-graph.add_node("drawdown", RollingDrawdown(),
-    inputs=[Input("equity_curve", "1m", lookback=252)])
+graph.add_node("equity_curve", EquityCalculator(
+    cash=Input("STATE:binance:futures:cash", "1m", lookback=1),
+    positions=Input("STATE:binance:futures:pos_quantity", "1m", lookback=1),
+    prices=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
+    entry_prices=Input("STATE:binance:futures:pos_entry_price", "1m", lookback=1),
+))
+graph.add_node("drawdown", RollingDrawdown(input=Input("equity_curve", "1m", lookback=252)))
 ```
 
 ### Feedback Loop Control
@@ -308,13 +318,13 @@ Because STATE flows back into the graph, strategies create **closed-loop feedbac
 
 ```python
 # Drawdown-based de-leveraging
-graph.add_node("drawdown", RollingDrawdown(),
-    inputs=[Input("equity", "1m", lookback=252)])
+graph.add_node("drawdown", RollingDrawdown(input=Input("equity", "1m", lookback=252)))
 
 graph.add_node("leverage_scaler", DrawdownLeverageScaler(
+    input=Input("drawdown", "1m", lookback=1),
     max_drawdown=0.10,  # Start reducing at 10% drawdown
     kill_drawdown=0.20, # Stop trading at 20% drawdown
-), inputs=[Input("drawdown", "1m", lookback=1)])
+))
 
 graph.add_node("intention", FuturesTargetPositionIntention(
     leverage=Input("leverage_scaler", "1m", lookback=1),  # Dynamic leverage from feedback

@@ -31,7 +31,7 @@ Terms like `StatefulGraph`, `FIELD`, `Input`, and `TaggedArray` are explained in
 ```python
 from clyptq.system.graph import StatefulGraph, Input
 from clyptq.apps.trading.operators.indicator import SMA
-from clyptq.apps.trading.operators.signal import CrossoverAlpha
+from clyptq.apps.trading.operators.signal import MomentumAlpha
 from clyptq.apps.trading.operators.transform import EqualWeight
 from clyptq.apps.trading.operators.balance import EquityCalculator, BookSize
 from clyptq.apps.trading.operators.order import FuturesTargetPositionIntention
@@ -49,19 +49,18 @@ graph = StatefulGraph()
 close = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=50)
 
 # Indicators: fast and slow SMA
-graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-graph.add_node("sma_slow", SMA(span=50), inputs=[close])
+graph.add_node("sma_fast", SMA(input=close, period=10))
+graph.add_node("sma_slow", SMA(input=close, period=50))
 
-# Signal: crossover alpha (fast > slow = bullish)
-graph.add_node("signal", CrossoverAlpha(),
-    inputs=[
-        Input("sma_fast", "1m", lookback=2),
-        Input("sma_slow", "1m", lookback=2),
-    ])
+# Signal: momentum alpha
+graph.add_node("signal", MomentumAlpha(
+    input=Input("sma_fast", "1m", lookback=2),
+))
 
 # Transform: equal weight allocation
-graph.add_node("weights", EqualWeight(),
-    inputs=[Input("signal", "1m", lookback=1)])
+graph.add_node("weights", EqualWeight(
+    input=Input("signal", "1m", lookback=1),
+))
 
 # Portfolio: equity calculation
 graph.add_node("equity", EquityCalculator(
@@ -73,8 +72,10 @@ graph.add_node("equity", EquityCalculator(
 ))
 
 # Book size: 100% of equity for trading
-graph.add_node("book", BookSize(min_book_size=100.0),
-    inputs=[Input("equity", "1m", lookback=1)])
+graph.add_node("book", BookSize(
+    input=Input("equity", "1m", lookback=1),
+    min_book_size=100.0,
+))
 
 # Intention: convert weights to futures orders
 graph.add_node("intention", FuturesTargetPositionIntention(
@@ -93,10 +94,9 @@ graph.add_node("intention", FuturesTargetPositionIntention(
 `TradingSpec` combines data, strategy, and execution into one configuration:
 
 ```python
-from datetime import datetime, timezone
+from datetime import datetime
 from clyptq.apps.trading.spec.unified import TradingSpec
-from clyptq.apps.trading.spec.data import TradingDataSpec
-from clyptq.apps.trading.spec.strategy import TradingStrategySpec
+from clyptq.apps.trading.spec.unified import TradingDataSpec, TradingStrategySpec
 from clyptq.apps.trading.spec.execution import TradingExecutionSpec, AccountSpec
 from clyptq.apps.trading.spec.observation.crypto import OHLCVSpec
 
@@ -106,8 +106,8 @@ spec = TradingSpec(
         observations=[
             OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m"),
         ],
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 6, 30, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1),
+        end=datetime(2024, 6, 30),
     ),
     strategy=TradingStrategySpec(
         graph=graph,

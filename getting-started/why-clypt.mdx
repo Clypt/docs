@@ -54,9 +54,9 @@ ClyptQ brings hedge-fund-grade code parity to every quant trader:
 ```python
 # This graph runs IDENTICALLY in backtest, paper, and live
 graph = StatefulGraph()
-graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-graph.add_node("sma_slow", SMA(span=50), inputs=[close])
-graph.add_node("signal", CrossoverAlpha(), inputs=[...])
+graph.add_node("sma_fast", SMA(input=close, period=10))
+graph.add_node("sma_slow", SMA(input=close, period=50))
+graph.add_node("signal", MomentumAlpha(input=Input("sma_fast", "1m", lookback=2)))
 
 # Only the mode changes (top-level on TradingSpec)
 TradingSpec(..., mode="backtest")   # Historical data + simulated fills

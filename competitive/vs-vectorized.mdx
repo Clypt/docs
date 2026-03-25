@@ -239,9 +239,8 @@ df["signal"] = np.where(df["rsi"] < 30, 1, np.where(df["rsi"] > 70, -1, 0))
 
 # After (ClyptQ)
 close = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=15)
-graph.add_node("rsi", RSI(period=14), inputs=[close])
-graph.add_node("signal", RSIAlpha(oversold=30, overbought=70),
-    inputs=[Input("rsi", "1m", lookback=1)])
+graph.add_node("rsi", RSI(input=close, period=14))
+graph.add_node("signal", RSIAlpha(input=Input("rsi", "1m", lookback=1), oversold=30, overbought=70))
 ```
 
 The ClyptQ version is slightly more verbose, but it **runs identically in backtest and live** — no rewrite needed.

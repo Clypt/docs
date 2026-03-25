@@ -33,8 +33,8 @@ spec = TradingSpec(
     data=TradingDataSpec(
         symbol_source_map=symbol_source_map,
         observations=[OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m")],
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 12, 31, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1),
+        end=datetime(2024, 12, 31),
     ),
     strategy=TradingStrategySpec(graph=graph, output_nodes=["equity"]),
     execution=TradingExecutionSpec(
@@ -124,12 +124,12 @@ The same `StatefulGraph` you build in Jupyter runs identically on the dashboard 
 ```python
 # This graph runs identically in backtest (notebook), paper, and live (dashboard)
 graph = StatefulGraph()
-graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-graph.add_node("sma_slow", SMA(span=50), inputs=[close])
-graph.add_node("signal", CrossoverAlpha(), inputs=[...])
-graph.add_node("weights", EqualWeight(), inputs=[...])
+graph.add_node("sma_fast", SMA(input=close, period=10))
+graph.add_node("sma_slow", SMA(input=close, period=50))
+graph.add_node("signal", MomentumAlpha(input=Input("sma_fast", "1m", lookback=2)))
+graph.add_node("weights", EqualWeight(input=Input("signal", "1m", lookback=1)))
 graph.add_node("equity", EquityCalculator(...))
-graph.add_node("book", BookSize(...), inputs=[...])
+graph.add_node("book", BookSize(input=Input("equity", "1m", lookback=1), min_book_size=100.0))
 graph.add_node("intention", FuturesTargetPositionIntention(...))
 ```
 

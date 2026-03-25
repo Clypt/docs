@@ -24,28 +24,25 @@ This separation is why the same strategy code runs identically in backtest and l
 
 ```python
 from clyptq.system.graph import StatefulGraph, Input
-from clyptq.operators.indicator import SMA, RSI
+from clyptq.apps.trading.operators.indicator import SMA, RSI
 
 graph = StatefulGraph()
 
 # Register nodes — each declares its inputs
 sma = graph.add_node("sma_20",
-    SMA(span=20),
-    inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20)]
+    SMA(input=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20), period=20),
 )
 
 rsi = graph.add_node("rsi_14",
-    RSI(period=14),
-    inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=15)]
+    RSI(input=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=15), period=14),
 )
 
 # Node that depends on other nodes (not FIELD/STATE)
 signal = graph.add_node("signal",
-    CrossoverSignal(),
-    inputs=[
+    CrossoverSignal(inputs=[
         Input("sma_20", "1m", lookback=2),
         Input("rsi_14", "1m", lookback=1),
-    ]
+    ]),
 )
 ```
 
@@ -95,7 +92,7 @@ Input("sma_20", "1m", lookback=2)
 When you call `add_node()`, the graph does several things:
 
 ```python
-graph.add_node(name, operator, inputs=[...])
+graph.add_node(name, operator)
 ```
 
 1. **Validates** the operator implements the correct interface
@@ -110,9 +107,7 @@ For each `Input`, a dedicated `RollingBuffer` is created:
 
 ```python
 # When you register:
-graph.add_node("rsi_14", RSI(period=14),
-    inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=15)]
-)
+graph.add_node("rsi_14", RSI(input=Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=15), period=14))
 
 # Internally creates:
 # RollingBuffer(lookback=15, n_symbols=len(axis))
@@ -126,8 +121,8 @@ Each (consumer, source) pair gets its own buffer. If both `sma_20` and `rsi_14` 
 FIELD and STATE sources are registered in `_field_consumers`:
 
 ```python
-# After add_node("sma_20", ..., inputs=[Input("FIELD:binance:futures:ohlcv:close", ...)])
-# and   add_node("rsi_14", ..., inputs=[Input("FIELD:binance:futures:ohlcv:close", ...)])
+# After add_node("sma_20", SMA(input=Input("FIELD:binance:futures:ohlcv:close", ...), ...))
+# and   add_node("rsi_14", RSI(input=Input("FIELD:binance:futures:ohlcv:close", ...), ...))
 
 _field_consumers["FIELD:binance:futures:ohlcv:close"] = [
     ("sma_20", sma_buffer),
@@ -310,12 +305,13 @@ Some operators need their **own previous output** as input — for example, EMA 
 
 ```python
 # EMA references itself
-graph.add_node("ema_12", EMA(span=12),
+graph.add_node("ema_12", EMA(
     inputs=[
         Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=1),
         Input("ema_12", "1m", lookback=1),  # Self-reference
-    ]
-)
+    ],
+    span=12,
+))
 ```
 
 **How it works:**
@@ -349,8 +345,8 @@ See [Operator Protocol: Feedback Loop Control](/engine/operator-protocol#feedbac
 
 ```python
 # This will raise ValueError
-a = graph.add_node("a", OpA(), inputs=[Input("b", "1m", lookback=1)])
-b = graph.add_node("b", OpB(), inputs=[Input("a", "1m", lookback=1)])
+a = graph.add_node("a", OpA(input=Input("b", "1m", lookback=1)))
+b = graph.add_node("b", OpB(input=Input("a", "1m", lookback=1)))
 # → "Graph contains cycles"
 # Note: self-references (a → a) are allowed, but mutual references (a → b → a) are not
 ```
@@ -359,9 +355,7 @@ b = graph.add_node("b", OpB(), inputs=[Input("a", "1m", lookback=1)])
 
 ```python
 # Referencing a node that doesn't exist yet
-signal = graph.add_node("signal", OpS(),
-    inputs=[Input("nonexistent_node", "1m", lookback=1)]
-)
+signal = graph.add_node("signal", OpS(input=Input("nonexistent_node", "1m", lookback=1)))
 # → Error: source "nonexistent_node" not found
 ```
 

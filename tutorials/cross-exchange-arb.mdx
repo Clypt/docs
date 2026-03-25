@@ -62,14 +62,14 @@ Compute the futures premium (basis) as the arbitrage signal:
 from clyptq.apps.trading.operators.indicator import SMA
 
 # Smooth prices for stable basis calculation
-graph.add_node("spot_sma", SMA(span=10), inputs=[spot_close])
-graph.add_node("futures_sma", SMA(span=10), inputs=[futures_close])
+graph.add_node("spot_sma", SMA(input=spot_close, period=10))
+graph.add_node("futures_sma", SMA(input=futures_close, period=10))
 ```
 
 Create a custom operator for the basis calculation, or use a combination of built-in operators. Here's the concept using a custom operator:
 
 ```python
-from clyptq.apps.trading.operators.base import BaseOperator, OperatorRole
+from clyptq.system.operator import BaseOperator, OperatorRole
 from clyptq.system.tagged_tensor import TaggedArray
 import numpy as np
 
@@ -237,10 +237,9 @@ graph.add_node("futures_intention", FuturesTargetPositionIntention(
 ## Step 8: Configure and Run
 
 ```python
-from datetime import datetime, timezone
+from datetime import datetime
 from clyptq.apps.trading.spec.unified import TradingSpec
-from clyptq.apps.trading.spec.data import TradingDataSpec
-from clyptq.apps.trading.spec.strategy import TradingStrategySpec
+from clyptq.apps.trading.spec.unified import TradingDataSpec, TradingStrategySpec
 from clyptq.apps.trading.spec.execution import TradingExecutionSpec, AccountSpec
 from clyptq.apps.trading.spec.observation.crypto import OHLCVSpec
 from clyptq.apps.trading.driver import TradingDriver
@@ -253,8 +252,8 @@ spec = TradingSpec(
             OHLCVSpec(exchange="binance", market_type="spot", timeframe="1m"),
             OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m"),
         ],
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 6, 30, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1),
+        end=datetime(2024, 6, 30),
     ),
     strategy=TradingStrategySpec(
         graph=graph,

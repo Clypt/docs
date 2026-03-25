@@ -189,7 +189,7 @@ Global exchange with Binance-style margin calculation and passphrase authenticat
 ```python
 AccountSpec(
     exchange="okx",
-    market_type="swap",       # OKX uses "swap" (auto-normalized from "futures")
+    market_type="swap",       # OKX uses "swap" for perpetual futures
     base_currency="USDT",
     initial_cash=30_000.0,
     max_leverage=20.0,

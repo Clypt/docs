@@ -131,8 +131,8 @@ spec = TradingSpec(
     data=TradingDataSpec(
         symbol_source_map=symbol_source_map,
         observations=[OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m")],
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 12, 31, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1),
+        end=datetime(2024, 12, 31),
     ),
     strategy=TradingStrategySpec(graph=graph, output_nodes=["equity", "signal"]),
     execution=TradingExecutionSpec(
@@ -204,9 +204,9 @@ flowchart TB
     FIELD["FIELD:binance:futures:ohlcv:close"]
     STATE["STATE:binance:futures:cash"]
 
-    FIELD --> SMA10["SMA(span=10)"]
-    FIELD --> SMA50["SMA(span=50)"]
-    SMA10 --> Cross["CrossoverAlpha"]
+    FIELD --> SMA10["SMA(input=close, period=10)"]
+    FIELD --> SMA50["SMA(input=close, period=50)"]
+    SMA10 --> Cross["MomentumAlpha"]
     SMA50 --> Cross
     Cross --> EW["EqualWeight"]
 

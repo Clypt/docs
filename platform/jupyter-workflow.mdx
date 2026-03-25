@@ -37,7 +37,6 @@ Helper.margin_info("binance")
 ```python
 from clyptq.system.graph import StatefulGraph, Input
 from clyptq.apps.trading.operators.indicator import SMA, RSI
-from clyptq.apps.trading.operators.signal import CrossoverAlpha
 from clyptq.apps.trading.operators.transform import EqualWeight
 from clyptq.apps.trading.operators.balance import EquityCalculator, BookSize
 from clyptq.apps.trading.operators.order import FuturesTargetPositionIntention
@@ -50,10 +49,11 @@ symbol_source_map = SymbolSourceMap({
 graph = StatefulGraph()
 
 close = Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=50)
-graph.add_node("sma_fast", SMA(span=10), inputs=[close])
-graph.add_node("sma_slow", SMA(span=50), inputs=[close])
+graph.add_node("sma_fast", SMA(input=close, period=10))
+graph.add_node("sma_slow", SMA(input=close, period=50))
 
-graph.add_node("signal", CrossoverAlpha(),
+from clyptq.apps.trading.operators.signal.alpha.alpha_operator import AlphaOperator
+graph.add_node("signal", AlphaOperator(formula="sma_fast - sma_slow"),
     inputs=[
         Input("sma_fast", "1m", lookback=2),
         Input("sma_slow", "1m", lookback=2),
@@ -68,10 +68,9 @@ graph.add_node("weights", EqualWeight(),
 ### Cell 3: Configure and Run Backtest
 
 ```python
-from datetime import datetime, timezone
+from datetime import datetime
 from clyptq.apps.trading.spec.unified import TradingSpec
-from clyptq.apps.trading.spec.data import TradingDataSpec
-from clyptq.apps.trading.spec.strategy import TradingStrategySpec
+from clyptq.apps.trading.spec.unified import TradingDataSpec, TradingStrategySpec
 from clyptq.apps.trading.spec.execution import TradingExecutionSpec, AccountSpec
 from clyptq.apps.trading.spec.observation.crypto import OHLCVSpec
 from clyptq.apps.trading.driver import TradingDriver
@@ -80,8 +79,8 @@ spec = TradingSpec(
     data=TradingDataSpec(
         symbol_source_map=symbol_source_map,
         observations=[OHLCVSpec(exchange="binance", market_type="futures", timeframe="1m")],
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 6, 30, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1),
+        end=datetime(2024, 6, 30),
     ),
     strategy=TradingStrategySpec(graph=graph, output_nodes=["equity", "signal"]),
     execution=TradingExecutionSpec(

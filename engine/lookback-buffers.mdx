@@ -105,7 +105,7 @@ Every (consumer, source) pair gets its own RollingBuffer. This is crucial:
 
 ```python
 # sma_20 needs 20 ticks of close
-graph.add_node("sma_20", SMA(span=20),
+graph.add_node("sma_20", SMA(input=close, period=20),
     inputs=[Input("FIELD:binance:futures:ohlcv:close", "1m", lookback=20)])
 
 # rsi_14 needs 15 ticks of close
