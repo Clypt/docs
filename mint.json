@@ -1,11 +1,11 @@
 {
   "name": "Clypt",
   "logo": {
-    "dark": "/logo/clypt_logo.svg",
-    "light": "/logo/clypt_logo_black.png",
+    "dark": "/logo/logo_dark.png",
+    "light": "/logo/logo_light.png",
     "href": "https://clypt.ai"
   },
-  "favicon": "/favicon.ico",
+  "favicon": "/favicon.png",
   "colors": {
     "primary": "#94F1E8",
     "light": "#94F1E8",
