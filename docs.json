@@ -1,0 +1,87 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Clypt",
+  "colors": {
+    "primary": "#94F1E8",
+    "light": "#94F1E8",
+    "dark": "#94F1E8"
+  },
+  "favicon": "/favicon.png",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Documentation",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "group": "Clypt Terminal",
+        "pages": [
+          "terminal/start",
+          "terminal/workspace",
+          "terminal/widgets",
+          "terminal/assistant",
+          "terminal/chart-tools",
+          "terminal/alerts",
+          "terminal/trading",
+          "terminal/copy",
+          "terminal/funding",
+          "terminal/withdrawals",
+          "terminal/transfers",
+          "terminal/solana",
+          "terminal/account"
+        ]
+      },
+      {
+        "group": "한국어",
+        "pages": [
+          "ko/terminal/start",
+          "ko/terminal/workspace",
+          "ko/terminal/widgets",
+          "ko/terminal/assistant",
+          "ko/terminal/chart-tools",
+          "ko/terminal/alerts",
+          "ko/terminal/trading",
+          "ko/terminal/copy",
+          "ko/terminal/funding",
+          "ko/terminal/withdrawals",
+          "ko/terminal/transfers",
+          "ko/terminal/solana",
+          "ko/terminal/account"
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/logo_light.png",
+    "dark": "/logo/logo_dark.png",
+    "href": "https://clypt.ai"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#000000"
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:contact@clypt.ai"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open terminal",
+      "href": "https://clypt.ai/terminal"
+    }
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/clyptai",
+      "linkedin": "https://www.linkedin.com/company/clypt-ai"
+    }
+  }
+}

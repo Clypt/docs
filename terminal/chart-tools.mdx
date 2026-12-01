@@ -1,0 +1,12 @@
+---
+title: "Draw and remove chart studies"
+description: "Ask Island for a regression channel or a measured trend line on the market you are viewing."
+---
+
+Open a price chart, select your market and timeframe, then ask Island from the chart title. Try **“Draw a regression channel on BTC 1h”** or **“Draw trend lines on ETH 4h.”** The chart agent uses completed candles on the requested interval.
+
+**Regression channel.** The center line fits closing prices against bar number. The two parallel bands sit two sample standard deviations of the residuals above and below that fit. Island reports the number of candles used. The bands describe dispersion around the fitted line over that period. [TradingView regression trend drawing](https://www.tradingview.com/support/solutions/43000518108-regression-trend-drawing-tool/)
+
+**Trend lines.** A tentative line joins two confirmed touches. A validated line has at least three separate touches with no close through it in the measured period. If a line fails those criteria, the agent can return an empty result. See the touch count and label on the chart.
+
+Ask **“Remove the regression channel on BTC”** to clear that Island study. **“Remove Island’s drawings on BTC”** clears Island annotations for that market. Manual drawings and order levels have separate controls.

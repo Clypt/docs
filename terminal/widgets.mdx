@@ -1,0 +1,20 @@
+---
+title: "Read terminal widgets"
+description: "Choose a widget for a market question and interpret its units, time window and scope."
+---
+
+**Add Widget** opens the catalog. Search for the instrument view you need. Start with a price chart, then add a second reading that can explain the move.
+
+| Widget | How to use it | Check before drawing a conclusion |
+| --- | --- | --- |
+| Chart | Select an instrument and candle interval. Compare the current candle with completed candles. | The last candle can still change. Crypto and stock perpetuals have distinct instruments. |
+| Orderbook | Compare the best bid and ask at the spread. Read size at one level and cumulative size across levels. Use the display controls to switch sides or aggregation. | Switching the size unit changes the quantities. Resting depth can be cancelled before it trades. |
+| Recent trades | Read executed trades in time order. Compare their prices with the book. | A trade print records a fill. A displayed order can still be waiting. |
+| Open interest | Set the period and compare open contracts with price over the same interval. | Check whether the unit is contracts, base asset or USD. |
+| Funding | Read the rate, its interval and the next settlement time. Use funding history for earlier settlements. | A projected rate can change before settlement. |
+| Liquidations | Select the market and time window. Inspect the size, side and timestamp of observed liquidations. | A historical liquidation and a price level where another position could liquidate describe different events. |
+| Public wallet positions | Read the long and short totals for the displayed cohort. Open a wallet to inspect its entries and exposure. | Check coverage and observation time. The tracked cohort is a sample. |
+| Economic calendar | Choose a day, then read its releases and scheduled times. | Check the displayed time zone. An empty actual value may mean the figure has yet to be released. |
+| Positions and open orders | Select your account. Review live size and entry in Positions, and resting orders in Open Orders. | A partially filled order can appear in both views. Use Trade History for individual fills. |
+
+To discuss a specific reading, attach the widget from its title. Include the market, interval and field you are comparing. See [workspace controls](/terminal/workspace).

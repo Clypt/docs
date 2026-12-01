@@ -1,0 +1,27 @@
+---
+title: "Review a trader before copying"
+description: "Read the trader's record, choose your allocation and inspect the limits on copied orders."
+---
+
+Open **Copy Trade** and select a trader to inspect their wallet. Read return, drawdown and trading activity over the same period. A high return with a deep drawdown describes a different experience from a similar return with small fluctuations. Look at the equity curve as well as the ending number.
+
+## Configure a copy relationship
+
+1. Select **Copy** and review the wallet address so you can identify the trader again.
+2. Choose how much to allocate. Review the copy settings and any loss threshold in the dialog.
+3. Under **More options**, review **Max leverage**, **Entry price gap**, **Margin mode** and **Max size per position**. Check which options are available for your account.
+4. Review the final configuration before confirming. In your copy activity, check the fill or the reason an entry was skipped.
+
+The entry price gap sets how far a new entry may move against you after the leader trades. A tighter setting can skip more entries. Allocation size, available margin, your limits and fill prices can all cause your result to differ from the trader's displayed return.
+
+Before stopping a copy relationship, review the dialog's treatment of existing positions. Check **Positions** afterward to see the exposure that remains.
+
+[Open Copy Trade](https://clypt.ai/copy)
+
+## Read the preview and manage an active copy
+
+![Copy settings showing allocation, sizing, loss limit and the example preview](/images/terminal/copy.png)
+
+**Proportional** sizes a copied position relative to the leader. **Fixed amount** uses the amount you specify. Check the multiplier and whether you have selected the option to copy positions the trader already holds. The preview shows how the current holdings and limits affect the proposed allocation.
+
+Open your copy activity to distinguish entries, increases, reductions, closes and skipped orders. For a skip, read its reason before changing a limit. **Pause** stops new entries and increases. Reductions and closes still follow the leader. **Stop** opens a separate confirmation. Check closing progress, any remaining positions and where the funds return.

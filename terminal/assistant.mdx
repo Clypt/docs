@@ -1,0 +1,31 @@
+---
+title: "Ask Island and read its evidence"
+description: "Follow a question through the assistant, inspect the chart and understand the limits of the underlying data."
+---
+
+Open **Ask or hand off** to type a question. During a conversation, use the title in the upper left to open **Thread**. Select a row to read that conversation. The pencil in the chat or thread header starts a new conversation. You can also type in the input at the bottom of a populated thread list.
+
+If you click onto the terminal while reading, reopening the assistant returns you to your conversation. Open an alert or a specific report to jump directly to that item.
+
+## Ask for a measurable comparison
+
+| Question | How to read the answer |
+| --- | --- |
+| “If BTC falls 3%, how much tracked long exposure reaches liquidation?” | Look for the sampled wallets, threshold range and USD notional. Changes in collateral or position size can move those thresholds. |
+| “Which wallets opened the largest BTC shorts today?” | Check the time window and whether a fill opened a short or increased an existing one. A buy can also close part of a short. |
+| “How do BTC whale long entries compare with the mark?” | A size-weighted entry gives larger BTC positions more weight. Check which positions are in the sample and when the mark was observed. |
+| “Is ETH funding unusual compared with the past 30 days?” | Compare the current forecast with settlements from the same venue and interval. Tied rates count at their midpoint in the percentile. |
+| “What have SOL traders on X said in the last six hours?” | Read the timestamps, attribution and links. If collection paused or no qualifying posts were observed, sentiment for that window is unknown. |
+| “Who holds this Solana token? Is the developer selling?” | Supply the mint address. Similar tickers can identify different tokens. A holder concentration alone cannot establish who controls a wallet. |
+
+## Read an open interest chart
+
+In the captured answer below, blue is the number of open contracts in the source's quantity unit. The dashed line is the trade price. Both begin at zero percent at the start of the window. The last observations show fewer open contracts and a higher price. Those two observations alone cannot identify which traders opened shorts.
+
+![Captured SOL answer showing a decrease in open interest quantity and an increase in trade price over the same window.](/images/terminal/open-interest-and-price.png)
+
+## Check the scope before following up
+
+“Tracked wallets” describes the population the source covers. A provider's liquidation map can use a different unit from a wallet-level USD estimate. Check the label on each graphic before comparing the two. A historical position capture also has an observation time of its own.
+
+If a comparison is incomplete, read which input is missing. For example, the assistant can show hourly funding settlements while a comparable current prediction is unavailable. To investigate further, name a different period, attach the widget you mean or ask for the individual observations behind the result.

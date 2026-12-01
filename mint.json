@@ -26,8 +26,8 @@
     }
   ],
   "topbarCtaButton": {
-    "name": "Get Started",
-    "url": "https://clypt.ai"
+    "name": "Open terminal",
+    "url": "https://clypt.ai/terminal"
   },
   "anchors": [
     {
@@ -43,153 +43,45 @@
   ],
   "navigation": [
     {
-      "group": "",
+      "group": "Documentation",
       "pages": [
         "index"
       ]
     },
     {
-      "group": "Getting Started",
+      "group": "Clypt Terminal",
       "pages": [
-        "quickstart",
-        "getting-started/core-concepts",
-        "getting-started/architecture-overview"
+        "terminal/start",
+        "terminal/workspace",
+        "terminal/widgets",
+        "terminal/assistant",
+        "terminal/chart-tools",
+        "terminal/alerts",
+        "terminal/trading",
+        "terminal/copy",
+        "terminal/funding",
+        "terminal/withdrawals",
+        "terminal/transfers",
+        "terminal/solana",
+        "terminal/account"
       ]
     },
     {
-      "group": "Platform",
+      "group": "한국어",
       "pages": [
-        "platform/builder-guide",
-        "platform/trader-guide",
-        "platform/marketplace",
-        "platform/jupyter-workflow",
-        "platform/supported-exchanges",
-        "platform/compliance"
-      ]
-    },
-    {
-      "group": "Engine Fundamentals",
-      "pages": [
-        "engine/field-state",
-        "engine/tagged-array",
-        "engine/operators",
-        "engine/stateful-graph",
-        "engine/lookback-buffers",
-        "engine/operator-protocol",
-        "engine/trading-spec",
-        "engine/execution-pipeline",
-        "engine/data-system"
-      ]
-    },
-    {
-      "group": "Data Sources",
-      "pages": [
-        "data/overview",
-        "data/onchain",
-        "data/fred"
-      ]
-    },
-    {
-      "group": "Backtesting Accuracy",
-      "pages": [
-        "backtesting/overview",
-        "backtesting/constraints",
-        "backtesting/lookahead-bias-prevention",
-        "backtesting/cost-models",
-        "backtesting/funding-rates",
-        "backtesting/liquidation-logic",
-        "backtesting/exchange-specifics"
-      ]
-    },
-    {
-      "group": "Why ClyptQ",
-      "pages": [
-        "competitive/overview",
-        "competitive/code-parity",
-        "competitive/vs-quantconnect",
-        "competitive/vs-quantrocket",
-        "competitive/vs-nautilus",
-        "competitive/vs-vectorized",
-        "competitive/semantic-operators"
-      ]
-    },
-    {
-      "group": "Tutorials",
-      "pages": [
-        "tutorials/first-strategy",
-        "tutorials/multi-factor",
-        "tutorials/ai-augmented",
-        "tutorials/cross-exchange-arb",
-        "tutorials/backtest-to-live",
-        "tutorials/community"
-      ]
-    },
-    {
-      "group": "Operator Reference",
-      "pages": [
-        "operators/overview",
-        {
-          "group": "Indicators",
-          "pages": [
-            "operators/indicators/moving-averages",
-            "operators/indicators/momentum",
-            "operators/indicators/trend",
-            "operators/indicators/volatility",
-            "operators/indicators/volume",
-            "operators/indicators/statistics",
-            "operators/indicators/patterns"
-          ]
-        },
-        {
-          "group": "Signals",
-          "pages": [
-            "operators/signals/alpha-operator",
-            "operators/signals/alphas",
-            "operators/signals/factors",
-            "operators/signals/alpha-101",
-            "operators/signals/alpha-191"
-          ]
-        },
-        {
-          "group": "Transforms",
-          "pages": [
-            "operators/transforms/scalers",
-            "operators/transforms/neutralizers",
-            "operators/transforms/optimizers",
-            "operators/transforms/position"
-          ]
-        },
-        {
-          "group": "Universe",
-          "pages": [
-            "operators/universe/filters",
-            "operators/universe/scores"
-          ]
-        },
-        "operators/metrics",
-        "operators/balance",
-        "operators/order",
-        "operators/semantic",
-        "operators/control",
-        "operators/utility"
-      ]
-    },
-    {
-      "group": "Roadmap",
-      "pages": [
-        "roadmap/overview",
-        "roadmap/us-stocks",
-        "roadmap/data-marketplace",
-        "roadmap/rust-conversion",
-        "roadmap/competitions",
-        "roadmap/prediction-markets",
-        "roadmap/b2b-quant"
-      ]
-    },
-    {
-      "group": "Reference",
-      "pages": [
-        "glossary"
+        "ko/terminal/start",
+        "ko/terminal/workspace",
+        "ko/terminal/widgets",
+        "ko/terminal/assistant",
+        "ko/terminal/chart-tools",
+        "ko/terminal/alerts",
+        "ko/terminal/trading",
+        "ko/terminal/copy",
+        "ko/terminal/funding",
+        "ko/terminal/withdrawals",
+        "ko/terminal/transfers",
+        "ko/terminal/solana",
+        "ko/terminal/account"
       ]
     }
   ],

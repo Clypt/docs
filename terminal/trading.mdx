@@ -1,0 +1,29 @@
+---
+title: "Orders, balances and fees"
+description: "Review a perpetual order, locate its fill and understand what the displayed fees measure."
+---
+
+## Before submitting a perpetual order
+
+Choose the instrument in the order ticket. Verify the account, available balance, side, size unit and leverage. The mark price used for margin calculations and the last traded price can differ.
+
+| Control | What to check |
+| --- | --- |
+| **Market** | The order takes available liquidity. The final fill can differ from the price shown before submission. |
+| **Limit** | Set your limit price. The order can remain open or fill in parts. A marketable limit can execute immediately. |
+| **Reduce Only** | Use this when your intention is to reduce an existing position. Check the current side and size first. |
+| **TP/SL** | Review each trigger and the position it would affect. The trigger price and execution price can differ. |
+
+Review the ticket before confirming. A market-research answer in Island does not confirm a trade.
+
+## After submission
+
+Check **Open Orders** for any unfilled quantity. Use **Trade History** for executed fills and **Positions** for your current exposure. Compare fill size and price with the submitted ticket if a position is smaller than expected. **Funding History** records periodic funding separately from trade fees.
+
+## Funding your account
+
+Open **Deposit** and follow the asset and network shown for your selected destination. Verify the receiving address and supported network in the deposit flow before sending funds. If a transfer is pending, check the transfer record and transaction status before initiating another.
+
+For a perpetual fill, use filled notional when estimating trading fees. Leverage changes the collateral needed for a position. The venue rate and the Clypt fee are listed on the fee page. Check the applicable market and maker or taker rate for your fill.
+
+[Open the fee schedule](https://clypt.ai/fees)
