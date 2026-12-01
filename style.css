@@ -61,63 +61,21 @@
   color: #94a3b8 !important;
 }
 
-/* ===== Hide light/dark mode toggle ===== */
-[class*="ColorModeToggle"],
-[class*="colorModeToggle"],
-[class*="color-mode"],
-[class*="ThemeToggle"],
-[class*="theme-toggle"],
-[class*="DarkMode"],
-[class*="dark-mode"],
-[class*="mode-toggle"],
-[class*="ModeToggle"],
-button[aria-label*="mode"],
-button[aria-label*="theme"],
-button[aria-label*="dark"],
-button[aria-label*="light"] {
-  display: none !important;
-}
-
-/* ===== Force black text on CTA button ===== */
-header a,
-header button,
-nav a,
-nav button {
-  /* Only apply to elements with the primary background color */
-}
-
-a[href="https://clypt.ai"],
-a[href="https://clypt.ai"] *,
-a[href="https://clypt.ai"] span,
-a[href="https://clypt.ai"] p,
-a[href="https://clypt.ai"] div {
-  color: #000000 !important;
-}
-
-[style*="background"] a,
-[style*="background"] span {
-  color: inherit;
-}
-
+/* Frames use the same cool canvas and fine outline as the light terminal. */
 :root {
-  --primary-cta-text: #000000;
+  --guide-frame: #f3f5f8;
+  --guide-outline: #d8dee7;
 }
-
-nav a[href="https://clypt.ai"],
-nav a[href="https://clypt.ai"] > *,
-header a[href="https://clypt.ai"],
-header a[href="https://clypt.ai"] > * {
-  color: #000000 !important;
-  -webkit-text-fill-color: #000000 !important;
+.dark {
+  --guide-frame: #161d27;
+  --guide-outline: #303a48;
 }
-
-/* ===== Hide Mermaid diagram zoom/pan controls ===== */
-[class*="DiagramControls"],
-[class*="diagram-controls"],
-[class*="mermaid-controls"],
-[class*="mermaidControls"],
-[class*="MermaidControls"],
-[class*="zoom-controls"],
-[class*="ZoomControls"] {
-  display: none !important;
+#content figure img[src*="/images/terminal/"] {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  outline: 1px solid var(--guide-outline);
+  background: var(--guide-frame);
 }
+#content :is(h1, h2, h3) { letter-spacing: -0.025em; }
+#content :is(p, li, figcaption) { overflow-wrap: break-word; }

@@ -1,0 +1,44 @@
+---
+title: "Trading widgets"
+description: "Read quotes, public executions and your account side by side."
+---
+
+## Chart
+
+Select the instrument in the chart header, then choose a candle interval. Each candle covers one interval. Its body spans open to close and its wicks reach the high and low. The last candle can still move. Read the price scale before comparing to another market. For a line you can remove later, [attach the chart and ask Island for a study](/terminal/chart-tools).
+
+## Orderbook
+
+Start in **Depth**. Find the spread between the closest sell and buy prices. **Size** is the amount quoted at that price. **Total** adds the size of successive levels on that side, starting at the best quote. The shaded bars help you locate concentrations of resting size. Check the size unit, price grouping and visible side controls below the book.
+
+<Frame caption="Best quotes meet at the spread. Follow one row across from price to size to cumulative size.">
+  ![Best quotes meet at the spread. Follow one row across from price to size to cumulative size.](/images/terminal/orderbook-en.webp)
+</Frame>
+
+For example, if two consecutive asks hold 0.2 and 0.3 BTC, the cumulative size at the second ask is 0.5 BTC. That quantity could change before an order reaches the book. Grouping nearby prices can make a row larger even when no new order arrived.
+
+## Time & Sales
+
+Use **Trades** inside Orderbook for a quick check, or add **Time & Sales** as its own tab to watch prints alongside depth. Each row gives an execution price, size and time. The color identifies the aggressive side. Compare the timestamp with the quote you saw. If a large bid disappears with no matching public sell prints, the tape alone cannot tell you who withdrew it.
+
+<Frame caption="Time & Sales shows market executions. Multiple trades can share the same displayed second.">
+  ![Time & Sales shows market executions. Multiple trades can share the same displayed second.](/images/terminal/trade-tape-en.webp)
+</Frame>
+
+## Execution pressure
+
+Choose the lookback at the top. Read aggressive buy and sell turnover in USD and their difference, or delta. Compare like windows. For example, $80,000 bought against $100,000 sold gives a delta of −$20,000. Both sides still executed. Check the observation coverage before comparing with a five-minute candle.
+
+<Frame caption="The summary shows buy turnover, sell turnover and signed delta for the selected interval.">
+  ![The summary shows buy turnover, sell turnover and signed delta for the selected interval.](/images/terminal/execution-flow-en.webp)
+</Frame>
+
+## Positions & activity
+
+Sign in to inspect your trading account. **Positions** shows current exposure. **Open Orders** shows outstanding orders. **Trade History** lists fills, **Order History** records order states and **Funding History** records periodic payments. An order for 1 unit with 0.4 filled can produce a trade for 0.4 while 0.6 remains on the book. Use the market, side and time to reconcile those rows. Copy activity and balances have their own tabs on Standard.
+
+## My executions
+
+Open the widget settings to choose **All instruments** or the selected instrument, a period and the latest execution count. **Manual only** narrows **Manual + agents**. Read recorded quantity, fill price and fee. If an expected trade is missing, widen the period, include the relevant account scope and check whether the row limit was reached.
+
+[Prepare an order](/terminal/trading) · [Compare balances and performance](/terminal/account)

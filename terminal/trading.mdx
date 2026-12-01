@@ -1,6 +1,7 @@
 ---
 title: "Orders, balances and fees"
 description: "Review a perpetual order, locate its fill and understand what the displayed fees measure."
+sidebarTitle: "Perpetual orders"
 ---
 
 ## Before submitting a perpetual order
@@ -27,3 +28,18 @@ Open **Deposit** and follow the asset and network shown for your selected destin
 For a perpetual fill, use filled notional when estimating trading fees. Leverage changes the collateral needed for a position. The venue rate and the Clypt fee are listed on the fee page. Check the applicable market and maker or taker rate for your fill.
 
 [Open the fee schedule](https://clypt.ai/fees)
+
+<Frame caption="The BTC ticket before sign-in. Start with the instrument and order type, then read the cost summary.">
+  ![The BTC ticket before sign-in. Start with the instrument and order type, then read the cost summary.](/images/terminal/ticket-en.webp)
+</Frame>
+
+## Follow one limit order
+
+1. Read the instrument and market at the top of the ticket. Crypto perps, stock perps and Solana spot have different balances and order flows, even where a ticker looks familiar.
+2. Choose **Limit**, direction, price and size. Compare the size unit with the notional in the summary. Review margin mode and leverage where the market allows a choice.
+3. Choose time in force. **GTC** lets unfilled size rest. **IOC** cancels the part that cannot execute immediately. **ALO** is post-only and can be rejected if it would take liquidity immediately.
+4. After submitting, match the remaining quantity in Open Orders to the filled quantity in Trade History. Cancelling a working order affects its remaining quantity.
+
+## Triggered orders
+
+Under **Stop**, choose market or limit. The trigger price activates the order. A stop-limit also has a separate limit price for the resulting order. In a fast market a stop-market fill can differ from the trigger. A stop-limit can activate and still remain unfilled.

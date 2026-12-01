@@ -1,6 +1,7 @@
 ---
 title: "Withdraw to an external wallet"
 description: "Select the source account, verify the recipient and review the amount that will arrive."
+sidebarTitle: "Withdraw funds"
 ---
 
 Open **Account → Withdraw**. To move money between your Clypt trading balances, use [Transfer](/terminal/transfers).
@@ -10,6 +11,15 @@ Open **Account → Withdraw**. To move money between your Clypt trading balances
 3. Paste the recipient address for the selected network. Compare the full address with the destination wallet. A valid address format alone cannot identify its owner.
 4. Review the details and complete the confirmation or wallet signature. Cancelling the signature leaves the request unconfirmed. If submission is pending, check the withdrawal status and the receiving wallet before attempting it again.
 
-![Withdrawal form showing the source wallet, amount, fee and recipient fields in an example account](/images/terminal/withdraw.png)
+<Frame caption="Example account. Read the source network, fee and recipient together before signing.">
+  ![Example account. Read the source network, fee and recipient together before signing.](/images/terminal/withdraw-en.webp)
+</Frame>
 
 If the amount exceeds available cash, examine open positions and margin in the source account. If the network or recipient changes, read the new quote before submitting.
+
+
+## Reconcile the debit with the receipt
+
+**Total debit** is what leaves the source account. **You receive** is the quoted recipient amount after the displayed fees. For an exchange deposit address, also verify the receiving exchange supports the asset on the selected network. Switching source wallets can change available funds and the quote.
+
+A cancelled signature and a submitted withdrawal awaiting confirmation have different outcomes. For a pending withdrawal, match its reference to activity on the recipient network before creating another request. To move buying power to a different trading balance inside Clypt, open [Transfer](/terminal/transfers).

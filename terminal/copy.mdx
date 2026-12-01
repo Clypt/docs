@@ -1,9 +1,14 @@
 ---
 title: "Review a trader before copying"
 description: "Read the trader's record, choose your allocation and inspect the limits on copied orders."
+sidebarTitle: "Start copy trading"
 ---
 
 Open **Copy Trade** and select a trader to inspect their wallet. Read return, drawdown and trading activity over the same period. A high return with a deep drawdown describes a different experience from a similar return with small fluctuations. Look at the equity curve as well as the ending number.
+
+## Find the leader you want to follow
+
+Choose the period, then compare returns with drawdown, trading frequency and winning days. Use **Seats available** to find traders who can accept a new copy. If a filter yields no rows, clear it. Open the trader to review recent activity and current holdings, then confirm the leader address before starting a copy.
 
 ## Configure a copy relationship
 
@@ -20,8 +25,19 @@ Before stopping a copy relationship, review the dialog's treatment of existing p
 
 ## Read the preview and manage an active copy
 
-![Copy settings showing allocation, sizing, loss limit and the example preview](/images/terminal/copy.png)
+<Frame caption="Example copy wallet. Review allocation and limits before acknowledging the final confirmation.">
+  ![Example copy wallet. Review allocation and limits before acknowledging the final confirmation.](/images/terminal/copy-en.webp)
+</Frame>
 
 **Proportional** sizes a copied position relative to the leader. **Fixed amount** uses the amount you specify. Check the multiplier and whether you have selected the option to copy positions the trader already holds. The preview shows how the current holdings and limits affect the proposed allocation.
 
 Open your copy activity to distinguish entries, increases, reductions, closes and skipped orders. For a skip, read its reason before changing a limit. **Pause** stops new entries and increases. Reductions and closes still follow the leader. **Stop** opens a separate confirmation. Check closing progress, any remaining positions and where the funds return.
+
+
+## Compare the allocation with the preview
+
+Compare the amount being moved to the copy wallet with the amount available in your main account. Read the minimum and active-copy limit shown for your account. If you include positions the trader already holds, their original entry and your possible entry can be far apart.
+
+Switch between proportional and fixed sizing in the preview. Check how a single large position interacts with your per-position cap. A cap, available balance or an entry-price limit can lead to different quantities in the copy wallet. After confirming, find the actual relationship in **My copies**.
+
+[Manage, pause or stop a copy](/terminal/manage-copy)

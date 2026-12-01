@@ -1,6 +1,7 @@
 ---
 title: "Draw and remove chart studies"
 description: "Ask Island for a regression channel or a measured trend line on the market you are viewing."
+sidebarTitle: "Draw and remove studies"
 ---
 
 Open a price chart, select your market and timeframe, then ask Island from the chart title. Try **“Draw a regression channel on BTC 1h”** or **“Draw trend lines on ETH 4h.”** The chart agent uses completed candles on the requested interval.
@@ -10,3 +11,9 @@ Open a price chart, select your market and timeframe, then ask Island from the c
 **Trend lines.** A tentative line joins two confirmed touches. A validated line has at least three separate touches with no close through it in the measured period. If a line fails those criteria, the agent can return an empty result. See the touch count and label on the chart.
 
 Ask **“Remove the regression channel on BTC”** to clear that Island study. **“Remove Island’s drawings on BTC”** clears Island annotations for that market. Manual drawings and order levels have separate controls.
+
+## Remove one study and check the result
+
+1. Open a question from the chart title. Ask “Draw a regression channel using BTC hourly closes.” Read the returned market and interval, then locate the center line and its two bands.
+2. To keep the other studies, name the one you want removed: “Remove the regression channel on BTC.” To clear all of Island’s studies for the market, ask “Remove all of Island’s drawings on BTC.”
+3. If you see no line, check whether the answer had enough qualifying observations and whether you opened the matching chart and interval. Use the chart drawing tools for lines you drew yourself. For an order-price line, check the associated order.

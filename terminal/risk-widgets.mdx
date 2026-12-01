@@ -1,0 +1,36 @@
+---
+title: "Risk and trade review"
+description: "Inspect current exposure, test a hypothetical trade and review past results."
+---
+
+Open **Add Widget → Risk** and select the view you need.
+
+## Work through a size calculation
+
+Open Trade scenarios and select Risk size. For a hypothetical long with entry $100, stop $95 and maximum loss $25, the price risk is $5 per unit and the size is 5 units before costs. Check the inputs and result in the widget. Opening a ticket is a separate action.
+
+<Frame caption="Choose a scenario before entering values. Risk size uses entry, stop and maximum loss.">
+  ![Choose a scenario before entering values. Risk size uses entry, stop and maximum loss.](/images/terminal/calculator-risk-en.webp)
+</Frame>
+
+## Position risk
+
+Select the held position and read its side, margin information and reported liquidation level. Match the account and mark timestamp before comparing it with a price chart.
+
+## Stress test
+
+Look at the account’s current exposure and the assumptions in the stress scenario. Change a scenario input and read the change in the result. The position and available balance can change between observations.
+
+## Trade calculators
+
+Choose the calculation first. For risk size, enter the proposed entry, stop and maximum loss in the displayed units. For an existing isolated position, choose the margin scenario and inspect its reported inputs. A calculation produces an estimate only.
+
+| View in the catalog | What to read |
+| --- | --- |
+| Trade scenarios | Switch among risk size, averaging, split entry and break-even. Enter the requested inputs for the selected scenario. |
+| Reported liquidation distance | Measure the distance from a held position’s mark to its reported liquidation price. |
+| Add isolated margin | Estimate the effect of adding margin to an existing isolated position. |
+
+## Trading review
+
+Choose a review measure and read the number of completed trades behind it. Compare net PnL with sample size before interpreting a particular hour. Multiple fills can belong to one closing trade.

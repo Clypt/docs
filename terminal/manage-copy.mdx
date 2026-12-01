@@ -1,0 +1,23 @@
+---
+title: "Manage an active copy"
+description: "Trace an entry, inspect a skip and follow the copy wallet through pause, resume or stop."
+sidebarTitle: "Manage copies"
+---
+
+## Match the leader with your copy wallet
+
+Open **My copies** in Copy Trade or select the relationship in the terminal copy tab. Identify the leader address, copy wallet and running state first. Two leaders can hold the same instrument in different copy wallets. Read the observation time beside the wallet’s positions and PnL.
+
+<Frame caption="Example account. Select a copy to read positions associated with that wallet.">
+  ![Example account. Select a copy to read positions associated with that wallet.](/images/terminal/copies-en.webp)
+</Frame>
+
+## Find out why an expected trade is missing
+
+1. In **Activity**, locate the instrument and time of the leader’s trade. Distinguish entry, increase, reduction, close and skip.
+2. For a skip, compare its recorded reason with this copy’s entry-price gap and size cap. A leader trade can have no corresponding fill in your account.
+3. If a wallet observation is stale, refresh before reading held quantity. A new running copy with no positions may simply be waiting for the next eligible trade.
+
+## Pause, resume or stop
+
+**Pause** stops new positions and increases. Reductions and closes still follow the trader. **Resume** follows the next eligible trade. **Stop** opens a confirmation with the treatment of remaining positions and funds. After confirming, check stopping progress, remaining size and the balance at the named return destination.

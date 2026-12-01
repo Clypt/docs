@@ -1,0 +1,55 @@
+---
+title: "Funding and derivatives"
+description: "Compare financing, open contracts and trading activity on the same time scale."
+---
+
+Open **Add Widget → Derivatives** and select the view you need.
+
+## Did price rise while contracts closed?
+
+Pair an hourly price chart with Market open interest. Align the first and last observation. Read OI in contract units when available and ask Island to compare the percentage change in each series. Use Exchange activity to see how much traded in the same window.
+
+<Frame caption="Funding Comparison lets you switch the rate interval before comparing venues.">
+  ![Funding Comparison lets you switch the rate interval before comparing venues.](/images/terminal/funding-comparison-en.webp)
+</Frame>
+
+## Funding
+
+Select a common rate interval in Funding Comparison. Read the venue labels, observation time and whether the displayed rate is forecast or settled. Use history to inspect a past settlement.
+
+| View in the catalog | What to read |
+| --- | --- |
+| Funding Comparison | Compare the latest available venue readings on a common interval. |
+| Funding history | Inspect the selected market’s past funding observations. |
+| Funding Rate History | Read provider history and its venue coverage in the legend. |
+| OI-weighted funding history | Weight funding observations by outstanding open interest. Larger venues contribute more. |
+| Funding Rate | Check the published rate and last observation time for the selected series. |
+
+## Open interest
+
+Select the market and period. Check whether the source reports contract quantity or USD value. With quantity unchanged, USD open interest can rise purely because price rose. Compare the quantity series with price to investigate.
+
+| View in the catalog | What to read |
+| --- | --- |
+| Market open interest | Follow the outstanding position quantity or value for the selected market. |
+| Exchange open interest | Compare outstanding exposure across the listed exchanges. |
+| Open Interest & Volume · Open Interest / Volume | Read the OI/volume series with its unit and aggregation interval. |
+| Altcoin Open Interest & Volume | Check the altcoin basket before comparing the aggregate with one symbol. |
+| Open Interest Change (%) | Compare percentage changes. A smaller starting base can produce a larger percentage change. |
+
+## Hyperliquid Long/Short Trader Ratio
+
+Read the long and short trader counts or their ratio over the selected window. Trader counts weight a small and a large account equally. Use wallet exposure if your question is about dollars.
+
+## Orderbook Liquidity Delta
+
+Inspect the change in displayed liquidity over the chart interval. Adding, cancelling and filling orders can all change depth. Pair it with Time & Sales to investigate which prices actually traded.
+
+## Exchange activity
+
+Turnover measures value traded. Trade count measures executions. Compare their intervals and venues. Many small fills can raise the count more than the turnover.
+
+| View in the catalog | What to read |
+| --- | --- |
+| Exchange turnover | Sum the turnover in the interval and check its currency unit. |
+| Exchange futures trade count | Count executions within the interval, irrespective of individual size. |

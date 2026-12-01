@@ -1,6 +1,7 @@
 ---
 title: "Deposit USDC, by bank or by card"
 description: "Choose a destination, check the network and follow your deposit through confirmation."
+sidebarTitle: "Deposit funds"
 ---
 
 Open **Deposit** from the terminal header. During setup, you can also open a method from the last screen. Select **Deposit methods** to go back, or **Look around first** to use the terminal.
@@ -12,7 +13,9 @@ Open **Deposit** from the terminal header. During setup, you can also open a met
 3. Check the network confirmation in Clypt to reveal the destination. Copy the full address with the copy button or scan the revealed QR. Recheck the network and the address in your sending wallet before confirming there.
 4. Return to Clypt. An incoming transfer may be visible before the trading balance is credited. Use **Check again** if automatic checks pause. Keep the sender's transaction ID until you see the credit.
 
-![Solana USDC deposit with the network confirmation still unchecked](/images/terminal/deposit.png)
+<Frame caption="Example deposit form with the address still hidden. Select and acknowledge the network before copying your own address.">
+  ![Example deposit form with the address still hidden. Select and acknowledge the network before copying your own address.](/images/terminal/deposit-en.webp)
+</Frame>
 
 ## Bank transfer
 
@@ -23,3 +26,14 @@ Choose **Bank transfer** to see the rail offered for your account. Complete the 
 Select **Card**, enter an amount and review the provider’s quote. Continue to checkout and complete any identity or payment verification. If the embedded checkout cannot finish in your browser, use **Open payment in a new tab**. On return, check deposit status before starting another payment.
 
 Method availability depends on region, provider and account readiness. If a destination cannot be verified, **Retry** the lookup. For an already sent payment, use its transaction ID or provider receipt when contacting support.
+
+
+## If the deposit has not appeared
+
+| Where to check | What to do |
+| --- | --- |
+| Sending wallet | Distinguish pending, failed and confirmed. For a confirmed transaction, check network, token, recipient and transaction ID. |
+| Clypt deposit screen | Reopen the deposit and read its destination and status. For Solana spot, check the spot wallet balance. |
+| Bank or card provider | Keep the receipt and transaction reference and check its provider status. Bank acceptance and availability for trading can occur at different times. |
+
+Read the provider on the bank screen. HIFI and Whop can offer different rails and instructions. If bank transfer is unavailable, use an offered USDC or card route in the method selector. When asking support to trace a payment, include its amount, time, network and transaction reference.

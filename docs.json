@@ -3,53 +3,131 @@
   "theme": "mint",
   "name": "Clypt",
   "colors": {
-    "primary": "#94F1E8",
-    "light": "#94F1E8",
-    "dark": "#94F1E8"
+    "primary": "#087657",
+    "light": "#52D9AF",
+    "dark": "#07684E"
   },
   "favicon": "/favicon.png",
   "navigation": {
-    "groups": [
+    "languages": [
       {
-        "group": "Documentation",
-        "pages": [
-          "index"
+        "language": "en",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "index",
+              "terminal/start"
+            ]
+          },
+          {
+            "group": "Workspace",
+            "pages": [
+              "terminal/workspace",
+              "terminal/add-widgets",
+              "terminal/arrange",
+              "terminal/link-markets"
+            ]
+          },
+          {
+            "group": "Widget reference",
+            "pages": [
+              "terminal/widgets",
+              "terminal/trade-widgets",
+              "terminal/market-widgets",
+              "terminal/derivatives",
+              "terminal/liquidations",
+              "terminal/wallet-widgets",
+              "terminal/spot-widgets",
+              "terminal/risk-widgets"
+            ]
+          },
+          {
+            "group": "Island",
+            "pages": [
+              "terminal/assistant",
+              "terminal/chart-tools",
+              "terminal/alerts"
+            ]
+          },
+          {
+            "group": "Trading",
+            "pages": [
+              "terminal/trading",
+              "terminal/copy",
+              "terminal/manage-copy",
+              "terminal/solana"
+            ]
+          },
+          {
+            "group": "Funds and account",
+            "pages": [
+              "terminal/funding",
+              "terminal/withdrawals",
+              "terminal/transfers",
+              "terminal/account"
+            ]
+          }
         ]
       },
       {
-        "group": "Clypt Terminal",
-        "pages": [
-          "terminal/start",
-          "terminal/workspace",
-          "terminal/widgets",
-          "terminal/assistant",
-          "terminal/chart-tools",
-          "terminal/alerts",
-          "terminal/trading",
-          "terminal/copy",
-          "terminal/funding",
-          "terminal/withdrawals",
-          "terminal/transfers",
-          "terminal/solana",
-          "terminal/account"
-        ]
-      },
-      {
-        "group": "한국어",
-        "pages": [
-          "ko/terminal/start",
-          "ko/terminal/workspace",
-          "ko/terminal/widgets",
-          "ko/terminal/assistant",
-          "ko/terminal/chart-tools",
-          "ko/terminal/alerts",
-          "ko/terminal/trading",
-          "ko/terminal/copy",
-          "ko/terminal/funding",
-          "ko/terminal/withdrawals",
-          "ko/terminal/transfers",
-          "ko/terminal/solana",
-          "ko/terminal/account"
+        "language": "ko",
+        "groups": [
+          {
+            "group": "시작하기",
+            "pages": [
+              "ko/index",
+              "ko/terminal/start"
+            ]
+          },
+          {
+            "group": "작업 공간",
+            "pages": [
+              "ko/terminal/workspace",
+              "ko/terminal/add-widgets",
+              "ko/terminal/arrange",
+              "ko/terminal/link-markets"
+            ]
+          },
+          {
+            "group": "위젯 사용법",
+            "pages": [
+              "ko/terminal/widgets",
+              "ko/terminal/trade-widgets",
+              "ko/terminal/market-widgets",
+              "ko/terminal/derivatives",
+              "ko/terminal/liquidations",
+              "ko/terminal/wallet-widgets",
+              "ko/terminal/spot-widgets",
+              "ko/terminal/risk-widgets"
+            ]
+          },
+          {
+            "group": "Island 비서",
+            "pages": [
+              "ko/terminal/assistant",
+              "ko/terminal/chart-tools",
+              "ko/terminal/alerts"
+            ]
+          },
+          {
+            "group": "거래",
+            "pages": [
+              "ko/terminal/trading",
+              "ko/terminal/copy",
+              "ko/terminal/manage-copy",
+              "ko/terminal/solana"
+            ]
+          },
+          {
+            "group": "자금과 계정",
+            "pages": [
+              "ko/terminal/funding",
+              "ko/terminal/withdrawals",
+              "ko/terminal/transfers",
+              "ko/terminal/account"
+            ]
+          }
         ]
       }
     ]
@@ -61,8 +139,8 @@
   },
   "background": {
     "color": {
-      "light": "#FFFFFF",
-      "dark": "#000000"
+      "light": "#FEFEFF",
+      "dark": "#0E1218"
     }
   },
   "navbar": {
@@ -83,5 +161,8 @@
       "x": "https://x.com/clyptai",
       "linkedin": "https://www.linkedin.com/company/clypt-ai"
     }
+  },
+  "appearance": {
+    "default": "light"
   }
 }

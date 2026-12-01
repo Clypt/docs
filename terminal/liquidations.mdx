@@ -1,0 +1,36 @@
+---
+title: "Liquidation maps and events"
+description: "Locate price clusters and check which liquidations actually occurred."
+---
+
+Open **Add Widget → Liquidations** and select the view you need.
+
+## Was a cluster actually liquidated?
+
+Choose a heatmap band the price touched and note the time. In Liquidation history inspect the same interval and side. Then check the market and venue on both panels. A modeled band can persist even if your historical feed recorded no event there.
+
+<Frame caption="Read the price path against the horizontal concentrations. The legend describes the plotted data.">
+  ![Read the price path against the horizontal concentrations. The legend describes the plotted data.](/images/terminal/liquidation-heatmap-en.webp)
+</Frame>
+
+## Liquidation Heatmap
+
+Read time horizontally and price vertically. Compare the price trace with the horizontal bands, then read the legend for band intensity. A bright area identifies a concentration under the source’s model. It does not establish that liquidation orders already executed.
+
+## Hyperliquid Liquidation Map
+
+Look at the selected Hyperliquid market and its current-price marker. Compare clusters above and below the marker. Read each axis and whether bars or curves represent individual buckets or cumulative amounts.
+
+## Liquidation history
+
+Select a time window around the price move. Separate long liquidations from short liquidations and read the unit. Liquidated trader count and USD liquidated can peak in different intervals.
+
+| View in the catalog | What to read |
+| --- | --- |
+| Liquidation History · Short / Long | Read long and short liquidation amounts for the stated market and source. |
+| Liquidation History · Short / Long | Check the legend for amount versus number of affected traders and the venue coverage. |
+| Liquidation History · Liquidated Traders | Check the legend for amount versus number of affected traders and the venue coverage. |
+
+## Liquidation price distribution
+
+Inspect reported thresholds for the sampled public positions. Check side, size and any missing liquidation prices. Collateral or position changes can move a threshold before the market gets there.

@@ -1,6 +1,7 @@
 ---
 title: "Create and review alerts"
 description: "Set an economic reminder or price condition and distinguish the notification time from the event time."
+sidebarTitle: "Alerts and Telegram"
 ---
 
 1. Open the assistant and ask “Remind me one day before the next US CPI release.”
@@ -24,3 +25,15 @@ For a price alert, specify the instrument, direction and level. A percentage nex
 In Island settings, open notification destinations, expand **Telegram** and start the connection. Open the bot using the link provided and press **Start**. Return to the same Clypt account and check that its channel shows **Connected**. A new chat with the bot alone does not identify which Clypt account to link.
 
 In the destinations grid, enable Telegram for the categories you want. Review the channel language and the trade-event filter. If an alert appears in **Received** but not in Telegram, first check that category’s Telegram selection, the channel switch and the bot's connection state. Keep the event time and category when reporting a delivery problem.
+
+## Trace a notification from the inbox to Telegram
+
+**Received** contains past notifications. **Watching** contains active conditions. After linking Telegram, choose the categories to deliver. Enabling trade events alone does not subscribe you to market-wide news or price shocks.
+
+1. In **Settings → Destinations**, check the connected bot and its channel switch.
+2. In the category grid, find the event’s row and inspect its Telegram column. Then check the notification language, trade-event scope and quiet hours.
+3. Compare the category and event time for a newly arriving notification. Supported fills can include a chart image. Text delivery is possible when a chart is unavailable. Use the message button to open the relevant screen in Clypt.
+
+<Frame caption="Example fill card. The marked price belongs to an illustrative fill on historical candles.">
+  ![Example fill card. The marked price belongs to an illustrative fill on historical candles.](/images/terminal/telegram-en.webp)
+</Frame>
