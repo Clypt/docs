@@ -5,11 +5,23 @@ description: "Choose a widget for a market question and interpret its units, tim
 
 **Add Widget** opens the catalog. Search for the instrument view you need. Start with a price chart, then add a second reading that can explain the move.
 
+## Add your first pair of widgets
+
+1. Open **Add Widget** in the terminal toolbar. In **Trading**, choose **Orderbook**. Open the catalog again and add **Time & Sales**.
+2. Set the two widgets to follow the same chart or link group in their header. Select a market in that chart. Check the prices and quantity units before comparing the two panels.
+3. Read the nearest bid and ask in the book. Use Time & Sales to check what actually traded in the same period. A level can disappear because the order was filled or cancelled. The change in depth alone does not distinguish them.
+
+![Trading category in Add Widget, showing Chart, Orderbook, Time & Sales, Execution pressure, Positions & activity and My executions.](/images/terminal/catalog-en.png)
+
+**Looking for a specific view?** Type part of its name in the catalog search. A card with several views opens a choice of variants. Select the variant to place it. For the question action, right-click the widget title or open its menu, then select **Ask about** the widget. [Learn the workspace controls](/terminal/workspace).
+
+## Read the values in a widget
+
 | Widget | How to use it | Check before drawing a conclusion |
 | --- | --- | --- |
 | Chart | Select an instrument and candle interval. Compare the current candle with completed candles. | The last candle can still change. Crypto and stock perpetuals have distinct instruments. |
 | Orderbook | Compare the best bid and ask at the spread. Read size at one level and cumulative size across levels. Use the display controls to switch sides or aggregation. | Switching the size unit changes the quantities. Resting depth can be cancelled before it trades. |
-| Recent trades | Read executed trades in time order. Compare their prices with the book. | A trade print records a fill. A displayed order can still be waiting. |
+| Time & Sales | Read executed trades in time order. Compare their prices with the book. | A trade print records a fill. A displayed order can still be waiting. |
 | Open interest | Set the period and compare open contracts with price over the same interval. | Check whether the unit is contracts, base asset or USD. |
 | Funding | Read the rate, its interval and the next settlement time. Use funding history for earlier settlements. | A projected rate can change before settlement. |
 | Liquidations | Select the market and time window. Inspect the size, side and timestamp of observed liquidations. | A historical liquidation and a price level where another position could liquidate describe different events. |
@@ -17,4 +29,15 @@ description: "Choose a widget for a market question and interpret its units, tim
 | Economic calendar | Choose a day, then read its releases and scheduled times. | Check the displayed time zone. An empty actual value may mean the figure has yet to be released. |
 | Positions and open orders | Select your account. Review live size and entry in Positions, and resting orders in Open Orders. | A partially filled order can appear in both views. Use Trade History for individual fills. |
 
-To discuss a specific reading, attach the widget from its title. Include the market, interval and field you are comparing. See [workspace controls](/terminal/workspace).
+## Find a view by the question you are asking
+
+| Question | Open in Add Widget | What to compare |
+| --- | --- | --- |
+| Did a move coincide with news? | Market → news, X posts or the economic calendar | Match the publication or release time to the candle. A headline may describe an earlier event. |
+| Was the move specific to one venue? | Derivatives → open interest or exchange trading activity | Use a common interval. Open interest measures outstanding contracts, volume measures executed turnover. |
+| Where are positions exposed if price moves? | Liquidations → public position liquidation levels or a liquidation map | Examine the side, price distance and coverage. Use liquidation history to review events that have already occurred. |
+| Do a few wallets account for the move? | Smart money → holding distributions or trader cohorts | Check position size alongside wallet count. A handful of large positions can dominate the total. |
+| Is activity concentrated in one Solana token? | Meme · Spot → holders or flow | Select the token by its mint address. Read ownership concentration alongside recent trades for the same token. |
+| What would a different position size change? | Risk → trade calculators | Choose the calculator for the question, enter your assumptions, and read the estimated result before opening the order ticket. |
+
+If two panels disagree, compare their market, venue, unit and last observation time first. An empty personal activity panel can also mean the selected account has no fills during that period.
