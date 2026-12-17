@@ -1,18 +1,78 @@
 ---
-title: "Clypt user guide"
-description: "Find your way from your first public chart to a filled order, a copied position or a wallet transfer."
-sidebarTitle: "User guide"
+title: "Clypt docs"
+description: "How the terminal, Island and every widget work, from your first question to a filled order."
+sidebarTitle: "Home"
+mode: "frame"
 ---
 
-<Frame caption="The Standard workspace. Switch desks across the top, read depth beside the chart and prepare orders on the right.">
-  ![The Standard workspace. Switch desks across the top, read depth beside the chart and prepare orders on the right.](/images/terminal/workspace-en.webp)
+<div className="cl-hero">
+  <p className="cl-hero-eyebrow">Clypt docs</p>
+  <div className="cl-hero-title">Rise above the noise.<br />See the market clearly.</div>
+  <p className="cl-hero-sub">Clypt is a trading terminal with an AI secretary built in. Island answers your questions, watches the market while you work and hands you the order ready to send. Around it, a workspace of 60+ widgets puts charts, books, liquidations, whales and news on one screen.</p>
+  <div className="cl-hero-actions">
+    <a className="cl-btn cl-btn-light" href="/get-started">Start here</a>
+    <a className="cl-btn cl-btn-glass" href="/island/overview">Meet Island</a>
+  </div>
+  <div className="cl-hero-stage">
+    <div className="cl-island" aria-hidden="true">
+      <span className="cl-ring"><i>.</i><i>.</i><i>.</i><i>.</i><i>.</i><i>.</i></span>
+      <span className="cl-island-text">
+        <span className="cl-island-line">Ask or Hand off</span>
+        <span className="cl-island-line">Why did BTC drop in the last hour?</span>
+        <span className="cl-island-line">Alert me if BTC drops 3% from here</span>
+        <span className="cl-island-line">Remind me 30 minutes before CPI</span>
+        <span className="cl-island-line">Draw support and resistance on SOL 4h</span>
+      </span>
+      <span className="cl-island-kbd">⌘K</span>
+    </div>
+  </div>
+</div>
+
+<div className="cl-home">
+
+<div className="cl-facts">
+  <div className="cl-fact"><div className="cl-fact-v">8</div><div className="cl-fact-k">agents in Island's crew. Four watch all the time, four work when asked.</div></div>
+  <div className="cl-fact"><div className="cl-fact-v">60+</div><div className="cl-fact-k">widget views in the Add Widget drawer, across 7 sections.</div></div>
+  <div className="cl-fact"><div className="cl-fact-v">5</div><div className="cl-fact-k">ready-made workspaces open on your first visit.</div></div>
+  <div className="cl-fact"><div className="cl-fact-v">0.015%</div><div className="cl-fact-k">Clypt's fee on filled perp notional, on every plan.</div></div>
+</div>
+
+## Two things make Clypt different
+
+<div className="cl-pillars">
+  <a className="cl-pillar" href="/island/overview">
+    <span className="cl-pillar-media"><img src="/images/home/pillar-island.webp" alt="" /></span>
+    <span className="cl-pillar-kicker">Clypt Island</span>
+    <span className="cl-pillar-title">A secretary that reads the market with you</span>
+    <span className="cl-pillar-body">Ask a question and get a verdict first, with the evidence placed in your workspace. Hand off a level or a release and Island watches it. Nothing is ever traded without your press.</span>
+    <span className="cl-pillar-go">→</span>
+  </a>
+  <a className="cl-pillar" href="/widgets/overview">
+    <span className="cl-pillar-media cl-pillar-mosaic"><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4501.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4501.svg" alt="" /></span><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4502.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4502.svg" alt="" /></span><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/5470-4626.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5470-4626.svg" alt="" /></span><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14058.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14058.svg" alt="" /></span><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/6886-13836.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6886-13836.svg" alt="" /></span><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/6893-15135.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6893-15135.svg" alt="" /></span><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0008.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0008.svg" alt="" /></span><span className="cl-pillar-thumb"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14057.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14057.svg" alt="" /></span></span>
+    <span className="cl-pillar-kicker">Workspace and widgets</span>
+    <span className="cl-pillar-title">Build your screen, widget by widget</span>
+    <span className="cl-pillar-body">Pick from charts, order books, funding, open interest, liquidation maps, whale flows, options, news and on-chain data. Link widgets to a chart and they follow its market.</span>
+    <span className="cl-pillar-go">→</span>
+  </a>
+</div>
+
+<Frame caption="The Standard workspace on a first visit: chart, order book and trades, the account dock below and the order ticket on the right. Island is the black pill at the top.">
+  <img className="cl-only-light" src="/images/workspace/templates/standard.webp" alt="The Clypt terminal in the Standard workspace" />
+  <img className="cl-only-dark" src="/images/workspace/templates/standard-dark.webp" alt="The Clypt terminal in the Standard workspace" />
 </Frame>
 
-<CardGroup cols={2}>
-  <Card title="Build a workspace" icon="table-columns" href="/terminal/add-widgets">Add an order book, split a panel and link its market to a chart.</Card>
-  <Card title="Read a trading widget" icon="chart-column" href="/terminal/trade-widgets">Trace a price from a resting order through a public trade to your own fill.</Card>
-  <Card title="Ask Island" icon="comment" href="/terminal/assistant">Attach a panel, inspect the evidence and return to the same thread.</Card>
-  <Card title="Copy a trader" icon="users" href="/terminal/copy">Inspect the leader, preview the allocation and choose how to size entries.</Card>
-  <Card title="Fund an account" icon="wallet" href="/terminal/funding">Choose a USDC network, bank rail or card checkout.</Card>
-  <Card title="Withdraw or transfer" icon="arrow-right-arrow-left" href="/terminal/transfers">Choose between moving trading balances and sending funds to a wallet.</Card>
+## Find your way
+
+<CardGroup cols={3}>
+  <Card title="Get started" icon="flag" href="/get-started">Sign in, answer three setup questions and learn the screen in ten minutes.</Card>
+  <Card title="Ask Island" icon="sparkles" href="/island/asking">Open the chat, attach a widget and read a verdict-first answer.</Card>
+  <Card title="Hand off an alert" icon="bell" href="/island/alerts">Prices, releases, whales, indicators and wallets, confirmed on one card.</Card>
+  <Card title="Add a widget" icon="grid-2-plus" href="/workspace/add-widget">Browse the drawer by section, search it or drag a view onto a pane.</Card>
+  <Card title="Link to a chart" icon="link" href="/workspace/linking">Drag a link square onto a chart so a widget follows its market.</Card>
+  <Card title="Place an order" icon="arrow-right-arrow-left" href="/trading/order-ticket">Market, limit and eight advanced types, with every number explained.</Card>
+  <Card title="Copy a trader" icon="users" href="/copy/find-traders">Compare traders, open their full record and copy with your own limits.</Card>
+  <Card title="Fund the account" icon="wallet" href="/funds/deposit">USDC on Arbitrum or Solana, a card or a bank transfer.</Card>
+  <Card title="Plans and credits" icon="receipt" href="/island/plans-and-credits">Free, Pro and Elite, what a credit buys and what is always free.</Card>
 </CardGroup>
+
+</div>

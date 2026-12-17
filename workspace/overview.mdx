@@ -1,0 +1,153 @@
+---
+title: "Workspaces"
+description: "Workspace tabs in the Clypt terminal: the five starter layouts, the + menu, tab actions, limits, how layouts are saved and every keyboard shortcut."
+sidebarTitle: "Overview"
+---
+
+A workspace is one tab of the terminal: a set of widgets arranged in panes, with its own chart links. Keep one tab per job, such as reading liquidations or reviewing your trades, and switch between them instead of rebuilding a screen.
+
+The header, the Island pill and the order panel stay put while you switch tabs. Everything between them belongs to the tab.
+
+## The five starter workspaces
+
+Your first visit opens five tabs, with **Standard** in front. Each one starts on BTC. They are ordinary tabs: rename them, rearrange them, close them or add to them.
+
+A fresh page load always opens on Standard. If you closed Standard, it opens on the first layout tab you have.
+
+<Tabs>
+  <Tab title="Standard">
+    **Chart, order book and positions.** The everyday trading screen: a wide chart, a pane with **Orderbook** and **Trades**, and the account dock across the bottom with **Positions**, **Copy Trade**, **Open Orders**, **Trade History**, **Funding History**, **Order History** and **Equity**.
+
+    <Frame caption="Standard: chart, order book and trades, the account dock below and the order panel on the right.">
+      <img className="cl-only-light" src="/images/workspace/templates/standard.webp" alt="The Standard workspace" />
+      <img className="cl-only-dark" src="/images/workspace/templates/standard-dark.webp" alt="The Standard workspace" />
+    </Frame>
+  </Tab>
+  <Tab title="Liquidation Radar">
+    **Liquidation map, history and heatmap.** Four panes: a chart with its liquidation layer on, **Hyperliquid Liquidation Map**, **Liquidation History · Short / Long** and **Liquidation Heatmap**. Use it to see where forced selling or buying would start and how much has already happened.
+
+    <Frame caption="Liquidation Radar: the chart, the liquidation map, liquidation history and the heatmap.">
+      <img className="cl-only-light" src="/images/workspace/templates/liquidation-radar.webp" alt="The Liquidation Radar workspace" />
+      <img className="cl-only-dark" src="/images/workspace/templates/liquidation-radar-dark.webp" alt="The Liquidation Radar workspace" />
+    </Frame>
+  </Tab>
+  <Tab title="Whale Watch">
+    **Ranked traders, recent moves and long/short ratio.** On the left, **Ranked trader exposure** and **Recent moves** share a pane. On the right, the chart sits above **Hyperliquid Long/Short Trader Ratio** and **Trader cohorts**. Click any wallet to open that trader's details.
+
+    <Frame caption="Whale Watch: ranked traders on the left, the chart and long/short ratio on the right.">
+      <img className="cl-only-light" src="/images/workspace/templates/whale-watch.webp" alt="The Whale Watch workspace" />
+      <img className="cl-only-dark" src="/images/workspace/templates/whale-watch-dark.webp" alt="The Whale Watch workspace" />
+    </Frame>
+  </Tab>
+  <Tab title="News & Events">
+    **Feed, chart and economic calendar.** **Feed** on the left, the chart and **Crypto Fear & Greed Index** in the middle with **Related assets** under them, and the **Economic calendar** on the right.
+
+    <Frame caption="News & Events: the feed, the chart with related assets, and the economic calendar.">
+      <img className="cl-only-light" src="/images/workspace/templates/news-events.webp" alt="The News & Events workspace" />
+      <img className="cl-only-dark" src="/images/workspace/templates/news-events-dark.webp" alt="The News & Events workspace" />
+    </Frame>
+  </Tab>
+  <Tab title="Portfolio Check">
+    **Trade review, positions, risk and history.** The chart beside **Trading review** and **Options implied volatility**. Below, **Positions**, **Open Orders**, **Position risk**, **Copy Trade** and **My assets** in one pane, and **Trade History**, **Funding History** and **Order History** in another. Most of it needs you to be signed in.
+
+    <Frame caption="Portfolio Check, signed out: the account panes ask you to sign in.">
+      <img className="cl-only-light" src="/images/workspace/templates/portfolio-check.webp" alt="The Portfolio Check workspace" />
+      <img className="cl-only-dark" src="/images/workspace/templates/portfolio-check-dark.webp" alt="The Portfolio Check workspace" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+If you answered the setup questions, a sixth tab, **My Workspace**, is laid out from your answers and carries the Clypt mark. See [Get started](/get-started).
+
+## Open a new tab
+
+Press **+** at the end of the tab strip. The **New workspace layout** menu lists each starter layout with a miniature of its panes and a one-line description, then **Blank workspace**.
+
+| Choice | Description in the menu |
+|---|---|
+| **Standard** | Chart, order book and positions |
+| **Liquidation Radar** | Liquidation map, history and heatmap |
+| **Whale Watch** | Ranked traders, recent moves and long/short ratio |
+| **News & Events** | Feed, chart and economic calendar |
+| **Portfolio Check** | Trade review, positions, risk and history |
+| **Blank workspace** | Start with an empty canvas |
+
+A choice always opens a **new** tab and never replaces the one you are on, so it is also how you get back a starter layout you closed. The new tab is named after the layout, or **Untitled** for a blank one.
+
+A blank tab reads **No widgets in this workspace**, and the Add Widget drawer opens by itself so you can pick the first view. See [Add a widget](/workspace/add-widget).
+
+## Work with tabs
+
+| To | Do this |
+|---|---|
+| Switch tabs | Click a tab, press <kbd>[</kbd> or <kbd>]</kbd>, or press <kbd>1</kbd>–<kbd>9</kbd> for the first nine. With a tab focused, <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> also move. |
+| Rename | Double-click the tab, or focus it and press <kbd>F2</kbd>. Up to 80 characters. <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels. |
+| Reorder | Drag a tab sideways, like a browser tab. Or use **Move left** and **Move right** in the tab menu. |
+| Close | Press the **×** on the tab. The last remaining tab can't be closed. |
+| Close several | Right-click a tab, then **Close other tabs** or **Close tabs to the right**. Each shows how many tabs it will close. |
+| Open the tab menu | Right-click a tab, or focus it and press <kbd>Shift</kbd> <kbd>F10</kbd> or the menu key. |
+
+There is no duplicate for a whole tab. Open another copy of a starter layout from **+**, or duplicate single widgets from their title menu ([Arrange](/workspace/arrange#the-title-menu)).
+
+When there are more tabs than fit, arrows appear at the ends of the strip: **Show earlier tabs** and **Show later tabs**.
+
+## Limits
+
+| Limit | Value |
+|---|---|
+| Open tabs | 24. The **+** button turns off at 24. |
+| Widgets per tab | 24 |
+| Charts per tab | 4 |
+| Polymarket Chart per tab | 2 |
+| **Positions & activity** | Adds seven tabs, one per account view, and counts as 7 of the 24 |
+| Smallest pane | 220 × 124 px |
+
+The drawer tells you when a tab is full: "This page is full. Remove a widget to add another."
+
+## How your layout is saved
+
+| You are | What happens |
+|---|---|
+| **Signed in** | Every change is saved to your account 2 seconds after you make it, and again when you leave the page. Your tabs follow you to other browsers and devices. If two windows change the layout at once, the changes are merged rather than one overwriting the other. |
+| **Signed out** | Nothing is saved. Your changes last for this browser session, and a reload brings back the five starter workspaces. |
+
+While a save is on its way the tab strip shows **Saving…**. If a save fails, it shows **Not saved · Retry**. Press it to try again.
+
+A few things stay in this browser rather than in your account: chart drawings and indicators ([Chart](/workspace/chart#drawings-and-indicators)), the chart's **LIQ** and **Chart events** switches, and the drawer's Block or List view.
+
+## Research tabs from Island
+
+When you ask Island a research question, the answer opens its evidence in a workspace tab of its own: the charts, books and tables it read. The tab shows the market's logo and a count of its widgets, with a spinner while the answer is still being written.
+
+Every new question gets a new tab. The three newest research tabs stay open, and older ones close into the conversation. Reopen the conversation and its tab comes back as it was. The tab you are looking at is never closed.
+
+A research tab becomes yours, and stays, when you:
+
+- rename it,
+- add a widget of your own to it, or
+- tick **Keep for follow-up questions** in one of its widgets' settings.
+
+Research tabs count toward the 24-tab limit. At the limit, no new research tab opens. See [Reading an answer](/island/answers).
+
+## Keyboard shortcuts
+
+These work anywhere in the terminal except while you are typing in a field. Press the key on its own, without <kbd>⌘</kbd>, <kbd>Ctrl</kbd> or <kbd>Alt</kbd>.
+
+| Key | Action |
+|---|---|
+| <kbd>A</kbd> | Open **Add Widget** |
+| <kbd>[</kbd> / <kbd>]</kbd> | Previous / next workspace tab |
+| <kbd>1</kbd>–<kbd>9</kbd> | Go to tab 1–9 |
+| <kbd>O</kbd> | Open or close the order panel. Only below 1024 px wide, where the panel is a sheet. Wider, it is always open. |
+| <kbd>F2</kbd> | Rename the focused tab |
+| <kbd>⌘K</kbd> or <kbd>⌘J</kbd> | Open or close the Island chat (<kbd>Ctrl K</kbd> / <kbd>Ctrl J</kbd> on Windows) |
+| <kbd>Esc</kbd> | Close the drawer, a menu or the order sheet; cancel a drag; restore an expanded pane |
+
+Tab switching keys pause while the Add Widget drawer is open. Keys for moving panes and resizing are in [Arrange](/workspace/arrange#keyboard).
+
+<Info>On a phone (800 px wide or less) there are no workspace tabs. The phone gets its own terminal. See [Clypt on your phone](/mobile/phone).</Info>
+
+<CardGroup cols={2}>
+  <Card title="Next: Add a widget" icon="arrow-right" href="/workspace/add-widget">The drawer, its sections, search and drag-to-place.</Card>
+  <Card title="Arrange panes" icon="table-cells-large" href="/workspace/arrange">Move, split, stack, resize and close widgets.</Card>
+</CardGroup>

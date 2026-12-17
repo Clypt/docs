@@ -1,0 +1,132 @@
+---
+title: "Clypt on your phone"
+description: "The phone terminal at 800 px wide or less: market header, chart, book and trades, the Analysis sheet, your account, Long and Short, and the Clypt tab."
+sidebarTitle: "Phone"
+---
+
+On a screen 800 px wide or less, Clypt opens a terminal built for one hand instead of shrinking the desktop. There are no workspace tabs or panes. One market fills the screen, your account sits under it, and **Long** and **Short** stay within reach of your thumb.
+
+<div className="cl-phone"><img src="/images/mobile/phone-terminal.webp" alt="The Clypt phone terminal on BTC-USDC: market header, the Chart, Order book and Trades switch with Analysis, a 1h chart, the account tabs, Long and Short buttons and the bottom bar" /></div>
+<p className="cl-phone-cap">The phone terminal, signed out, on BTC-USDC.</p>
+
+The phone keeps its own layout on each device. Nothing you change on the phone touches your desktop workspaces, and the reverse is true too. It starts on BTC with a 1h chart.
+
+## The screen, top to bottom
+
+| Part | What it holds |
+|---|---|
+| **Header** | The Clypt logo, your total balance, **Deposit**, the bell and your account. Signed out, **Get Started** replaces the last three. |
+| **Market header** | The market (press it to change), your margin and leverage, the price and its 24h change. A second row scrolls sideways. |
+| **Stage** | **Chart**, **Order book** or **Trades**, one at a time, plus **Analysis** for every other view. |
+| **Account area** | **Positions**, **Orders**, **Copy**, **History** and **Assets**. |
+| **Long** · **Short** | Open the order ticket. |
+| **Bottom bar** | **Terminal**, **Copy Trade**, **Community** for members, and **Clypt**. |
+
+## The market header
+
+Press the market, for example **BTC-USDC ▾**, to open the full-height **Markets** sheet. It is the same picker as on desktop, with **All**, **Crypto**, **Stocks** and **Meme · Spot**. See [The chart](/workspace/chart#choose-a-market).
+
+Beside it, a chip shows your margin mode and leverage, such as **Cross · 10×**. Press it to open the order ticket and change them. Signed out it shows the market's cap, such as **Up to 40×**. A delisted market shows **Delisted**.
+
+The second row scrolls sideways: **Mark**, **Oracle**, **Funding** (the rate and a countdown to the next payment), **Open interest** and **24h volume**.
+
+On a Solana spot token the header shows **Spot**, the price and its 24h change, then **Safety**, **Market cap**, **Liquidity**, **24h volume**, **Holders**, **Top 10**, **Dev**, **Age** and **Address**. Press the address to copy it. See [Spot](/trading/spot).
+
+## Chart, order book and trades
+
+The switch under the header shows one at a time: **Chart**, **Order book** or **Trades**. On a spot token, **Depth** takes the order book's place, because tokens trade against pools rather than resting orders.
+
+They are the same widgets as on desktop, with the same controls. The chart has its intervals, chart type, indicators and toolbar switches, and keeps its interval and indicators in the phone's own memory. See [The chart](/workspace/chart).
+
+### Analysis views
+
+**Analysis** opens a full-height sheet with every view from the desktop's Add Widget drawer, listed by section.
+
+- Search with the **Search** box at the top.
+- **Opened last** keeps your six most recent views at the top.
+- A view opens full screen, with a back arrow to return. Views are read one at a time and never added to a layout.
+
+If part of the list doesn't load, the sheet says "Some market views could not be loaded." with **Retry**.
+
+## Your account
+
+The account area sits under the chart with five tabs. **Positions** and **Orders** show how many you have open; the positions count includes spot holdings.
+
+| Tab | What it shows |
+|---|---|
+| **Positions** | Your perp positions and spot holdings |
+| **Orders** | Orders waiting to fill |
+| **Copy** | Your copies |
+| **History** | **Trades**, **Funding** and **Orders**, each as its own list |
+| **Assets** | Your balances |
+
+It has two heights. Short, it shares the screen with the chart and shows one line per position. Tall, it covers the chart and shows full cards. To open it, pull the tab row up, tap the handle, tap a tab twice or tap a position. The arrow at the end of the tabs reads **Open the account** or **Show the chart**. **Copy**, **History** and **Assets** always open tall.
+
+Signed out, the area reads **Sign in to view your account**.
+
+### Position and order cards
+
+A **position card** shows **Size**, **Value**, **Margin**, **Entry**, **Mark**, **Liq. price**, **TP**, **SL** and **Funding**.
+
+- **TP / SL** opens the take-profit and stop-loss editor.
+- **Close** offers **Limit** or **Market**.
+- The pen beside **Margin** adds or removes margin on an isolated position.
+- The share icon makes a card of the trade to share.
+
+A position held by one of your copies reads **TP / SL · Set by the copy** and closes at market only. See [Positions](/trading/positions).
+
+An **order card** shows **Price**, **Size**, **Value**, **Trigger** and when it was **Placed**, with **Cancel**. A TWAP also shows **Filled**, **Avg price** and **Time left**.
+
+## Long and Short
+
+**Long** and **Short** sit at the bottom of the terminal. On a spot token they read **Buy** and **Sell**. Each opens the **Order ticket** as a bottom sheet, titled with the market and set to the side you pressed. It is the same ticket as on desktop. See [Order ticket](/trading/order-ticket).
+
+After you place an order, the account area switches to **Positions** for a market order or **Orders** for anything that rests. Signed out, the buttons open sign-in.
+
+In the United States, **Long** and **Short** are turned off on perp markets, with the note "Perps aren't available in the United States". Spot **Buy** and **Sell** still work.
+
+## The bottom bar and the Clypt tab
+
+The bar at the bottom of every product page holds **Terminal**, **Copy Trade**, **Community** (for members) and **Clypt**. There is no Island pill on a phone. The **Clypt** tab takes its place.
+
+| The Clypt tab | When |
+|---|---|
+| Plain chat icon | Nothing is waiting. |
+| **Green and breathing** | Clypt is answering, or research is running, while the chat is closed. |
+| **Green with a count**, up to **9+** | Alerts, replies, a finished answer or a card that needs your press arrived while the chat was closed. The icon blinks three times for each new one. |
+| Highlighted | The chat is open. Press again to go back to the terminal. |
+
+The count clears when you open the chat. If one item is waiting, a press takes you straight to it: a finished answer, a critical alert, a card to confirm, or your morning brief.
+
+The chat opens full screen above the bottom bar. Its header has the chat title (press it for your other chats), the bell, settings and **New chat**. Unlike on desktop, the chat stays open while Clypt answers, and cards such as alert confirmations or prepared orders appear right in the conversation. See [Asking Island](/island/asking).
+
+Signed out, you can open the chat and type. Sending starts sign-in, and your question waits in the composer afterwards.
+
+## Balance, account and deposits
+
+On a phone these open as sheets from the bottom of the screen.
+
+- **Your total** in the header opens **My wallet**: your total assets, split into **Perps** (crypto and stocks), **Copy trading** and **Spot** (cash and tokens), with **Deposit**, **Withdraw**, **Transfer** and **View my wallet**. On a phone the header shows the figure without the word "Total".
+- **Your account** opens the **Account** sheet: who is signed in, your total with **Deposit** and **Withdraw**, then **My Account**, **Plan**, **Performance**, **Wallet**, **Rewards & Referrals**, **Security**, **Settings**, **Feedback & bug reports** and **Log out**.
+- **Deposit** in the header opens the deposit options. See [Deposit](/funds/deposit).
+- Withdrawals open as a panel from the bottom. See [Withdraw and transfer](/funds/withdraw-and-transfer).
+
+Alert links from Telegram open on the phone too: **Open** on an alert shows it in the chat's **Received** list.
+
+## What stays on desktop
+
+| Desktop only | On a phone instead |
+|---|---|
+| Workspace tabs and the five starter layouts | One terminal per device |
+| The Add Widget drawer, dragging, splitting and resizing | The **Analysis** sheet, one view at a time |
+| Linking widgets to charts | Everything follows the one market on screen |
+| The order panel on the right | **Long** and **Short** open the ticket as a sheet |
+| The Island pill and <kbd>⌘K</kbd> | The **Clypt** tab |
+| Keyboard shortcuts and the Terminal guide | Not needed |
+
+The setup questions for a new account do run on a phone. At the end, the setup screen shrinks into the **Clypt** tab, and the phone terminal opens on the market and interval your answers chose.
+
+<CardGroup cols={2}>
+  <Card title="Island" icon="sparkles" href="/island/overview">What the Clypt tab opens: questions, alerts and prepared orders.</Card>
+  <Card title="Get started" icon="flag" href="/get-started">Sign in and answer the three setup questions.</Card>
+</CardGroup>

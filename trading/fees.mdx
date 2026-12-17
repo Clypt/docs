@@ -1,0 +1,109 @@
+---
+title: "Fees"
+description: "What trading on Clypt costs: the 0.015% Clypt fee, Hyperliquid's exchange fee by tier, stock perps, Spot swaps, funding, deposits and withdrawals."
+sidebarTitle: "Fees"
+---
+
+Clypt charges **0.015%** of filled notional on every perpetual fill: maker or taker, at every volume tier, on every Island plan. Hyperliquid, the exchange that executes your perp orders, charges its own fee on top. Everything else on this page is either the exchange's or the network's, or it's shown to you before you confirm.
+
+## At a glance
+
+| What | Cost | Who charges it |
+|---|---|---|
+| Crypto perps, taker | **0.060%** all in at the base tier: 0.045% exchange + 0.015% Clypt | Hyperliquid and Clypt |
+| Crypto perps, maker | **0.030%** all in at the base tier: 0.015% exchange + 0.015% Clypt | Hyperliquid and Clypt |
+| Stock perps | Exchange fee at one fifth (growth mode) or twice (standard) the crypto schedule, + 0.015% Clypt | Hyperliquid and Clypt |
+| Solana Spot swaps | **1%** Clypt fee, plus the routing fee, price impact and network fee shown in **Total cost** | Clypt, the swap route and Solana |
+| Funding | Paid or received between traders every hour while you hold a perp | Not a fee |
+| Withdraw from Perps | **\$1** flat. Minimum withdrawal \$2. | Hyperliquid |
+| Withdraw from Spot | Solana network fee in SOL, and a one-time USDC account setup if the recipient has none | Solana |
+| Transfer Perps → Spot | \$1 withdrawal fee + bridge fee + a one-time USDC account the first time | Hyperliquid, the bridge and Solana |
+| Transfer Spot → Perps | Bridge fee | The bridge |
+| Deposit USDC | The network fee your sending wallet pays | The network |
+| Deposit by card | The provider fee in your live quote | The card provider |
+| Deposit by bank transfer | A percentage fee shown in your transfer instructions | The bank-transfer partner |
+| First deposit into a new copy wallet | 1 USDC, once per copy wallet | Hyperliquid |
+
+Opening and closing a position are each charged on their own filled value. Slippage isn't a fee, but it's a cost: see **Slippage** in the [order ticket's summary](/trading/order-ticket#the-summary-rows).
+
+## Perpetual fees
+
+Each perp fill pays two fees:
+
+- **Clypt's fee: 0.015% of filled notional.** It's the same for maker and taker, at every volume tier and on every plan. You approve it once when you [turn on trading](/trading/order-ticket#before-your-first-order).
+- **Hyperliquid's exchange fee.** A taker order takes liquidity from the book and pays the higher rate; a maker order rests on the book and pays the lower one. Both fall as your 14-day trading volume grows.
+
+For example, a \$10,000 taker fill on a crypto perp at the base tier costs **\$6.00**: \$1.50 to Clypt and \$4.50 to Hyperliquid.
+
+The order ticket has no fee row. It sets the estimated taker fee aside in **Available to trade** and **Available after**, so the numbers you see already allow for it. Each fill's fee is listed in [Trade History](/trading/positions#history-tabs).
+
+### Volume tiers
+
+Hyperliquid sets your tier from your 14-day trading volume. Clypt's 0.015% is the same on every row.
+
+| Tier | 14-day volume | Exchange maker | Exchange taker | All-in maker | All-in taker |
+|---|---|---|---|---|---|
+| T0 | Under \$5M | 0.015% | 0.045% | 0.030% | 0.060% |
+| T1 | \$5M and up | 0.012% | 0.040% | 0.027% | 0.055% |
+| T2 | \$25M and up | 0.008% | 0.035% | 0.023% | 0.050% |
+| T3 | \$100M and up | 0.004% | 0.030% | 0.019% | 0.045% |
+| T4 | \$500M and up | 0.000% | 0.028% | 0.015% | 0.043% |
+| T5 | \$2B and up | 0.000% | 0.026% | 0.015% | 0.041% |
+| T6 | \$7B and up | 0.000% | 0.024% | 0.015% | 0.039% |
+
+These are Hyperliquid's standard rates. Staking, market-specific discounts and rebates on Hyperliquid can change the exchange part.
+
+**Your tier.** Settings → **Trading** → **Fee tier** shows your tier and taker rate, for example "T0 · 0.060% taker". **Details** opens **Account → Rewards & Referrals → Fees**, which shows your **Current tier**, your **14-day volume** and how much more volume reaches the next tier.
+
+### Stock perps
+
+Stock perps trade on Hyperliquid's XYZ markets, which are priced on their own scale. Clypt's fee is 0.015% on both.
+
+| Mode | Exchange fee | All-in taker at T0 |
+|---|---|---|
+| Growth mode (most XYZ markets) | One fifth of the crypto schedule | 0.024% |
+| Standard | Twice the crypto schedule | 0.105% |
+
+Hyperliquid shows which mode applies on each market. The fee calculator on the [Pricing page](https://clypt.ai/fees#estimate) prices a fill for either mode at any tier.
+
+## Spot swap fees
+
+Each Solana Spot swap pays Clypt's **1%** fee. The ticket's **Total cost** row shows it together with the routing fee and price impact, and hovering it breaks them out with the network fee (or "covered for you"). The first time you buy a token, Solana also charges once to open that token's account in your wallet. You see all of it before you press **Buy** or **Sell**. See [Spot](/trading/spot#limits-and-costs).
+
+## Funding
+
+Funding is not a Clypt fee. It's a payment between longs and shorts on a perp market that keeps the perp's price close to the underlying. Depending on the rate's sign and your side, you either pay or receive it while you hold the position.
+
+You can see it in three places: the **Funding** column of [Positions](/trading/positions#positions) (since the position opened), [Funding History](/trading/positions#history-tabs) (every payment), and the funding rate and countdown on each market.
+
+## Deposits and withdrawals
+
+| Action | Cost | Minimum |
+|---|---|---|
+| Deposit USDC on Arbitrum One | Network fee | 10 USDC |
+| Deposit USDC on Solana | Network fee | No app limit |
+| Deposit by card | Provider fee, shown in your live quote | \$1, and at least 10 USDC must arrive after fees when funding Perps |
+| Deposit by bank transfer | Shown in your transfer instructions. The published rate is 1%, and your bank may charge its own wire fee. | Shown in your transfer instructions |
+| Withdraw from Perps | \$1 flat. It covers the Arbitrum network cost; Clypt adds nothing. | \$2 |
+| Withdraw from Spot | Solana network fee in SOL, plus a one-time USDC account setup if the recipient has none. No Clypt fee. | No app minimum |
+| Transfer Perps → Spot | \$1 withdrawal fee + bridge fee + one-time USDC account | \$10 (maximum \$250,000) |
+| Transfer Spot → Perps | Bridge fee | \$10 (maximum \$250,000) |
+
+The dialog shows every cost line and **You receive** before you confirm. See [Deposit](/funds/deposit) and [Withdraw and transfer](/funds/withdraw-and-transfer).
+
+## Copy trading
+
+Copying a trader adds no Clypt fee of its own: the copy's fills pay the same perp fees as yours. The first time a copy wallet receives money, Hyperliquid charges 1 USDC once, so \$50 sent arrives as \$49. See [Start and manage a copy](/copy/start-and-manage).
+
+## Trading-fee rewards
+
+Trading earns Island credits. Every \$0.40 in confirmed trading fees earns 1 credit, and unused reward credits carry over: they never expire. A notice in Island tells you when new credits land. See [Plans and credits](/island/plans-and-credits).
+
+## Referral commission
+
+When someone signs up with your referral code or link, they join your referral network. Once the Clypt team grants you a commission rate, their eligible trading fees earn you commission, which you can pay out as USDC to your Hyperliquid account from 10 USDC. Referred traders pay the same fees. See [Rewards & Referrals](/account/overview#rewards-and-referrals).
+
+<CardGroup cols={2}>
+  <Card title="Order ticket" icon="arrow-right-arrow-left" href="/trading/order-ticket">Where the fee is set aside before you place an order.</Card>
+  <Card title="Plans and credits" icon="receipt" href="/island/plans-and-credits">Island plans are separate from trading fees.</Card>
+</CardGroup>

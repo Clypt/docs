@@ -1,0 +1,181 @@
+---
+title: "Briefings"
+description: "What Island tells you without being asked: the morning brief, liquidation warnings, coaching, trade reviews and market finds. None of it uses credits."
+sidebarTitle: "Briefings"
+---
+
+Island doesn't wait for questions. The crew watches your positions, your trading and the market, and speaks up when something is worth your attention. Every briefing on this page is free. **None of them use credits.**
+
+You choose which ones you get in Island's settings. Open the room, press the gear in its header, and use the **Alerts** and **Morning brief** tabs. Where each one is delivered (Island, Telegram or browser push) is set on the **Delivery** tab. See [Inbox and Telegram](/island/inbox-and-telegram#choose-where-alerts-go).
+
+## At a glance
+
+| Briefing | When it arrives | Plan | Can you turn it off |
+|---|---|---|---|
+| [Morning brief](#morning-brief) | At 07:00, 08:00 or 09:00 your time | Pro, Elite | Yes |
+| [Welcome back](#welcome-back) | Your first visit of the day, and when you return to a tab left for 3 hours or more | All | No |
+| [Liquidation warning](#liquidation-warnings) | A position comes within your warning distance, then again at 2% | All | **No** |
+| [Coach warnings](#coach-warnings) | A position's loss on margin passes −5%, −10%, then every further −10% | All | Yes |
+| [Trade review](#trade-review) | After you close a whole position or a copy ends | Pro, Elite | Yes |
+| [Weekly trading review](#weekly-trading-review) | Mondays from 09:00 your time, after 3 or more closed trades that week | All | Yes |
+| [What holding costs you](#what-holding-costs-you) | Funding on a position you hold costs at least \$20 a day | All | Yes |
+| [News on your holdings](#news) | Material news on a market you hold | All | Yes |
+| [Market discovery](#market-discovery) | The crew finds a flow the chart doesn't show yet | All | Yes |
+| [Smart money](#smart-money) | A top-100 wallet opens or adds \$1M or more | All | Yes |
+
+Island also tells you about your own fills, take-profits and stop-losses, copied traders' entries and exits, and deposits and withdrawals. Each has its own switch on the **Alerts** tab.
+
+## Morning brief
+
+One page every morning, written overnight and ready at the hour you pick. It covers what happened to your positions and markets while you slept, what is on today's calendar and which of your alerts fired.
+
+<Frame caption="The morning brief in the room: your positions first, then the markets you hold and watch, then sectors.">
+  <img src="/images/island/room-brief.webp" alt="The morning brief in the Island room: Good morning, overnight BTC up 1.4 percent, a My positions section with tiles for overnight estimate, open P&L and distance to liquidation, and a Markets you hold and watch section with Set alert buttons" />
+</Frame>
+
+The brief opens in the room. Each section has numbers you can act on:
+
+- **My positions** shows each position with tiles for **overnight est.**, **open P&L**, **to liquidation** and the price **At review**.
+- **Markets you hold and watch** marks the levels that matter (**resistance**, **support**, **my liquidation**, **night high**, **night low**), followed by **Sectors**.
+- **Set alert** on a market writes an alert sentence into the composer, ready to send.
+- **Key news** adds a **For me ·** line when a story touches what you hold.
+
+You can also ask for it any time: "open my morning brief".
+
+### Set up your brief
+
+Open the **Morning brief** tab in settings.
+
+| Setting | Choices | Default |
+|---|---|---|
+| **Receiving time** | 07:00, 08:00 or 09:00, your time | 07:00 |
+| **Days** | **Everyday** or **Weekdays** | Everyday |
+| **Include my positions** | On or off | On |
+| **Watchlist** | Up to 10 markets. Markets you hold are added automatically. | Empty |
+| **Sections** | Any of the sections below, in the order you pick. Keep at least one. | See below |
+| **Send to** | **Clypt Island**, **Telegram** or both | Clypt Island |
+
+| Section | In the brief it reads | On by default |
+|---|---|---|
+| Overnight prices | **Markets you hold and watch** and **Sectors** | Yes |
+| Position check | **My positions** | Yes |
+| Copied traders | **Copied traders** | No |
+| Funding & open interest | **Funding & open interest** | No |
+| Liquidation clusters | **Liquidation zones** | No |
+| Today’s calendar | **Today** | Yes |
+| Whales & smart money | **Whales** | No |
+| Top news | **Key news** | Yes |
+| Your alerts | **Alerts overnight** with a count | Yes |
+
+On Telegram, the brief arrives as a summary card with the remaining sections in a reply. Sending it to Telegram needs Telegram connected first, on the **Delivery** tab.
+
+<Note>
+The morning brief comes with Pro and Elite. On Free, the brief shows **The morning brief comes with Pro** with **See plans**. On a day you don't receive it, it reads **No brief today**.
+</Note>
+
+## Welcome back
+
+<div className="cl-panel cl-panel-wide"><img src="/images/island/arrival.webp" alt="The welcome-back card: net worth since your last visit, open positions, and three items to look at first with links, ending with Open your briefing" /></div>
+
+When you open Clypt for the first time in a day, Island catches you up. While it reads your account the card says **Catching you up**, then shows:
+
+- **Net worth since your last visit**, if you have been here before.
+- **Open positions**, if you have any.
+- Up to 3 things to look at first, each with a button that opens the alert or asks Island about it.
+
+The card stays until you press it or close it. Its last button opens your morning brief (**See today's briefing**). On Free it reads **View morning brief plans**.
+
+It comes once a day, and again if you return to a tab you left hidden for 3 hours or more.
+
+## Liquidation warnings
+
+The Positions agent checks your open positions every few seconds. When one comes within your warning distance of its liquidation price, you hear about it. When it comes within 2%, you hear again, urgently.
+
+<Frame caption="A position close to liquidation also shows on the pill, with the distance and the way to act on it.">
+  <img src="/images/island/live-risk.webp" alt="The Island showing BTC long liquidation risk: 3.6% to liquidation, a bar from Now 100,000 to Liquidation 96,400, and Ask Why and View position buttons" />
+</Frame>
+
+- **Choose the first distance.** On the **Alerts** tab, **Liquidation warning** offers **5%**, **3%** or **2%**. The default is 5%. You can also ask in chat for any distance up to 25%.
+- **They can't be turned off.** Liquidation warnings are Critical: they always show in Island, they stay open until you acknowledge them, and they ignore quiet hours.
+- **They reach your phone.** If you have Telegram connected and don't acknowledge the urgent 2% warning within 30 seconds, it goes to Telegram whether or not you are at the terminal, then again once a minute, up to 3 times. Acknowledging it in Island or with **Got it** in Telegram stops the repeats.
+- **They don't nag.** After a warning, the same position is warned again only once it has moved back beyond 7% and approached again.
+
+The pill shows a position's distance whenever it is within 7%. The figure turns red under 2%. See [Live activity on the pill](/island/overview#live-activity-on-the-pill).
+
+## Coach warnings
+
+The Coach watches your return on margin, the figure your positions table shows as ROE. When a position first passes a loss step (−5%, −10%, then every −10% down to −90%), the Coach speaks once for that step.
+
+Each warning gives you the position in numbers (entry, now, P&L, distance to liquidation), the market around it (24-hour move, funding, open interest, the nearest chart level and the latest story), and one or two lines on what that means for your risk. On Telegram, the warning comes with a **Set a stop** button.
+
+Turn it off with **Coach warnings** on the **Alerts** tab. From −50% the warning is treated as Critical.
+
+## Trade review
+
+When you close a whole position, or a copy ends, the Coach writes a review of that trade. A partial exit doesn't trigger one.
+
+The review shows how the trade went from entry to exit:
+
+- The exit reason (**Stop loss**, **Take profit**, **Liquidation**, **Manual close**) with the average entry and exit.
+- **What drove P&L**: your first entry against your adds, and fees.
+- **Range score**, out of 100: how well your entries and exits sat inside the price range while you held.
+- **Price & fills**: your buys and sells on the chart, with events and posts on X that landed in between.
+- For a copy: how the trader you copied behaved, and which of their orders were copied or skipped.
+
+Trade reviews are for Pro and Elite. Turn them off with **Trade review** on the **Alerts** tab.
+
+## Weekly trading review
+
+Every Monday from 09:00 your time, the first time you open Clypt, Island reads back your last seven days of trading. It needs 3 or more closed trades in that week, and it is written from your own fills.
+
+It covers:
+
+- Your trades, and the net after fees.
+- Win rate and profit factor.
+- Net by the hour you opened.
+- The habit that cost you most, such as re-entering right after a stop or sizing up after a loss.
+- One thing to look at next week.
+
+Turn it off with **Weekly trading review** on the **Alerts** tab.
+
+## What holding costs you
+
+When funding turns against a position you hold hard enough to matter, Island tells you what it costs: per day at the current rate, per week if it lasts, and as a share of the margin behind it. It speaks when the rate is at least 0.002% an hour and the cost is at least \$20 a day, and at most once per position every 12 hours.
+
+Turn it off with **What holding costs you** on the **Alerts** tab.
+
+## Market discovery
+
+The crew reads every market every five minutes, looking for flows the chart doesn't show yet: open interest building while price stalls, whales buying into negative funding, or longs crowding as momentum fades. Markets you trade come first.
+
+A find is only sent when it clears the bar, **at most one every two hours**, with up to three markets on a card. Each row shows the last four hours of price and open interest, what the flow means and the level to watch.
+
+Turn it off with **Market discovery** on the **Alerts** tab.
+
+## Smart money
+
+When one of the top 100 wallets by 30-day P&L opens or adds \$1M or more, Island tells you who (its rank and 30-day record), what (side, size and average entry), and how it sits against the crowd. Markets you hold or watch come first.
+
+You get at most one smart money card every two hours and 3 a day. The same wallet on the same market isn't repeated within 24 hours. The card has buttons for the wallet's activity and for asking about the market.
+
+Turn it off with **Smart money** on the **Alerts** tab.
+
+## News
+
+| Switch on the Alerts tab | What it sends | Default |
+|---|---|---|
+| **News on your holdings** | Material news on a market you hold, at most once per market every 30 minutes | On |
+| **News on markets you ask about** | Relevant news on markets you have asked about on several days | Off |
+| **News** | Releases and headlines as they land | On |
+| **Market signals** | Momentum signals on markets you follow | On |
+
+**News** and **Market signals** share a **Covers** choice: **My positions**, **Major coins** (BTC, ETH, SOL, HYPE, XRP), **Major stocks** (NVDA, TSLA, AAPL, MSFT, META) or **Everything**. Turning them off doesn't stop the News agent from answering your questions.
+
+## Follow-ups
+
+When something you discussed with Island happens, such as a level you talked about breaking, Clypt comes back to that conversation with a **Follow-up**. Follow-ups are switched with **Alerts you set** on the **Alerts** tab.
+
+<CardGroup cols={2}>
+  <Card title="Inbox and Telegram" icon="bell" href="/island/inbox-and-telegram">Where briefings arrive and how to get them on your phone.</Card>
+  <Card title="Alerts" icon="bullseye" href="/island/alerts">Hand off your own conditions to watch.</Card>
+</CardGroup>

@@ -1,0 +1,234 @@
+---
+title: "Smart money widgets"
+description: "Whale alerts, ranked traders, position distribution, trader cohorts, recent moves, public wallets and the trader details window."
+sidebarTitle: "Smart money"
+---
+
+The Smart money section reads public Hyperliquid accounts: the largest orders and transfers, what top-ranked traders hold, how positions are spread by size, entry and liquidation price, and which wallets just changed their positions. All of it is public data, so none of these widgets needs sign-in. A wallet address in any of them opens [Trader details](#trader-details).
+
+### Whale alerts
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4502.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4502.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Large trades, deposits and withdrawals.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+Large Hyperliquid perp orders and USDC bridge deposits and withdrawals, newest first, up to 100 rows. It refreshes every 15 seconds.
+
+| Control | Options |
+|---|---|
+| **Activity type** | **All**, **Trades**, **Transfers**. |
+| Window | **1H**, **24H** (default), **7D**. |
+| **Minimum amount** | **\$10K+**, **\$100K+** (default), **\$500K+**, **\$1M+**, **\$5M+**. |
+
+Each row shows the age (hover for the full time), the wallet, the action (**Bought**, **Sold**, **Deposited**, **Withdrew**) and asset, and the amount. A trade adds its price ("@ 98650") and, when the order filled in parts, the fill count ("3 fills"); a transfer shows its route, Arbitrum → Hyperliquid. An order that filled in several prints is one row. Green is a buy, red a sell.
+
+| Action | Result |
+|---|---|
+| Press the wallet | Opens [Trader details](#trader-details). |
+| Press the asset | Switches the linked chart to that market. |
+
+| State | What you see |
+|---|---|
+| Nothing over the floor | "No activity of \$100K+ in the past 24 hours" (with your filters) |
+| Load failed | **Could not load whale activity** |
+
+**Links:** own scope. It covers every Hyperliquid market. No sign-in.
+
+**Use it to** catch large orders and fresh deposits as they land.
+
+### Ranked trader exposure
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0008.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0008.svg" alt="" /></div>
+  <div><p className="cl-spec-line">What the best-performing accounts hold.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+What the top accounts by period PnL hold in the linked market.
+
+| Control | Options |
+|---|---|
+| **Ranked trader view** | **Holdings** or **Performance**. |
+| **Performance period** | **1D**, **7D**, **1M** (default), **All**. The ranking is by PnL over this period. |
+
+| View | Columns |
+|---|---|
+| **Holdings** | **# Trader** (the trader's rank), the ticker, and **Position** with **Long** or **Short**. Only ranked traders who hold the market now are listed. |
+| **Performance** | **Period PnL** and ROI for every ranked trader. |
+
+The hover caption gives the count, for example "12 of the top 100 hold BTC", the ranking basis ("Period PnL rank · top 100"), how many were not observed, and **Last saved ranking** when the newest ranking is not in yet. Press a row to open [Trader details](#trader-details).
+
+| State | What you see |
+|---|---|
+| No ranked trader holds it | "None of the top 100 hold BTC now" |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** see whether the best-performing accounts are long or short this market.
+
+### Position distribution
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0006.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0006.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Longs against shorts, by position size.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Public positions in the linked market, analysed seven ways.
+
+| **Holding analysis** | Opens as | What it shows |
+|---|---|---|
+| **Position size** | List | Holders ranked by position size. |
+| **Entry price** | Chart | Where positions were opened, by price. |
+| **Unrealized PnL** | List | Holders ranked by open profit or loss. |
+| **Liquidation price** | Chart | Where positions would liquidate, by price. Also added on its own as [Liquidation price distribution](/widgets/liquidations#liquidation-price-distribution). |
+| **Liquidation distance** | Chart | How far each position is from liquidation. |
+| **Entry × size** | Chart | Each position by entry price and size. Press a point to open [Trader details](#trader-details). |
+| **Markets** | List | Long and short exposure across the markets in scope. |
+
+A **Chart** / **List** toggle switches the view. On a price chart, **List** shows the wallets behind the plot.
+
+| Figure | Meaning |
+|---|---|
+| **Long** / **Short** | Long and short size held. When the whole market is shown, the sub-line counts accounts. |
+| **Net exposure** | Long minus short. Shows **Accounts long** (the share of accounts that are long) when the whole market is shown. |
+
+**Widget settings:**
+
+| Setting | Options |
+|---|---|
+| **Holding side** | **Long / short**, **Long**, **Short**. |
+| **Cohort** | **Whales**, **All observed holders**, **Performance-ranked traders**. |
+| **Ranking** | **Position notional**, **Account value**, **Period PnL**, **Period ROI**, **Unrealized PnL**, **Liquidation distance**. |
+| **Performance window** | Day, week, month or all time. Shown for **Performance-ranked traders**, or when ranking by **Period PnL** or **Period ROI**. |
+| **Asset matching** | **Any requested asset** or **All assets in one wallet**. Shown when more than one market is in scope. |
+| **Visible wallets** | 1–50. |
+| **Minimum position (USD)** | Leaves out smaller positions. |
+
+| State | What you see |
+|---|---|
+| Load failed | **Could not load public holders** |
+| Nothing for these settings | **Public holdings unavailable for this scope** |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** see whether large holders lean long or short, and where they got in.
+
+### Trader cohorts
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0007.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0007.svg" alt="" /></div>
+  <div><p className="cl-spec-line">How each account size is positioned venue-wide.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+Long and short dollars held by each band of Hyperliquid accounts, across every market.
+
+| **Cohort classification** | Bands |
+|---|---|
+| **Position size** | &lt; \$10K, \$10K–100K, \$100K–1M, \$1M–10M, ≥ \$10M |
+| **Unrealized PnL** | &lt; −\$10K, −\$10K–0, \$0, \$0–10K, ≥ \$10K |
+
+The caption reads "All instruments · *n* observed wallets". There are no widget settings.
+
+**Links:** own scope. It covers all Hyperliquid markets whatever the chart shows. No sign-in.
+
+**Use it to** compare how the largest accounts are positioned against everyone else.
+
+### Recent moves
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14101.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14101.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Who just opened, added, cut or closed.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Wallets that just opened, added to, cut or closed a position in the linked market.
+
+| Control | Options |
+|---|---|
+| Window | **15M**, **1H**, **4H**. |
+| **Minimum size** | **Auto** (shows the size it picked), **\$10K+**, **\$50K+**, **\$100K+**, **\$250K+**, **\$500K+**, **\$1M+**, **\$5M+**. |
+
+| Figure | Meaning |
+|---|---|
+| **Long change** | Long size added minus reduced, over the window (for example **Long change · 1H**). |
+| **Short change** | Short size added minus reduced. |
+| **Moves** | How many moves passed the minimum size. |
+
+Each row shows the age, the wallet, a size badge, the action, the amount, the price, and the position left after the move (or **Flat**).
+
+| Actions | Size badges (account value) |
+|---|---|
+| **Opened**, **Added**, **Reduced**, **Closed**, **Flipped to**, **Increased**, and "Long liquidated" or "Short liquidated" | **Leviathan** \$5M+, **Tidal whale** \$1M–5M, **Whale** \$500K–1M, **Small whale** \$100K–500K, **Apex predator** \$50K–100K, **Dolphin** \$10K–50K, **Fish** \$250–10K, **Shrimp** &lt; \$250 |
+
+Solid bars mean opened or added; hatched bars mean reduced or closed. Press a wallet to open [Trader details](#trader-details).
+
+| State | What you see |
+|---|---|
+| Quiet window | "No position changes of \$100K+ in the last 1H" (with your filters) |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** see who is building or unwinding a position right now.
+
+### Public wallet list
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0009.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0009.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Wallets holding this market, one by one.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Wallets holding the linked market, one per row.
+
+| Column | What it shows |
+|---|---|
+| **Wallet** | The address. Press it to open [Trader details](#trader-details). |
+| **Market**, **Side** | The market and **Long** or **Short**. |
+| **Value** | Position value in USD. |
+| **Entry** | Average entry price. |
+| **Liq. price** | Reported liquidation price. |
+| **Unrealized PnL** | Open profit or loss. |
+
+Page through holders with the ‹ › buttons. **Widget settings** are the same as [Position distribution](#position-distribution).
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** look through individual holders and open the ones worth following.
+
+### Fixed wallet position history
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6893-14981.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6893-14981.svg" alt="" /></div>
+  <div><p className="cl-spec-line">How the same wallets changed their positions.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+How the same group of wallets changed their positions over time. Each line is one wallet's signed position in the linked market: above zero long, below zero short.
+
+| Part | What it does |
+|---|---|
+| Period | **1H**, **24H**, **7D** (default), **30D**. |
+| Caption | "*n* largest observed wallets · signed BTC position" |
+
+**Widget settings:** **Change window** (**1 hour**, **24 hours**, **7 days**, **30 days**) and **Fixed cohort size** (1–50 wallets), plus the [Position distribution](#position-distribution) settings.
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** tell whether the largest holders have been adding or trimming, without new wallets muddying the picture.
+
+## Trader details
+
+Pressing a wallet in any widget opens a window on that public account.
+
+| Part | What it shows |
+|---|---|
+| Header | The address (with a copy button), when its positions were last read, and a refresh button. **Copy** appears when the trader can be copied. See [Find traders](/copy/find-traders). |
+| Chart | **PnL** or **Account value** over **1D**, **7D**, **30D** or **ALL**. |
+| Tiles | **Period PnL**, **Max drawdown**, **Unrealized PnL**, **Open positions** (in profit and in loss), **On margin**, **Direction bias** and **Position leverage**. |
+| **Performance by period** | PnL for each period side by side. |
+| **Recent closes** | **Win rate**, **Avg. win per fill**, **Avg. loss per fill**, **Profit factor** and **Fees paid**, over the latest fills. |
+| **Wallet ledgers** | Tabs: **Positions**, **Open orders**, **Fills**, **Closed trades**, **Spot balances**, **Realized by market**. |
+
+Account value and period PnL are the figures Hyperliquid publishes for the account and can include spot and vault assets.
+
+<CardGroup cols={2}>
+  <Card title="Meme · Spot widgets" icon="arrow-right" href="/widgets/meme-spot">Safety, flow, holders and labelled wallets for Solana tokens.</Card>
+  <Card title="Copy a trader" icon="copy" href="/copy/find-traders">Find a trader to copy and start a copy.</Card>
+</CardGroup>

@@ -1,0 +1,161 @@
+---
+title: "Orders"
+description: "Island prepares orders for you to review. Nothing is sent until you press, and every press in a chat has a few seconds to take it back."
+sidebarTitle: "Orders"
+---
+
+Island can get a trade ready, but **it never places one on its own**. There are two ways it prepares an order, and both end with your press:
+
+| You | Island shows | Where you place it |
+|---|---|---|
+| Type a trade, such as "long BTC with 10% at 5x" | A **Prepare an order** card | In the [order ticket](/trading/order-ticket), after Island fills it in |
+| Ask a research question that ends in a trade plan | A plan card inside the answer | In the answer, with one press and a 3-second **Undo** |
+
+## Ask Island to prepare an order
+
+Type the trade in plain words: the market, the side, and as much of the size, order type, leverage and stop as you want to set. For example `Long BTC with 10% of my capacity at 5x, market`.
+
+<Frame caption="A prepared order is marked Not submitted. Review in order panel fills the ticket; nothing is sent from the card.">
+  <img src="/images/island/card-order.webp" alt="The Prepare an order card: BTC Buy · Long, Not submitted, 10% of available order capacity, Market or Limit order type, Leverage 5× Verify in ticket, Stop loss suggested at $96,000, with Cancel and Review in order panel buttons" />
+</Frame>
+
+<Steps>
+  <Step title="Check the card">
+    The card is titled **Prepare an order** and marked **Not submitted**. It shows the market, **Buy · Long** or **Sell · Short**, and the terms Island read from your sentence.
+  </Step>
+  <Step title="Adjust it if needed">
+    Type a change in the box under the card, such as "make it a limit at 97,500". If no order type was given, the card asks you to **Choose a market or limit order.**
+  </Step>
+  <Step title="Press Review in order panel">
+    Island opens the market and fills the order ticket with these terms. If your tab has no order ticket, it opens one as a pop-up. **Cancel** throws the draft away.
+  </Step>
+  <Step title="Place it in the ticket">
+    Check price, size and leverage in the ticket and place the order there as you normally would.
+  </Step>
+</Steps>
+
+### What the card shows
+
+| Row | What it means |
+|---|---|
+| **Order notional** or **Of available order capacity** | The size, as a dollar amount or as a share of what your account can open. **Set in the order panel** means no size was given. |
+| **Order type** | **Market** or **Limit**, with the **Limit price** for a limit order. |
+| **Leverage** | The leverage you asked for, marked **Verify in ticket**, or **Current ticket setting** when you didn't say. |
+| **Take profit** and **Stop loss** | The levels you gave, or a stop marked **Suggested** if suggested stops are on. |
+
+A size that came from your settings is tagged **Your default** or **Last order size**. Hover a tag to see where it came from.
+
+If your margin is short for the size you asked for, the card says so before you open the ticket, for example how much leverage the order would need, or that it doesn't fit even at the market's highest leverage.
+
+### Size and stop when you don't give them
+
+Island never changes a size you stated. When you leave the size out, it follows **Default size** on the **Orders** tab in Island's settings:
+
+| Choice | What the ticket opens with |
+|---|---|
+| **Ask me** (default) | The size left empty for you to fill |
+| **\$100** | \$100 |
+| **Last order** | The size of your last order |
+
+**Suggest a stop loss** is off by default. Turn it on and, when you don't give a stop, Island fills one beyond the market's recent hourly swings and inside your liquidation price, far enough away to cover the cost of getting in and out. You can change or remove it in the ticket before you place the order.
+
+### Closing a position
+
+Ask "close my BTC long" and Island opens the ticket set to close that position (reduce-only). You place the close yourself.
+
+## Order from a research answer
+
+When you ask about a trade, for example "should I long ETH here?", the answer can end with a plan card. Plans keep leverage at 5× or less unless you asked for more, and the first target pays at least 1.5 times what the stop risks.
+
+| Part | What it shows |
+|---|---|
+| Tabs | **Long setup**, **Short setup**, or your held side, such as **Long held** |
+| Status | **Ready now**, **Rests at its level**, **Waits for its trigger**, **Market shut** or **Recheck** |
+| Levels | **Entry**, **Stop** (or **Invalidation**), each **Target** and the reward to risk, for example **R:R 1 : 2.1** |
+
+The buttons under the plan:
+
+- **Order here** unfolds a small ticket inside the answer. With several entries it reads **Order here ·** and the count.
+- **Open in the ticket** sends the plan to the order ticket instead.
+- **Refresh plan** asks for the plan again with fresh prices, orders and fills.
+- **Alert at entry** (or **Alert on trigger**) hands off an alert at the plan's entry. See [Alerts](/island/alerts).
+- **Show on chart** draws the plan's levels on your chart. **Remove levels** takes them off.
+
+### Place it with one press
+
+<Steps>
+  <Step title="Unfold the ticket">
+    Press **Order here**. The ticket shows the margin, order type, side, entries, size and brackets. If the plan doesn't set a margin, it starts at a tenth of your free balance, and leverage starts at 3×.
+  </Step>
+  <Step title="Press Place">
+    Press **Place long** or **Place short** (with **· N orders** when there are several entries).
+  </Step>
+  <Step title="Take it back if you need to">
+    The button counts down **Sending in 3**, with **Undo** beside it. Press **Undo** or <kbd>Esc</kbd> within 3 seconds and nothing is sent.
+  </Step>
+</Steps>
+
+Each order then shows how it went:
+
+| Status | Meaning |
+|---|---|
+| **Waiting**, **Sending** | Not at the exchange yet |
+| **Resting** | Placed and waiting at its price, with a **Cancel** button |
+| **Filled**, **Part filled** | Executed, fully or partly |
+| **Reached the venue** | Accepted by the exchange |
+| **Refused** | Rejected, with the reason |
+| **Answer lost** | Sent, but the reply didn't come back. Check your open orders. |
+| **Not sent**, **Cancelled** | Held back, or cancelled |
+
+Afterwards, **Send what did not go** retries the orders that failed, **See it on the terminal** shows the result, and **New order** starts again.
+
+### Checks before it sends
+
+The card won't send, or warns you first, when something is off:
+
+- **The plan is older than 10 minutes.** It reads **This plan is N min ago — check it to send** with **Check now**.
+- **An order is under the exchange's \$10 minimum**, or larger than you can open.
+- **The price is already through the stop**, or the take-profit is on the wrong side. You can send **Without take-profit**.
+- **Liquidation comes before the stop**, or the leverage is above what the market allows.
+- **It replaces orders you have resting.** The card says how many it cancels first.
+- **The stock market is shut** and the price can jump at the open.
+
+For a position you already hold, the plan card offers **Close it here**, **Cut and set the stop here** or **Set the stop here** instead.
+
+### Before your first order
+
+A plan card tells you what is missing before it can send:
+
+- **Sign in to place it here** with **Sign in**.
+- **Deposit first — then it is one press from here** with **Deposit**. See [Deposit](/funds/deposit).
+- **Trading needs your approval once**, the one-time permission every new account gives before trading.
+
+## Order settings
+
+Open the chat room, press the gear and choose **Orders**.
+
+| Setting | Choices | Default |
+|---|---|---|
+| **You confirm every order** | **Always on**. Nothing is sent until you press, and each press in a chat can be taken back for a few seconds. | Always on |
+| **Suggest a stop loss** | On or off | Off |
+| **Default size** | **Ask me**, **\$100** or **Last order** | Ask me |
+
+The same two choices are also in Account settings, under Trading, as **Orders Island prepares**. There they read **Suggest a stop loss** and **Order size** (**Ask each time**, **\$100**, **Last size**).
+
+## In the United States
+
+Perpetual futures aren't available to users in the United States. Island still answers your questions, but it doesn't prepare new perp orders or plan cards for you, and it doesn't offer to start a copy. On a **Prepare an order** card, **Review in order panel** is turned off with the note **Perps aren't available in the United States**.
+
+You can still close or reduce open positions, cancel orders, set take-profit and stop-loss, withdraw, and trade Spot.
+
+## What Island won't do
+
+- **Send an order without your press.** Every order is placed by you, in the ticket or with a press you can undo.
+- **Close a position, move funds or change leverage for you.** It can open the ticket for a close; the press is yours.
+- **Start a copy for you.** A copy starts only after you set the amount and the loss limit yourself.
+- **Handle your keys.** See [Safety and privacy](/island/safety-and-privacy).
+
+<CardGroup cols={2}>
+  <Card title="Order ticket" icon="receipt" href="/trading/order-ticket">Order types, sizes, leverage and the checks before you place.</Card>
+  <Card title="Plans and credits" icon="coins" href="/island/plans-and-credits">What an answer costs and what is always free.</Card>
+</CardGroup>

@@ -1,0 +1,144 @@
+---
+title: "Meme · Spot widgets"
+description: "Safety score, Buy / sell flow, Holder distribution and Smart money · KOL for the Solana token you have open."
+sidebarTitle: "Meme · Spot"
+---
+
+The Meme · Spot section reads Solana tokens, not perps. Each widget shows the token open on its linked chart, which you pick in the **Meme · Spot** tab of the market search. The pane header shows the token as "BONK · Solana", for example, and the link square shows a padlock because the widget follows the token rather than a perp market. To trade the token, see [Spot](/trading/spot).
+
+Safety score is free and works signed out. The other three read labelled wallets and need sign-in; every plan can open them.
+
+| State | What you see |
+|---|---|
+| No token open | **Select a meme · Spot token to see this**, with "Pick a token in the Meme · Spot tab of the market search." |
+| Signed out (Flow, Holders, Smart money) | **Sign in to see this** |
+
+### Safety score
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14057.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14057.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Token safety score and the checks behind it.</p><div className="cl-tile-tags"><span className="cl-tag">Spot token</span></div></div>
+</div>
+
+A score out of 100 for the token, the checks behind it, and what it costs to get out.
+
+| Part | What it shows |
+|---|---|
+| Score | The score **of 100**, a risk level (**Low risk**, **Medium risk**, **High risk**, **Very high risk**) and a count of warnings, cautions and passed checks. |
+| Facts | **Liquidity**, **Market cap**, **Top 10** (share held by the top 10 holders) and **Developer** (the developer's share). |
+| **Findings** | Checks grouped as **Warnings**, **Cautions**, **Info** and **Passed**. Press a check to read what it found. |
+| **Exit cost** | **Fees + price impact**: what you would lose buying a set dollar amount and selling it straight back, from live quotes. One row per amount, labelled **Sell** and the amount. **No sell quote** means no route could sell it. |
+
+| Control | Options |
+|---|---|
+| **Findings shown** | **Needs attention** (warnings and cautions only) or **All**. |
+
+The ⓘ hover shows when the token was checked and which check sources answered: **Swap router**, **Contract check**, **Holders** and **Swap quotes**. If any did not, the widget says **Some checks could not be run** and the score marks itself partial.
+
+**Links:** follows the selected token. No sign-in.
+
+**Use it to** check a token for red flags and real exit liquidity before you buy.
+
+<span id="buy-sell-flow" className="cl-anchor">.</span>
+
+### Buy / sell flow
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0004.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0004.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Buying against selling, 5 minutes to 24 hours.</p><div className="cl-tile-tags"><span className="cl-tag">Spot token</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+Buying against selling in the token over a recent window.
+
+| Control | Options |
+|---|---|
+| **Window** | **5m**, **1h** (default), **6h**, **24h**. |
+| **Flow view** | **Chart** or **Trades**. |
+| **Trade side** (Trades) | **All**, **Buy**, **Sell**. |
+
+| Figure | Meaning |
+|---|---|
+| **Trades** | Buys and sells in the window, as "buys / sells". |
+| **Traders** | Wallets that traded. |
+| **Net buyers** | Net buying wallets in the window. |
+| **Bot trades** | Share of recent trades made by sandwich bots. |
+
+**Chart** plots **Recent tape · buy − sell**, the buy minus sell total built up over the trades received. **Trades** lists **Trader**, **USD** and **Age**; a trader who is a top holder carries a **HOLDER #3** badge, for example. The ⓘ hover notes that the totals cover the whole window while the chart adds up only the trades received.
+
+| State | What you see |
+|---|---|
+| No trades yet | **No trades reported for this token yet.** |
+| Load failed | **Flow could not be loaded.** |
+
+**Links:** follows the selected token. Sign-in.
+
+**Use it to** see whether buyers or sellers are in control, and how much of it is bots.
+
+### Holder distribution
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0008.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0008.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Top holders, insiders and bundles labelled.</p><div className="cl-tile-tags"><span className="cl-tag">Spot token</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+Who holds the token, from the largest holder down.
+
+| Part | What it shows |
+|---|---|
+| **Top 10 holders** | The share of supply held by the 10 largest wallets, with the linked-wallet share and the number of bundles under it. |
+| **Largest holders** | Up to 12 rows: rank, wallet with labels, and **Share of supply**. A holder that climbed since the last read shows its rise. |
+
+| Control | Options |
+|---|---|
+| **Holders shown** | **Wallets only** (default) or **All**. **All** adds pools and exchanges, shown without a rank. |
+
+Labels on a wallet: **LP**, **Exchange**, **Developer**, **Bundle**, **Insider**, **Sniper**, **KOL**, **Smart money**, **Top trader**, **Whale**.
+
+The ⓘ hover gives **Holders**, **Developer**, **Linked wallets** and **Bundles**, with the note "Pools and exchanges are shown but not counted as holders. A bundle is a set of wallets first funded by the same address around launch."
+
+| State | What you see |
+|---|---|
+| No list | "The holder list is not available for this token right now." |
+| Load failed | "Holders could not be loaded." |
+
+**Links:** follows the selected token. Sign-in.
+
+**Use it to** see how concentrated supply is and whether insiders or bundles hold a large share.
+
+<span id="smart-money-kol" className="cl-anchor">.</span>
+
+### Smart money · KOL
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0009.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0009.svg" alt="" /></div>
+  <div><p className="cl-spec-line">What KOLs and smart money hold and trade.</p><div className="cl-tile-tags"><span className="cl-tag">Spot token</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+What labelled wallets (KOLs, smart money, top traders) do with the token.
+
+| Control | Options |
+|---|---|
+| **Labelled wallets** | **Recent activity** or **Current holdings**. |
+| Side (Recent activity) | **All**, **Buy**, **Sell**. |
+
+| View | Columns |
+|---|---|
+| **Recent activity** | **Trader**, **USD**, **Age** for labelled wallets in the latest trades. |
+| **Current holdings** | **# Trader** and **Share of supply** for labelled holders, largest first. |
+
+The ⓘ hover shows **KOLs holding**, **Labelled buys**, **Labelled sells** and **KOL sells**, with the note "Wallet labels come from public on-chain label data. Recent trades only: a wallet may have traded earlier."
+
+| State | What you see |
+|---|---|
+| No labelled trades | "No labelled wallet traded it in the latest trades." (or **No labelled trades on this side** with a side picked) |
+| No labelled holders | **No labelled holdings reported** |
+| Labels unavailable | "Wallet labels are not available right now." |
+
+**Links:** follows the selected token. Sign-in.
+
+**Use it to** see whether known wallets are buying in or selling out.
+
+<CardGroup cols={2}>
+  <Card title="Risk widgets" icon="arrow-right" href="/widgets/risk">Your assets, position risk, stress test and calculators.</Card>
+  <Card title="Spot trading" icon="coins" href="/trading/spot">Buy and sell Solana tokens.</Card>
+</CardGroup>

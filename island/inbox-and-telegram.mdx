@@ -1,0 +1,199 @@
+---
+title: "Inbox and Telegram"
+description: "Where Island's alerts land, how to manage what it watches for you, and how to send alerts to Telegram or your browser."
+sidebarTitle: "Inbox and Telegram"
+---
+
+Everything Island tells you lands in one inbox behind the bell. **Received** holds what has happened. **Tasks** holds what Island is watching for you right now. From Island's settings you decide which alerts also reach Telegram or a browser notification.
+
+<Frame caption="The bell inbox: Received with its count, Tasks beside it, and the ⋯ menu for the whole list.">
+  <img src="/images/island/inbox.webp" alt="The Island inbox with Received and Tasks tabs and a Recent group listing a jobless claims release, ETF news, a SOL price move, a stopped copy, a BTC condition alert, the morning brief, a BTC market note and a closed NVDA position" />
+</Frame>
+
+## Open the inbox
+
+- **The bell in the header.** Its badge is your unread count, up to **9+**. Press it to open **Received** on the unread entries.
+- **The bell in the chat room.** It opens the same inbox inside the room.
+- **A peek on the pill.** Pressing an alert that peeks out of the pill opens **Received** on that alert.
+
+The header bell, the pill and the room always show the same unread count. On a page without the pill, the bell takes you to the terminal and opens **Received** there.
+
+## Received
+
+Received lists every alert, briefing, fill and finished research, newest first. When you open it from the bell or from a peek, the entries Island just told you about are listed first under **New**. The rest fall under **Recent**, **Yesterday** and **Earlier**. Tab counts above 99 show as **99+**.
+
+### Reading a row
+
+| Part | What it shows |
+|---|---|
+| Icon | The market's logo, or the mark of the agent that sent it |
+| Title | What happened, for example **BTC above 100,000** |
+| Line underneath | The kind of alert, a detail and the time, for example **Condition** or **Release · Due 2:15 AM · forecast 225** |
+| Figure on the right | A signed amount or percentage when there is one, green for gains and red for losses |
+
+Press a row to unfold it in place. The full alert opens with its chart or figures, a **Done** button and one action that fits the alert:
+
+| Alert | Its action |
+|---|---|
+| A news story | **Read on** followed by the source |
+| Your position, from Positions or the Coach | **Open position**. Risk warnings replace **Done** with **Check liquidation now**. |
+| A fill or a closed trade | **Trade history**, with **Open chart** in place of **Done** |
+| An alert tied to a moment on the chart | **View on chart** |
+| Any other market alert | **Open** followed by the market and **chart**, for example **Open BTC chart** |
+| A discovery or a card about several markets | **Ask about this** |
+| Low credits | **Manage plan** |
+
+An entry is marked read when you open it, or once it has been on screen in the list for a moment. Alerts about a position leave **Received** when that position closes.
+
+You can also ask Island "sum up today's alerts". It answers in the chat with everything since midnight, grouped, with the one not to miss first.
+
+### Tidy the list
+
+Press **⋯** (**Alert options**) at the top of Received.
+
+| Option | What it does |
+|---|---|
+| **Select** | Switches to select mode. Pick rows, or use **Select all**, then use the bar at the bottom: **Mark read**, **Mark unread** or **Delete**. **Cancel** leaves select mode. |
+| **Mark all as read** | Clears your unread count. |
+| **Delete read alerts** | Removes every entry you have already read. |
+
+When the list is empty it reads **Nothing new**. If it can't load, it says **Alerts did not load** and **Nothing was lost. Try again in a moment.**
+
+## Tasks
+
+The **Tasks** tab is headed **What Clypt is doing for you now** with a count of active tasks. It has two parts.
+
+**Standing tasks** are the ones Island runs for you by default:
+
+| Task | What it does | Status shown |
+|---|---|---|
+| One per open position, for example **BTC long position** | Watches take-profit and stop-loss, funding, large entries and news for that position | Distance to liquidation, or **Open** |
+| **Ready for today's releases** | Appears when a release is due in the next 24 hours, with what each one can do to your positions | Time to the next release |
+| **Market discovery** | Scans every market for flows the chart doesn't show yet | **Every 5 min** |
+| **Top wallets** | Tracks top-100 wallets by 30-day P&L opening \$1M or more, your markets first | |
+| **Weekly trading review** | Reads back your week every Monday | The next Monday at 09:00 |
+
+A standing task disappears when you switch its alert off in settings. See [Briefings](/island/briefings).
+
+**Handed off by you** lists every alert and reminder you gave Island. Each row shows the title, its kind (**Price target**, **Rate of change**, **Market metric**, **Event reminder**, **Earnings**, **News**, **Reminder**, **Whale wallet**), whether it fires **Once** or **Every time**, and on the right either how far the market is from the level or how long is left. In the last hour, the time left counts down by the second.
+
+The link at the bottom, **Tasks and alert settings**, opens Island's settings.
+
+### Task detail
+
+Press any task to open its detail.
+
+- **Your alerts** show how far the market is from the level, **Price now** (live), how long Island has been **Watching for** it, **Until** when it lasts, and **Open chart**. A log lists each time it fired.
+- **Position tasks** show the distance to liquidation, **Mark price**, **Open P&L**, **Funding a day**, your **Nearest stop** and **Nearest take profit**, posts on X about the market in the last 24 hours, and three quick checks under **Ask for a fresh check**: **Review exits**, **Whale flow** and **News & X**. A slider sets your liquidation warning distance. When the position closes, its task ends with it.
+- **Discovery, top wallets and the weekly review** show what they found, with the last 14 days of history.
+
+To stop something you handed off, press **Stop this task** at the bottom of its detail.
+
+### Watch something new
+
+Press **+** (**Watch something new**) at the top of Tasks. Two starter cards appear:
+
+- **Price target**, for example "When BTC hits 60,000".
+- **Event reminder**, for example "10 min before CPI".
+
+Press one and its sentence goes into the input, ready to send or change. Or type your own in the box that reads **Or just type...**. Everything Island can watch is on [Alerts](/island/alerts#what-island-can-watch).
+
+## Island's settings
+
+Open the chat room and press the gear in its header. The tabs are **Alerts**, **Delivery**, **Answers**, **Orders**, **Morning brief** and **Credits**. This page covers **Delivery** and quiet hours. [Briefings](/island/briefings) covers the **Alerts** and **Morning brief** tabs, [Orders](/island/orders#order-settings) the **Orders** tab and [Plans and credits](/island/plans-and-credits#see-your-balance) the **Credits** tab.
+
+## Choose where alerts go
+
+Every alert belongs to one of four tiers:
+
+- **Critical**: liquidation risk rising, account risk limits, key order changes.
+- **Important**: your alerts and follow-ups, fills, holdings news, funding cost, weekly review.
+- **Opportunity**: market discovery, smart money, news on markets you ask about.
+- **Informational**: wider market news and PULSE signals.
+
+The **Delivery** tab is a grid of these tiers against three channels.
+
+| Tier | Telegram | Push | Island |
+|---|---|---|---|
+| **Critical** | On | On | Always on |
+| **Important** | On | On | On |
+| **Opportunity** | On | Off | On |
+| **Informational** | Off | Off | On |
+
+The table shows the defaults. Tick or untick any cell except Critical in Island, which always shows. The Telegram column needs Telegram connected, and the Push column needs push turned on in this browser.
+
+The five briefings that come as cards (**What holding costs you**, **Trade review**, **Weekly trading review**, **Market discovery** and **Smart money**) also have their own Telegram check on the **Alerts** tab. The line under each says where it goes, for example **Island and Telegram** or **Island only**.
+
+Switching an alert off on the **Alerts** tab stops it everywhere, including Island. Unticking a channel on **Delivery** only stops that channel.
+
+## Quiet hours
+
+Turn on **Quiet hours** at the bottom of the **Alerts** tab to keep your phone silent overnight.
+
+- It is off by default. When on, it runs from 01:00 to 07:00 your time unless you change **From** and **Until** (in 30-minute steps).
+- During quiet hours, Telegram and browser notifications wait, except Critical ones. The line under the switch reads **Critical still comes through**.
+- Island still shows everything. Nothing is queued and sent later: what you missed is in **Received** and your morning brief.
+
+## Push notifications
+
+Push notifications are your browser's own notifications. They arrive while Clypt is open in a tab you aren't looking at.
+
+1. On the **Delivery** tab, turn on **Push notifications**. Your browser asks for permission.
+2. Once it reads **This browser · Allowed**, press **Send test** to check it works.
+
+A push notification is titled **Clypt** and never contains your balances or your questions. It says **An important update is ready to review.** or **Your answer is ready. Select to read it.** Press it to go back to the tab.
+
+If the row reads **This browser · Blocked**, allow notifications for Clypt in your browser's site settings. Push works per browser, so turn it on in each browser you use.
+
+## Telegram
+
+Telegram brings your selected alerts to your phone even when the terminal is closed. It comes with **Pro and Elite**. On Free, the Telegram row reads **Telegram alerts are included with Pro and Elite.** with **View plans**.
+
+### Connect Telegram
+
+<Steps>
+  <Step title="Open the Telegram row">
+    In Island's settings, open **Delivery**. Under **Channels**, press **Connect** on the **Telegram** row. You can also start from Account settings, under Notifications.
+  </Step>
+  <Step title="Create a link">
+    Press **Connect Telegram**. Clypt shows a command that starts with `/start` and a countdown. The link is valid for 5 minutes.
+  </Step>
+  <Step title="Open Telegram and press Start">
+    Press **Open Telegram**. Clypt's bot opens in Telegram with the command ready. Press **Start**. You can also paste the command into the bot chat yourself.
+  </Step>
+  <Step title="Check you're connected">
+    The bot sends a welcome guide, and the row in Clypt changes to **Connected** with the bot and your Telegram username.
+  </Step>
+</Steps>
+
+If the countdown runs out, the panel says **The link expired. Create a new link to continue.** Press **Connect Telegram** again.
+
+Once connected, the Telegram row has a switch to pause or resume all Telegram delivery, and **Manage** opens **Alert language**: English, 한국어, 日本語 or 简体中文.
+
+### What a Telegram message looks like
+
+Each message names what happened, often with a chart or card image, and two buttons:
+
+- **Got it** acknowledges it. The alert is marked read in Clypt too, and a critical warning stops repeating.
+- **One action** that fits the alert, such as **Open**, **View position**, **Set a stop**, **View wallet**, **View balance**, **Open chart**, **View copy**, **Read story**, **Open brief**, **Open the chat**, **Trade** or **Manage plan**. **Open** takes you to that alert in **Received**.
+
+Buttons stop working after two days.
+
+### How often Telegram speaks
+
+- **Not twice.** While Clypt is open and visible on your screen, Telegram usually stays quiet so you don't hear the same thing in two places. Once you change the **Delivery** grid, the Telegram column you set applies even while you're at the terminal.
+- **Critical first in Island.** A liquidation warning appears in Island first. If you don't acknowledge the urgent 2% warning within 30 seconds, it goes to Telegram, then once a minute, up to 3 times.
+- **At most 8 an hour.** Non-urgent messages are capped at 8 per hour. The rest stay in Island and its inbox.
+- **Fills grouped.** Fills within a minute of each other arrive as one message.
+- **Quiet hours** apply to everything except Critical.
+
+### Disconnect
+
+Open **Delivery**, press **Manage** on the Telegram row and press **Disconnect**. It turns into **Tap again** for 3 seconds. Press again to confirm.
+
+If your plan ends, the chat stays linked but shows **Linked chat · delivery paused** until you subscribe again.
+
+<CardGroup cols={2}>
+  <Card title="Alerts" icon="bell" href="/island/alerts">Hand off a price, release, indicator or whale condition.</Card>
+  <Card title="Plans and credits" icon="receipt" href="/island/plans-and-credits">Which plan includes Telegram and the morning brief.</Card>
+</CardGroup>

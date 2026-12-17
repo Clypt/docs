@@ -1,0 +1,123 @@
+---
+title: "Arrange widgets"
+description: "Move, split, stack, resize, expand and close widgets in a Clypt workspace, with every pane menu item, the title menu and the keyboard keys."
+sidebarTitle: "Arrange"
+---
+
+Widgets sit in **panes**. A pane holds one widget, or several stacked as tabs. You rearrange a workspace by dragging a widget's tab title to a new spot, and resize it by dragging the gap between panes. Every change on a signed-in account is saved by itself.
+
+## The pane header
+
+Each pane starts with the same row, from left to right:
+
+| Part | What it does |
+|---|---|
+| **Link box** | The small square that sets which chart the pane follows, or a padlock if it needs no market. See [Linking](/workspace/linking). |
+| **Tabs** | One per widget in the pane. Click to switch. A chart's tab shows its market and the market's leverage cap (for example **40x**); press it to change market. |
+| **+** | **Add widget to this group**. Opens the drawer and puts the new widget in this pane. |
+| Widget controls | Settings that belong to the widget itself, such as a time window or a view switch. |
+| **⋯** | The **Widget menu** for this pane. See [The pane menu](#the-pane-menu). |
+
+A green dot on a tab marks **Answer evidence**: a widget Island placed while answering. If you move an answer's chart to another market, a chip appears that takes it back to the market the answer was about.
+
+## Move a widget
+
+1. Press a widget's tab title and drag it. Every pane shows a compass of five targets: left, right, top, bottom and centre.
+2. Move over a pane. Its targets light up, and a shaded preview shows the area the widget will take.
+3. Drop it:
+   - on **left**, **right**, **top** or **bottom** to split that pane and give the widget its own half,
+   - on the **centre** to join that pane as a tab,
+   - on a pane's **tab row** to join it at the marked position.
+
+Press <kbd>Esc</kbd> to cancel a drag. A pane with only one widget can't be dropped onto itself.
+
+The same compass appears when you drag a view straight out of the [Add Widget drawer](/workspace/add-widget#drag-to-the-spot-you-want).
+
+## Stack widgets as tabs
+
+A pane with several widgets is a **group**. Only the selected tab is drawn, which keeps related views in one place, such as **Orderbook** and **Trades** in Standard.
+
+- Switch tabs by clicking them, or with <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> when a tab is focused.
+- Reorder tabs by dragging them along the tab row, or with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>←</kbd> / <kbd>→</kbd>.
+- Pull a tab out of the group by dragging it to a side target of any pane.
+
+All tabs in a pane share the pane's link, so they always show the same market.
+
+## Resize panes
+
+Drag the gap between two panes. A thin line marks the divider when you hover it, and turns solid while you drag.
+
+With a keyboard, focus the divider and press the arrow keys to move it 2% at a time, or hold <kbd>Shift</kbd> for 10%. <kbd>Home</kbd> and <kbd>End</kbd> jump to its limits. A pane can't get smaller than 220 × 124 px.
+
+## Expand a pane
+
+To give one pane the whole workspace for a moment, choose **Expand** in its **⋯** menu, or double-click one of its tabs. Bring it back with **Restore group**, another double-click or <kbd>Esc</kbd>. Splitting a pane while one is expanded restores the layout.
+
+## Close widgets
+
+| To close | Do this |
+|---|---|
+| The selected widget in a group | **⋯** → **Close tab**, or focus its tab and press <kbd>Delete</kbd> |
+| A whole pane | **⋯** → **Close group** (it reads **Close widget** when the pane has one widget) |
+| Any widget, from its title | Right-click the title → **Remove widget** |
+
+There is no undo for layout changes. A widget you closed comes back from the drawer, with its default settings.
+
+## The pane menu
+
+Press **⋯** at the right end of a pane's header. Items appear only when they apply, in this order:
+
+| Item | Shown when | What it does |
+|---|---|---|
+| **Use as target chart** | The pane holds a chart that isn't the target | Makes this chart the one the order panel trades and target-linked widgets follow. See [Linking](/workspace/linking#the-target-chart). |
+| **Use widget markets independently** | A widget in the pane carries its own market | Lets each widget in the pane keep its own market instead of following a chart. |
+| **Expand** / **Restore group** | Always | Fills the workspace with this pane, or puts it back. |
+| **Add Widget** | The pane has more than one tab | Opens the drawer for this pane. |
+| **Widget settings** | The widget has settings | Opens them inside the menu, under the widget's name. |
+| **Close tab** | The pane has more than one tab | Closes the selected widget. |
+| **Close group** / **Close widget** | Always | Closes the whole pane. |
+
+## The title menu
+
+Right-click any widget's tab title, selected or not. With a keyboard, focus the title and press <kbd>Shift</kbd> <kbd>F10</kbd> or the menu key. On a touch screen, hold the title for half a second.
+
+| Item | What it does |
+|---|---|
+| **Ask about {'{'}title{'}'}** | Opens Island with this widget attached to your question, so the answer reads what you are looking at. See [Asking Island](/island/asking). |
+| **Duplicate widget** | Adds a copy as the next tab in the same pane, with the same settings. A copied chart keeps its drawings. Greyed out with **Widget limit reached** when the tab is full or the widget is at its own limit. |
+| **Remove widget** | Closes this widget. |
+
+## Keyboard
+
+| Keys | Where | Action |
+|---|---|---|
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> | A focused widget tab | Move between tabs in the pane |
+| <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>←</kbd> / <kbd>→</kbd> | A focused widget tab | Move the tab left or right in its pane |
+| <kbd>Alt</kbd> <kbd>Shift</kbd> + an arrow | A focused widget tab | Split the widget off to that side |
+| <kbd>Delete</kbd> | A focused widget tab | Close that widget |
+| <kbd>Shift</kbd> <kbd>F10</kbd> or the menu key | A focused widget tab | Open the title menu |
+| Arrows, <kbd>Shift</kbd> + arrows | A focused divider | Resize by 2%, or by 10% |
+| <kbd>Home</kbd> / <kbd>End</kbd> | A focused divider | Resize to the limit |
+| <kbd>Esc</kbd> | Anywhere | Cancel a drag, close a menu, restore an expanded pane |
+
+Workspace-wide keys such as <kbd>A</kbd> and <kbd>[</kbd> <kbd>]</kbd> are in [Workspaces](/workspace/overview#keyboard-shortcuts).
+
+## The order panel and the account dock
+
+**The order panel** isn't a pane. On a window wider than 1024 px it is fixed on the right of every workspace and always open. It trades the market of the tab's target chart; its header reads **Trade** with the market and a **Target chart** control. At 1024 px or narrower it becomes a sheet over the workspace: open it with **Trade** at the right of the tab strip or <kbd>O</kbd>, and close it with **Close order panel**, a press outside it or <kbd>Esc</kbd>. See [Order ticket](/trading/order-ticket).
+
+**The account dock** is an ordinary widget, **Positions & activity**, with seven tabs: **Positions**, **Copy Trade**, **Open Orders**, **Trade History**, **Funding History**, **Order History** and **Equity**. Move, split, stack or close those tabs like any other widget. If you close it, add **Positions & activity** again from the drawer's Trading section. It counts as 7 of a tab's 24 widgets. When the target chart is a Solana spot token, the tabs that only apply to perps are hidden. See [Positions](/trading/positions).
+
+## Narrow windows
+
+| Width | What changes |
+|---|---|
+| Workspace under 640 px wide, with two or more panes | A row of pane buttons, **Widget groups**, appears above the workspace. Each shows the pane's link box and its selected widget. Only the chosen pane is drawn, at full size. |
+| Window 1024 px or less | The order panel becomes a sheet (see above). |
+| Window under 1240 px | The Island pill gets narrower. Under 1020 px only its mark shows. |
+| Window 800 px or less | The phone terminal replaces the workspace. Nothing on this page applies there. See [Clypt on your phone](/mobile/phone). |
+
+<CardGroup cols={2}>
+  <Card title="Next: Linking" icon="arrow-right" href="/workspace/linking">Make widgets follow a chart's market.</Card>
+  <Card title="Add a widget" icon="grid-2-plus" href="/workspace/add-widget">Open the drawer and place a view.</Card>
+</CardGroup>

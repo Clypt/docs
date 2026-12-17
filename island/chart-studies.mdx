@@ -1,0 +1,181 @@
+---
+title: "Chart studies"
+description: "Ask Island to draw trend lines, levels and patterns on your chart, trace who drove a move with TRACE, and find similar past moves with RECALL."
+sidebarTitle: "Chart studies"
+---
+
+Island works on your chart in three ways. Ask for a **study** and the Chart crew member measures the candles and draws the result. Drag across a range with **TRACE** to see who bought and sold in it. Circle a move with **RECALL** to find past moves shaped like it and what followed.
+
+Studies are measured from the market's own candles by fixed rules, not drawn by eye, and every line says why it is there. They show where other traders are likely to act. They are not forecasts or signals.
+
+## Ask for a study
+
+Type the study and the market in the room, such as "draw trend lines on ETH 4h" or "show support on BTC". Island draws on a chart in the tab you are on:
+
+1. A chart you attached with **Ask about** gets the drawing.
+2. Otherwise, the chart on this tab that already shows the market.
+3. Otherwise, the tab's main chart switches to that market.
+
+Name a timeframe and the chart switches to it. Without one, Island uses the chart's own timeframe (1h if it has none). Timeframes from 1 minute to 1 month work: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 8h, 12h, 1d, 3d, 1w and 1M.
+
+When it's done, Island replies with the market, the timeframe and what it drew, for example "ETH 4h · Trend lines, Support · Resistance drawn." If some studies found nothing worth drawing, the reply adds " · 1 more did not qualify".
+
+## The studies
+
+| Study | Ask for | What gets drawn |
+|---|---|---|
+| **Support · Resistance** | "support and resistance", "support on BTC" | Up to three zones on each side, each labelled with its reasons, such as a prior day or week high or low, the highest-volume price, repeated swings, equal highs or lows, or a round number. |
+| **Trend lines** | "trend lines" | At most one line per side, close enough to price to matter. |
+| **Regression channel** | "regression channel" | A best-fit line through the last 100 closes (60 to 99 when fewer exist), with bands two standard deviations above and below: **Upper**, **Regression**, **Lower**. |
+| **Market structure** | "market structure", "swings" | The last seven swings labelled HH, HL, LH or LL, a dashed **forming** leg, and up to two breaks: **BOS** (the trend continues) or **CHoCH** (the trend turns). |
+| **Pattern** | "chart patterns" | A double top or bottom, or a head and shoulders (regular or inverse), at least two ATR tall. The neckline is labelled **forming**, **confirmed** or **target reached**, and a **Measured move** target appears only after a close through the neckline. |
+| **Fibonacci retracement** | "Fibonacci" | 0.382, 0.5, 0.618 and 0.786 of the latest leg of at least three ATR. Marked **provisional** while that leg is still forming. |
+| **Elliott count** | "Elliott waves" | One impulse count that passes the three hard rules. Other counts can be valid too. |
+
+### How trend lines qualify
+
+A trend line is drawn only if price respected it, so you can tell at a glance how much weight it carries.
+
+| Grade | Rule | Label on the chart |
+|---|---|---|
+| Validated | Three or more separate touches and no close through it. Drawn solid. | "Support line · 3 touches · 0 closes through" |
+| Tentative | Two touches. Drawn dashed: a line to watch, not one that has held. | "Tentative support line · 2 touches · awaiting a third" |
+
+A swing counts as a touch when it comes within 0.2 ATR of the line. A close more than 0.1 ATR beyond it counts as a close through.
+
+### Ask what the structure is
+
+Ask a question instead of a drawing, such as "BTC 4h structure?" or "is the daily uptrend intact?", and Chart answers with a card: **Structure**, **Last break**, **Trend turns on a close above** and **Trend strength**. If your chart still shows that market and timeframe, it draws the structure too.
+
+## Limits
+
+| Limit | Value |
+|---|---|
+| History needed | At least 120 closed candles on that timeframe |
+| Marks per chart | At most 14, so the chart stays readable |
+| Studies per request | Up to 7 |
+| Requests | 30 a minute |
+| Cost | Free. Studies don't use credits. |
+| Markets | Hyperliquid perpetual charts, including stock perpetuals. Solana spot charts aren't supported. |
+
+## Remove or hide drawings
+
+While Island's drawings are on a chart, a bar on the chart reads **Island chart lines** with a **Remove lines** button. Press it to clear them.
+
+You can also ask:
+
+| Ask | Result |
+|---|---|
+| "Remove the regression channel on BTC" | Removes that study only: "Removed drawings from BTC." |
+| "Remove support" | Removes the support zones and keeps resistance. |
+| "Remove Island's drawings on BTC" | Removes everything Island drew there. |
+| "Hide the drawings" | Hides every drawing on the chart, yours included. A bar reads **Drawings hidden** with **Restore**. |
+| "Plain chart" | Hides drawings and indicators. The bar reads **Chart layers hidden**. |
+
+If nothing matches, Island replies "No matching Island drawings."
+
+<Note>
+Island's drawings show only on the timeframe they were measured on, and they are cleared when you reload the page. Charts in a research tab are the exception: they keep the drawings from that answer.
+</Note>
+
+## When a study can't be drawn
+
+| Reply | Meaning |
+|---|---|
+| "No qualifying structure on ETH 4h." | The rules found nothing that holds. Try another timeframe. |
+| "Candle data is unavailable for ETH 4h." | Island couldn't read the candles. Try again shortly. |
+| "Add a price chart to this tab." | There is no chart to draw on. |
+| "This is a Solana spot chart. Island chart studies are available on Hyperliquid perpetual charts." | The chart is a spot chart. |
+| "The chart changed. Try again on the visible chart." | You switched the market or timeframe while Island measured. |
+| "I couldn't verify the requested change. Your chart is unchanged." | Island couldn't confirm the drawing landed. |
+
+## TRACE: see who's behind a move
+
+**TRACE** answers "See who's behind a move". It reads every trade in a range of candles and splits it by who traded: whales, mid-sized accounts and retail, with liquidations and the largest buyers and sellers.
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/trace-pro.webp" alt="The Flow inspector for an ETH range on Pro, with whale, mid and retail cohorts and a running buy-minus-sell line" /></div><div className="cl-shot-cap"><b>Pro.</b> A full day of ETH, split into whales, mid-sized and retail, each with what they bought, sold and opened.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/trace-free.webp" alt="The Flow inspector on the Free plan with a 14-candle range and the mid and retail lines locked" /></div><div className="cl-shot-cap"><b>Free.</b> Up to 14 candles. Whales are shown; the mid-sized and retail breakdown is marked <b>Pro</b>.</div></div>
+</div>
+
+<Steps>
+  <Step title="Press TRACE">
+    It sits in the chart toolbar beside **TP/SL**, **LIQ** and the eye.
+  </Step>
+  <Step title="Pick the range">
+    Drag across candles, or click the first candle and then the last. A chip shows the number of candles, the time span and the volume. Drag the grips at either edge to adjust it.
+  </Step>
+  <Step title="Read the Flow inspector">
+    A drawer opens with the summary and the breakdown below.
+  </Step>
+</Steps>
+
+The **Flow inspector** shows:
+
+- the range's change, high, low, volume and VWAP, and the change in open interest;
+- what each group bought and sold, and the longs and shorts it opened, with average entry: whales (\$100K and up), mid-sized (\$10K to under \$100K) and retail (under \$10K);
+- a running buy-minus-sell line (CVD) per group, and liquidations in the range;
+- **Where positions were opened**, **Market orders by size**, and the top buyers and **Top sellers**, with the number of accounts and the top 10's share.
+
+Press **Ask about this range** to send the range to Island with a ready question: who bought and who sold, whales vs retail, where each built, who is trapped now and why it moved. The button appears once the range has trades. **Pick another range** starts over; <kbd>Esc</kbd> or **Clear the range** removes it. Ranges are not kept after a reload.
+
+### TRACE on each plan
+
+| | Free and signed out | Pro and Elite |
+|---|---|---|
+| Longest range | 14 candles or one day, whichever is shorter: 14 hours on 1h, 70 minutes on 5m, a day on 4h, one candle on 1D | Longer ranges. The notice on the chart shows the limit. |
+| Breakdown | Whales, with mid-sized and retail locked | All groups |
+
+A range that is too long offers **Shorten to** a span that fits. A range older than the stored trades offers **Move the range to** the first day available ("Range flow is available from" that day). An empty range reads "No trades in this range."
+
+## RECALL: has this happened before?
+
+**RECALL** answers "Has this happened before?". Circle a stretch of candles and Island finds past windows shaped like it, then shows what the price did next. Past moves, not a forecast.
+
+<Frame caption="A RECALL card: seven similar windows on BTC 1D, what each did over the next 88 days, and the same span for any window as a baseline.">
+  <img src="/images/island/recall-card.webp" alt="RECALL card showing 7 similar windows and what happened next for an 88-candle BTC daily window" />
+</Frame>
+
+<Steps>
+  <Step title="Press RECALL">
+    In the chart toolbar, next to **TRACE**. A notice reads "Circle the candles you want to compare".
+  </Step>
+  <Step title="Circle a move">
+    Draw a loop around 8 to 240 closed candles. The search starts as soon as you let go. Outside that range, the notice reads "Select 8–240 closed candles. Draw again."
+  </Step>
+  <Step title="Read the card">
+    An island card opens, for example **7 similar windows · what happened next**, with "BTC · 1D · 88 candles circled".
+  </Step>
+</Steps>
+
+Island searches the history of the market you circled and of ten major markets like it. It looks ahead as many candles as you circled, between 12 and 96.
+
+| On the card | Shows |
+|---|---|
+| Chart | Your window, and each match's path afterwards, coloured **Ended higher** or **Ended lower**, with the **Median** |
+| **Similar past windows** | The median move after the matches, and how many ended higher, such as "5 of 7 ended higher" |
+| **Range of outcomes** | Worst to best, when the matches disagree |
+| **Any 88-day window** | The same span after any window, as a baseline: its median and the share that ended higher |
+
+Compare the first tile with the baseline. Similar windows only tell you something when they did differently from any window of the same length.
+
+Press **Ask a follow-up** to take the result into the room. There, a table lists **Each similar window and what followed**: market, when it ended, how alike it is, the high and low on the way, and the move after. Press a row to draw that window over yours. Follow-ups that name a date or a match highlight it.
+
+RECALL needs you to be signed in. It is a Pro feature: on the Free plan the card is blurred with **Unlock with Pro**. Search too often and the card reads "Too many searches in a minute. Try again shortly."
+
+| Reply | Meaning |
+|---|---|
+| "This window is almost flat, so there is no shape to compare." | Circle a move with a clear shape. |
+| "There is not enough history before this window to compare." | The market is too new on this timeframe. |
+| "Some candles in this window are missing. Try a more recent window." | The window has gaps. |
+| "No complete past episode matched this window." | Nothing alike enough was found. |
+| "This timeframe is not supported for history search yet." | Switch the chart's timeframe. |
+
+## The first-use intro
+
+The first time you press **TRACE** or **RECALL**, a small card opens above the button instead of starting the tool. It shows the tool's name with a **Pro** badge, an animation of the gesture, the question it answers and one line on how to use it. Press **Try it** to start; from then on the button starts the tool directly. Close the card without trying and it appears again on the next press.
+
+<CardGroup cols={2}>
+  <Card title="Next: Alerts" icon="arrow-right" href="/island/alerts">Hand off a price, a release or a wallet, and Island watches it.</Card>
+  <Card title="The chart widget" icon="chart-line" href="/workspace/chart">Timeframes, indicators, TP/SL, LIQ and the other chart layers.</Card>
+</CardGroup>

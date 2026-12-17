@@ -1,0 +1,135 @@
+---
+title: "Deposit"
+description: "Fund your account with USDC on Arbitrum or Solana, a card or a bank transfer, and follow the deposit until it's ready to trade."
+sidebarTitle: "Deposit"
+---
+
+You trade with USDC. Perps (crypto and stocks) trade from your trading balance on Hyperliquid, and Spot trades from your Solana wallet, so where the money lands depends on how you send it. Open **Deposit** from the top bar, the wallet menu, the account menu or your account page.
+
+| Method | Lands in | Minimum | Usually takes |
+|---|---|---|---|
+| **USDC** on **Arbitrum One** | Your trading balance (Perps) | 10 USDC | About 1 minute |
+| **USDC** on **Solana** | Your Spot wallet | No app limit | About 30 seconds |
+| **Card** | Your trading balance | \$1 to pay, and at least 10 USDC must arrive after fees | Shown at checkout |
+| **Bank Transfer** (ACH or wire) | Shown in the bank panel | Shown in the bank panel | Depends on your bank and the transfer |
+
+The **Deposit** dialog lists the methods down the left: **USDC**, **Card** (Get a live quote) and **Bank Transfer** (ACH or wire). A method with a deposit already on its way reads **On its way**, and the **Deposit** button in the top bar shows a spinner.
+
+## Deposit USDC on Arbitrum
+
+This is the fastest way to fund Perps.
+
+<Steps>
+  <Step title="Choose USDC and Arbitrum One">
+    **Token** is fixed to USDC. In **Chain**, choose **Arbitrum One** (marked **For Terminal**).
+  </Step>
+  <Step title="Confirm the token and network">
+    Your deposit address stays hidden behind a blurred QR code until you tick "I confirm I am sending only **USDC** from the **Arbitrum One** network. Any other token or network is permanently lost." Then the QR code and the full address appear, with **Copy address**.
+  </Step>
+  <Step title="Send the USDC">
+    From your exchange or wallet, send native USDC on Arbitrum One to that address. The summary shows **Fee** (Network fee), **Minimum Deposit** (10 USDC) and **Processing Time** (~1 min).
+  </Step>
+  <Step title="Press I've sent it">
+    The card reads **Waiting for USDC on Arbitrum One**. Press **I've sent it** to start tracking. Your trading balance updates once Hyperliquid confirms the deposit.
+  </Step>
+</Steps>
+
+<Warning>
+Send only native USDC on Arbitrum One. USDC.e, other tokens, or USDC on another network (Ethereum, Base, Solana) won't credit your account and may be lost.
+</Warning>
+
+## Follow a deposit
+
+After **I've sent it**, the dialog tracks the deposit in three steps, each with the time it was reached:
+
+| Step | Means |
+|---|---|
+| **Sent** | You told Clypt the USDC is on its way. |
+| **On Arbitrum One** | The USDC reached your deposit address. |
+| **In your trading balance** | Hyperliquid has credited it. You can trade. |
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/funds/deposit-waiting.webp" alt="Deposit dialog tracking a USDC deposit: Waiting for your deposit, with Sent done and On Arbitrum One in progress" /></div><div className="cl-shot-cap"><b>Waiting.</b> "Usually ~1 min. We'll tell you when it lands." <b>Show address</b> brings the address back.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/funds/deposit-arrived.webp" alt="Deposit dialog showing 250.00 USDC arrived and being added to the trading balance" /></div><div className="cl-shot-cap"><b>Arrived.</b> The USDC is on Arbitrum and being added to your trading balance.</div></div>
+</div>
+
+| The dialog says | When | What to do |
+|---|---|---|
+| **Waiting for your deposit** | The first 5 minutes | Nothing. "Usually ~1 min. We'll tell you when it lands." |
+| **Not here yet** | After 5 minutes | Check that the transfer left the place you sent it from. |
+| **We stopped checking** | After 30 minutes | Anything that arrives is still added to your balance. Press **Check again** to look now. |
+| **Deposits couldn't be read** | A check failed | Press **Check again** in a moment. |
+| **Arrived** | The USDC reached Arbitrum | Nothing. It's being added to your trading balance. |
+| **Deposit complete** | Hyperliquid credited it | "Ready to trade". |
+
+You don't have to keep the dialog open. Press **Keep trading** and carry on: when the deposit lands, the dialog opens again by itself on whatever Clypt page you're on. A deposit only counts as complete when Hyperliquid's own deposit record appears, never from a balance change alone.
+
+**After your first deposit.** The finished deposit shows a last step, **Last step: turn on trading**, with **Turn on trading** (or "Trading is on · you can trade now"), and **Start trading** opens the terminal. Turning on trading is a one-time approval; see [Order ticket](/trading/order-ticket#before-your-first-order).
+
+## Deposit USDC on Solana
+
+USDC on Solana goes to your Spot wallet, for trading [Spot](/trading/spot) tokens.
+
+In **Chain**, choose **Solana** (marked **For Spot**). If you don't have a Spot wallet yet, it's created right there: it takes a few seconds, with no signature and no fee, and its address is your Spot deposit address. Tick the same confirmation for the Solana network to reveal the address.
+
+<Frame caption="USDC on Solana: the address of your Spot wallet, no app minimum, about 30 seconds.">
+  <img src="/images/funds/deposit-solana.webp" alt="Deposit USDC dialog with Solana selected, a QR code, the deposit address, Fee Network fee, Minimum Deposit No app limit, Processing Time about 30 seconds" />
+</Frame>
+
+The card reads **Waiting for USDC on Solana**: "Send only USDC to the address above. Spot cash refreshes after the transfer confirms." When it lands you see how much arrived and your new **Spot balance**, with **View receipt**. If live tracking stops, the card reads **Live tracking paused** with **Reconnect**; the transfer still shows in **Account → Wallets**.
+
+To trade perps with money in Spot, move it with [Transfer](/funds/withdraw-and-transfer#transfer-between-perps-and-spot).
+
+## Deposit by card
+
+<Steps>
+  <Step title="Enter an amount">
+    Type a USD amount from \$1 to \$999,999.99, or press **\$100**, **\$250**, **\$500** or **\$1000**.
+  </Step>
+  <Step title="Read the live quote">
+    The quote shows the **Provider fee**, the **Receive amount** in USDC and the **Provider** that will handle the payment. **Processing time** is shown at checkout. The quote refreshes every 60 seconds.
+  </Step>
+  <Step title="Pay">
+    Press **Pay \$250 by card** (with your amount). The payment opens inside the dialog, or press **Open payment in a new tab**. Payment and any identity checks are handled by the provider, which confirms the final fees and delivery time before you pay.
+  </Step>
+</Steps>
+
+Funding Perps by card needs at least 10 USDC to arrive after fees; a smaller amount asks you to choose a larger one. Press **Check deposit status** to follow it: the tracker starts at **Payment opened**, waits up to 15 minutes for the payment before showing **No payment yet**, then follows the same steps as a USDC deposit.
+
+If no quote comes back, the dialog says **Card deposits are temporarily unavailable**, **We couldn't retrieve your quote** or **No card offers for this amount**, with **Retry quote** and **Deposit USDC**. Your card hasn't been charged.
+
+## Deposit by bank transfer
+
+**Bank Transfer** sends US dollars from a bank account in your own name, over US bank rails (ACH or wire), and converts them to USDC.
+
+<Steps>
+  <Step title="Verify your identity">
+    The first time, you verify as an individual or as a business on the partner's secure page, which opens in a new tab. Verification is reviewed before your account is set up.
+  </Step>
+  <Step title="Get your transfer details">
+    Once you're approved, the panel shows the bank details to send to: reference or memo, beneficiary name, routing number, account number and receiving bank. Include the reference exactly as shown.
+  </Step>
+  <Step title="Send from your bank">
+    Send the transfer from your bank. Once it's received, it's converted to USDC and delivered.
+  </Step>
+</Steps>
+
+The panel shows where the USDC lands (your Spot wallet or your trading balance), the fee and any minimum before you send. Your bank may charge its own wire fee. Bank transfer isn't offered on every account; if it isn't available yet, deposit USDC instead.
+
+## How long it takes
+
+| Method | Usual time |
+|---|---|
+| USDC on Arbitrum One | About 1 minute after the transfer confirms |
+| USDC on Solana | About 30 seconds |
+| Card | Shown at checkout by the provider |
+| Bank transfer | Your bank's transfer time, then conversion to USDC |
+
+## In the United States
+
+Visitors from the United States and its territories can't open perp positions, so **Deposit** opens on USDC on Solana, card deposits go to the Spot wallet, and bank transfer is offered only when it delivers to Spot. See [Spot](/trading/spot#in-the-united-states).
+
+<CardGroup cols={2}>
+  <Card title="Withdraw and transfer" icon="arrow-right-arrow-left" href="/funds/withdraw-and-transfer">Take money out, or move it between Perps and Spot.</Card>
+  <Card title="Fees" icon="receipt" href="/trading/fees#deposits-and-withdrawals">Every deposit and withdrawal cost.</Card>
+</CardGroup>

@@ -1,73 +1,34 @@
-# Clypt Documentation
+# Clypt docs
 
-Official documentation for the Clypt Trading Commerce Platform and ClyptQ Trading Engine.
+The user guide for [Clypt](https://clypt.ai): the trading terminal, Island (the built-in secretary), every widget, trading, copy trading and funds. Published with Mintlify from the `main` branch.
 
-## Overview
+## Structure
 
-Clypt is a **Trading Commerce platform** that establishes trust between strategy **Traders** and **Builders** through transparent, reproducible, and reliable algorithmic trading infrastructure powered by the ClyptQ Trading Engine.
+| Folder | What it covers |
+|---|---|
+| `index.mdx`, `get-started.mdx` | Home and a first session |
+| `island/` | Island: asking, answers, alerts, briefings, orders, plans and credits, safety |
+| `workspace/` | Workspaces, the Add Widget drawer, arranging, linking, the chart |
+| `widgets/` | The widget catalogue, one page per drawer section |
+| `trading/`, `copy/`, `funds/`, `account/` | Orders, positions, spot, fees, copy trading, deposits, withdrawals, the account page |
+| `mobile/`, `help/` | The phone layout and the FAQ |
+| `images/` | Screenshots (`.webp`) and drawer thumbnails (`widgets/thumbs`, light and `dark/`) |
+| `style.css` | The design layer: tokens, typography and the `cl-*` components |
+| `fonts/` | Geist and Newsreader (SIL Open Font License 1.1, see `fonts/OFL-*.txt`) |
 
-## Documentation Structure
+Navigation, colours, logos and redirects live in `docs.json`. Old `/terminal/*` and `/ko/*` links redirect to the current pages.
 
-- **Get Started**: Quick start guide and introduction
-- **Clypt Ecosystem**: Understanding the Trading Commerce platform and Trader-Builder trust relationship
-- **ClyptQ Trading Engine**: Production-grade quantitative trading engine documentation
-- **API Reference**: Complete API documentation
+## Preview locally
 
-## Local Development
-
-### Prerequisites
-
-- Node.js 16+
-- npm or yarn
-
-### Setup
-
-1. Install the Mintlify CLI:
 ```bash
-npm i -g mintlify
+npm i -g mint
+mint dev          # http://localhost:3000
+mint broken-links
 ```
 
-2. Start the development server:
-```bash
-cd docs
-mintlify dev
-```
+## Writing rules
 
-3. Open http://localhost:3000 in your browser
-
-### Making Changes
-
-All documentation is written in MDX (Markdown + React components). See [development.mdx](development.mdx) for detailed guidance.
-
-## Contributing
-
-We welcome contributions! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test locally with `mintlify dev`
-5. Submit a pull request
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
-
-## Deployment
-
-Documentation is automatically deployed when changes are pushed to the main branch via Mintlify's integration.
-
-## Project Links
-
-- **Website**: https://clypt.ai
-- **Documentation**: https://docs.clypt.ai
-- **X (Twitter)**: https://x.com/clyptai
-- **LinkedIn**: https://www.linkedin.com/company/clypt-ai
-
-## License
-
-See [LICENSE](LICENSE) for details.
-
-## Support
-
-- **Email**: jaden@clypt.ai
-- **X (Twitter)**: https://x.com/clyptai
-- **LinkedIn**: https://www.linkedin.com/company/clypt-ai
+- Every fact comes from the shipped product. Labels in **bold**, spelled as the UI shows them.
+- Second person, short paragraphs, sentence-case headings.
+- No internal names, vendor names the product doesn't show, or real account data. Screenshots use public screens or example accounts.
+- Raw HTML in MDX uses `className`. `<figure>` is stripped by Mintlify: use the `cl-shot` blocks instead.

@@ -1,0 +1,131 @@
+---
+title: "Withdraw and transfer"
+description: "Withdraw USDC from Perps on Arbitrum or from Spot on Solana, move money between Perps and Spot, and see how copy wallets return to Main."
+sidebarTitle: "Withdraw and transfer"
+---
+
+Your money sits in up to three places: your **Perps** account on Hyperliquid (crypto and stock perps), your **Spot** wallet on Solana, and any **copy wallets** running a copy. Withdraw takes money out of Clypt. Transfer moves it between Perps and Spot. Copy wallets fill and empty on their own when a copy starts and stops.
+
+| You want to | Use | Cost | Limits |
+|---|---|---|---|
+| Take USDC out of Perps | **Withdraw** → **Perps · Arbitrum** | \$1 flat | From \$2 |
+| Take USDC out of Spot | **Withdraw** → **Spot · Solana** | Solana network fee | No app minimum |
+| Move Perps → Spot | **Transfer** | \$1 + bridge fee + a one-time USDC account | \$10 to \$250,000, about 3–6 min |
+| Move Spot → Perps | **Transfer** | Bridge fee | \$10 to \$250,000, about 2–5 min |
+| Move between crypto and stocks | Nothing: they share one balance | None | None |
+| Fund or empty a copy wallet | Start or stop the copy | 1 USDC once per new copy wallet | From \$50 |
+
+Open **Withdraw** and **Transfer** from the wallet pill in the top bar, the account menu, the header of your account page, or **Account → Wallets → Transfer**.
+
+## Withdraw from Perps
+
+**Perps · Arbitrum** is selected by default. The money leaves your Perps account and is paid out as USDC on Arbitrum One.
+
+<Steps>
+  <Step title="Enter the amount">
+    Type an amount, or press **\$50**, **\$100**, **\$250**, **\$500** or **Max**. The field shows what's available. If you have more than one account to withdraw from, choose it in **Withdraw from**; the one your deposits land in is marked **Default**.
+  </Step>
+  <Step title="Check the cost">
+    Three rows: **Total debit** (the amount you entered), **Withdrawal fee** (\$1) and **You receive**.
+  </Step>
+  <Step title="Enter the recipient">
+    Paste a wallet address on Arbitrum One that accepts USDC. It's checked as you type.
+  </Step>
+  <Step title="Withdraw">
+    Press **Withdraw**, then confirm in your wallet. You see **Withdrawal submitted**: the USDC is on its way to the address, and your balance updates by itself.
+  </Step>
+</Steps>
+
+**Minimum and fee.** The minimum withdrawal is \$2.00. The \$1 is a flat fee the exchange takes from every withdrawal, whatever the amount. It covers the Arbitrum network cost, so there's no separate network fee, and Clypt adds nothing.
+
+**Available.** Margin backing open positions can't be withdrawn. If the amount is more than you can take out, the dialog says "Exceeds withdrawable balance".
+
+**First withdrawal to an address.** The first time you send to a new address, a **First-time address** check shows its first 6 and last 4 characters. Compare them with your wallet, tick **Confirmed — these match my wallet.**, then press **Confirm & Withdraw**. **Back** returns to the form.
+
+<Warning>
+Withdrawals are permanent. Funds sent to a wrong address or network can't be recovered. Send only to a wallet on Arbitrum One that accepts USDC.
+</Warning>
+
+### Address checks
+
+The **Withdraw** button stays disabled until the address passes these checks:
+
+| The dialog refuses | Why |
+|---|---|
+| Anything that isn't `0x` followed by 40 characters | That isn't an Arbitrum address. |
+| An address whose capital letters don't match its checksum | A character is probably wrong. |
+| A Solana address | This withdrawal pays out on Arbitrum. |
+| The burn (all zeros) address | Money sent there is lost. |
+| Your trading key's address | Funds sent there can't be recovered. |
+| The account you're withdrawing from | It would be deposited straight back into Perps, less the fee. |
+| The address that delivers into your Spot wallet | To move money to Spot, use [Transfer](#transfer-between-perps-and-spot). |
+
+### Protect withdrawals with 2FA
+
+If your Clypt wallet has no second check set up, the dialog suggests **Protect withdrawals with 2FA**. Turning it on asks for a second check, such as a passkey, before every withdrawal and private key export. See [Security](/account/overview#profile-and-security). **Not now** hides the suggestion.
+
+If the dialog says **The exchange is not responding**, nothing was sent. Press **Try again**.
+
+## Withdraw from Spot
+
+Choose **Spot · Solana** at the top of the **Withdraw** dialog. Visitors from the United States start here.
+
+1. Type the **Amount in USDC**, or press **Max**.
+2. Paste the **Recipient Solana wallet**: a Solana address that accepts native USDC.
+3. Press **Review withdrawal**. The review shows the **Network fee** in SOL and, if the recipient has never held USDC, **Recipient USDC account setup**, a one-time Solana cost.
+4. Press **Sign in wallet** to send, or **Edit** to change it.
+
+The dialog follows the transfer on Solana until it reads **Withdrawal confirmed**, with the network, recipient and your new Spot balance, and **View transaction**. If it reads **Withdrawal did not complete**, check the transaction before trying again.
+
+Spot withdrawals have no app minimum and no Clypt fee. Your Spot wallet needs a little SOL for the network fee; if it has none, the dialog asks you to add some.
+
+## Transfer between Perps and Spot
+
+**Transfer** moves USDC between your Perps account and your Spot wallet. The accounts are named **Crypto · Perps** and **Meme · Spot**.
+
+1. Check **From** and **To**. Swap the direction with the arrow between them.
+2. Type an amount, or press **Max**. **From** shows what's **Available**; **To** shows **You receive** and **Balance after**.
+3. Check the cost rows, then press **Transfer**.
+
+| Direction | Cost rows | Time |
+|---|---|---|
+| Perps → Spot | **Withdrawal fee** (\$1, a flat fee on every withdrawal from Perps), **Bridge fee**, and **USDC account (first time)** the first time USDC goes into your Spot wallet | About 3–6 min |
+| Spot → Perps | **Bridge fee**, and **Network fee (SOL)** if the network cost isn't covered for you | About 2–5 min |
+
+Every transfer shows **Total cost** and **You receive** before you confirm. Transfers start at \$10, and the most you can move at once is \$250,000.
+
+The first move from Perps to Spot also sets up the route, once. The dialog shows each step, for example **Sign the withdrawal**, then moving to Solana, then **Arrived in Spot**. You can close the window: the top bar keeps showing the transfer until it arrives. If it takes longer than usual, the dialog says so, and **Stop following** hides it while the transfer carries on.
+
+- Margin backing open positions can't be moved. The dialog says how much is held, for example "120 USDC on Crypto · Perps is backing open positions and cannot be moved."
+- If you don't have a Spot wallet yet, the dialog creates one first, in a few seconds.
+- Transfer needs a Clypt wallet. If you trade with your own external wallet, the dialog says so.
+- From the United States, transfers only go from Perps to Spot ("This transfer only goes one way").
+
+## One balance for crypto and stocks
+
+Crypto perps and stock perps trade from the same USDC balance. There's nothing to move before a stock order, and cross positions on either side back each other: a loss on one side uses the same margin as the other. **Account → Wallets** shows this as one card, **Crypto & stocks**.
+
+<Note>
+Some accounts still show separate **Crypto** and **Stocks** balances. Clypt switches them to one balance automatically the next time the account has no open position and no resting order. Nothing is bought or sold, and your total stays the same. A one-time notice, **Your account now has one balance**, shows your total before and after.
+</Note>
+
+Until an account is switched, a stock order can only use the Stocks balance, and **Transfer** also offers **Stocks · Perps** so you can move money between Crypto and Stocks. That move is instant and free.
+
+## Copy wallets and your main account
+
+Each copy runs in its own wallet, **Copy 1** or **Copy 2**. You don't deposit to it, withdraw from it or transfer to it directly:
+
+- **Starting a copy** moves the amount you choose from your main account into the copy's wallet. The first time a copy wallet receives money, Hyperliquid charges 1 USDC once.
+- **Stopping a copy** closes its positions and returns all its money to your main account. If something can't close right away, it's retried automatically, and the wallet shows as **returning to Perps** until it's done.
+- A copy that ends with less than \$0.50 left keeps that **remainder** in the wallet for the next copy that uses it.
+
+Copy wallets count in your total assets. See [Start and manage a copy](/copy/start-and-manage).
+
+## Where to see your money
+
+**Account → Wallets** shows each place your money sits, with its value: **Crypto & stocks** (or **Crypto** and **Stocks**), each copy wallet, and **Spot** with its cash. **Recent activity** lists deposits, withdrawals and transfers from the last 30 days. **Account → Overview** adds them up as **Total assets**. See [Your account](/account/overview).
+
+<CardGroup cols={2}>
+  <Card title="Deposit" icon="wallet" href="/funds/deposit">USDC on Arbitrum or Solana, a card or a bank transfer.</Card>
+  <Card title="Fees" icon="receipt" href="/trading/fees#deposits-and-withdrawals">Every cost for moving money.</Card>
+</CardGroup>

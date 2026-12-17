@@ -1,0 +1,177 @@
+---
+title: "Positions and history"
+description: "The account dock's seven tabs: close and protect positions, adjust isolated margin, cancel orders, read your history and share a trade."
+sidebarTitle: "Positions"
+---
+
+Everything you hold and everything you've done sits in the account dock under the chart. Each view is its own tab, so you can split them across panes or keep the one you check most next to the chart. Your positions also appear as lines on the chart, where you can close, move or cancel them.
+
+## The seven tabs
+
+| Tab | What it shows |
+|---|---|
+| **Positions** | Open perp positions, then your copy wallets' positions and your Solana spot holdings. |
+| **Copy Trade** | Your running copies, the copied traders' orders and fills, and what each copy did. See [Start and manage a copy](/copy/start-and-manage#the-copy-trade-tab). |
+| **Open Orders** | Orders resting on the book, including position TP/SL triggers, TWAPs, trailing stops and chases. |
+| **Trade History** | Your fills, one row per order, with fees and closed PnL. |
+| **Funding History** | Every funding payment you paid or received. |
+| **Order History** | Every order and what became of it: filled, partly filled, cancelled, rejected or triggered. |
+| **Equity** | Your account value over time. |
+
+The Standard workspace opens with all seven. To add them to another workspace, add **Positions & activity** from Add Widget; it brings all seven tabs and counts as 7 of the tab's 24 widgets. Signed out, the dock reads **Positions & orders** with **Sign in to view your account**.
+
+**Filter.** The funnel icon in the dock's header filters the tables by **Asset class** (**All**, **Crypto**, **Stocks**) and **Side** (**All**, **Long**, **Short**). **Reset** clears it. Funding History filters by asset and side only.
+
+When the target chart shows a Solana spot token, only **Positions** and **Trade History** stay visible, and Trade History lists your spot trades. The other tabs come back when you switch to a perp market.
+
+## Positions
+
+| Column | What it shows |
+|---|---|
+| **Market / Side** | The market, then the side and leverage, for example "Long · 10x", and a **C** or **I** chip for cross or isolated margin. |
+| **Size** | Position size in the coin. |
+| **Value** | Size at the live mark price. |
+| **Entry** | Your average entry price. |
+| **Mark** | The live mark price. |
+| **PnL (ROE%)** | Unrealized PnL before fees, with the return on margin in brackets. A share icon sits beside it. |
+| **Liq. price** | Hyperliquid's liquidation price for the position, in amber. |
+| **Margin** | Margin in use. On an isolated position it's a button that opens [Adjust margin](#adjust-margin). |
+| **Funding** | Funding since the position opened: received is positive, paid is negative. |
+| **Close** | **Market** and **Limit** buttons. The header becomes **Close all** when two or more of your positions are listed. |
+| **TP/SL** | Your take-profit and stop-loss prices, for example "76,000 / 70,500". Press it to edit, or **+ Add** when there are none. |
+
+- Hover **PnL** to see the fee closing now would cost, and the result including funding since open.
+- **Show PnL as** in [Trading settings](/trading/order-ticket#trading-settings) switches the column to **PnL (\$)** or **ROE (%)**.
+- Press a row anywhere outside its buttons to move the target chart to that market.
+- A dimmed, dashed TP/SL value is stored but not resting at Hyperliquid, so it won't fire. Open the editor and save it to place it.
+- Stock perps appear in the same table with the same columns.
+
+**Copy positions** are listed after yours, tagged **Copy 1** or **Copy 2**. Their TP/SL shows "—" (hover: "Managed by the copy"), they have a single **Close** button, and **Close all** leaves them alone. See [Close one copy position](/copy/start-and-manage#close-one-copy-position).
+
+**Spot holdings** are listed last, with Amount, Value, Avg cost, Price and PnL. Their **Sell** button opens **Market sell**. Filtering by **Stocks** or **Short** hides them. See [Spot](/trading/spot).
+
+After you fully close a position, its row stays dimmed until Hyperliquid confirms the close, for up to 30 seconds.
+
+## Close a position
+
+Press **Market** or **Limit** on the row. The **Close position** popup opens with that type selected; you can switch between **Market** and **Limit** inside it.
+
+| Part | What it does |
+|---|---|
+| Estimate | **Est. realized P&L**, net of the estimated fee (Market), or **Est. P&L at limit price, before fees** (Limit). |
+| **Amount** | One field, starting at your whole position. Switch the unit between **USD** (the default) and the coin. |
+| **25%**, **50%**, **75%**, **Max** | Set the amount to that share of the position. |
+| **Limit price** | Limit only. Starts at the mark price. |
+| Rows | **Closing**, **Remaining** ("Flat" for a full close), **Est. fee** (Market only), **Entry** and **Mark**. |
+| Button | **Close position**, or **Close 50%** for a partial close. For a limit close: **Place sell limit** (long) or **Place buy limit** (short). |
+
+Every close is sent reduce-only, so it can only shrink the position and never open the other side. A limit close becomes a reduce-only GTC limit order and waits in **Open Orders** until it fills.
+
+- **Minimum.** A partial close needs at least \$10.05 closed and at least \$10.05 left open. A full close is always allowed. If a close would leave less than the minimum, the popup offers to close everything, for example **Close all — \$4.20 left over is below the minimum**.
+- **TP/SL.** A full close cancels your TP/SL with the position. Closing less than 99% keeps it on the rest. At 99% or more, the venue can treat the close as a full one and cancel the TP/SL, so the popup warns you.
+
+### Close all
+
+**Close all** in the Close column header opens a review above the table, **Close all positions?**, listing each market, side and size. **Close at market** closes them all; **Cancel** or <kbd>Esc</kbd> backs out. It closes only your own positions, never copy positions, and respects the filter. If some fail, a line says how many couldn't be closed and why.
+
+## Set TP and SL on a position
+
+Press the **TP/SL** cell (or **+ Add**) to open **Position TP/SL**. You can also drag a TP or SL line on the chart.
+
+The editor shows **Entry**, **Mark** and **Liq. price**, then two legs, **Take Profit** and **Stop Loss**. Each has a price field and quick presets that set a price at a return on your margin:
+
+| Leg | Presets |
+|---|---|
+| **Take Profit** | **10%**, **25%**, **50%**, **100%** |
+| **Stop Loss** | **−5%**, **−10%**, **−25%**, **−50%** |
+
+Under each leg, an estimate shows the result if it's hit, for example "+\$29.37 · +25.00% on margin · 1.23% from mark". A status line shows whether the trigger is **Resting on Hyperliquid**, **Not on Hyperliquid** or **Unverified**.
+
+Both triggers are reduce-only, cover the full position, and fire on the mark price. Clear a field to remove that trigger, then press **Save**. Estimates are before fees, and a stop can fill worse than its trigger.
+
+The editor refuses a take profit or stop on the wrong side of the mark, and warns you when a stop sits past your liquidation price ("you would be liquidated before it fires"). If Hyperliquid moves your price to keep a minimum distance from the mark, the fields update to show what is actually resting.
+
+<Warning>
+If Hyperliquid rejects a new trigger after the old one was cancelled, the editor tells you the position may have no protection right now. Set it again before you leave the screen.
+</Warning>
+
+## Adjust margin
+
+On an isolated position, press the figure in the **Margin** column to open **Adjust margin**. Cross positions share one margin pool, so there is nothing to adjust per position.
+
+1. Choose **Add** or **Remove**.
+2. Type an **Amount**, press **Max**, or use the slider (**0**, **25**, **50**, **75**, **100%**). The card shows **Available** when adding, or **Can come out** when removing.
+3. Check the before and after rows: **Margin**, **Liq. price**, **Distance** (how far the mark is from liquidation) and **Effective leverage** (position value over its margin; the leverage set for the market doesn't change).
+4. Press **Add margin** or **Remove margin**.
+
+The smallest change is \$0.01. How much can come out depends on the leverage: hover **Can come out** to see the share of the position's value that has to stay in it. Some markets don't let margin be taken out of an open position, and **Remove** is disabled there.
+
+## Your positions on the chart
+
+<Frame caption="Your lines on a chart: an entry line with its return, the liquidation price, TP and SL, resting limit orders, copy entries and price alerts.">
+  <img src="/images/workspace/chart-lines.webp" alt="A BTC chart showing position entry, liquidation, TP, SL, limit order, copy and alert lines with labels at the right edge" />
+</Frame>
+
+Signed in, the chart draws your trading as lines, with labels at the right edge beside the price axis.
+
+| Line | Label | What you can do |
+|---|---|---|
+| Your position (solid) | Side, size and leverage, with the return on margin | **Close position** opens the close popup. It never sends an order by itself. |
+| Liquidation price (dashed) | **Liq. price** and how far away it is | Nothing. It moves only when you add or remove margin. Off-screen, its label waits at the top or bottom edge. |
+| TP and SL (dashed) | "TP ▲ 41.5%" or "SL ▼ 22.7%", the return if reached | Drag to move. |
+| Resting order (dotted) | Type, size, leverage and distance, for example "Limit 0.002 · 10x · 1.83% away" | **Cancel order**, or drag to move. |
+| Copy entries | "Copy 1 · Short", or "Copy 1·2" when two copies sit together | Nothing. Copy lines are locked. |
+
+When you drag a TP, SL or order, nothing is sent while you move it. On release, confirm with **Confirm move** (<kbd>Enter</kbd>) or back out with **Leave it** (<kbd>Esc</kbd>). A move that would fill or trigger at once is refused, and Hyperliquid keeps triggers at least 0.1% from the market price.
+
+The **TP/SL** button in the chart toolbar shows or hides TP/SL lines and triggers. See [Chart](/workspace/chart) for the rest of the chart.
+
+## Open Orders
+
+| Column | What it shows |
+|---|---|
+| **Market** | The market. |
+| **Side** | **Buy** or **Sell**: what the order does. |
+| **Type** | Limit, Market, Stop Market, Stop Limit, TP Market or TP Limit. Position triggers carry a **TP** or **SL** chip. Reduce-only orders end in "· RO". Trailing stops, chases and TWAPs are named, and a TWAP shows the time left with a progress bar. |
+| **Size** | What's left to fill. Hover for remaining against original. A TWAP shows executed against total. |
+| **Price** | The limit price, or the trigger price for trigger orders. |
+| **Time** | When it was placed. |
+| **Cancel** | Cancels the order. The header becomes **Cancel All** when two or more can be cancelled; press it, then **Confirm (n)**. |
+
+If some orders can't be cancelled, a line says how many are still resting.
+
+## History tabs
+
+**Trade History** lists your fills, merged into one row per order: **Time**, **Market / Side** ("Short → Long" on a flip), **Entry / Exit**, **Price** (the average of the order's fills), **Size**, **Fee** and **Closed PnL**. Closed PnL is realized PnL before fees and funding. Exit fills carry a share icon.
+
+**Order History** lists every order with **Time**, **Market / Side**, **Type**, **Price**, **Size**, **Order value**, **Status** and **TP/SL**. Statuses are Submitted, Open, Partial, Filled, Canceled (with a reason such as margin, reduce only or liquidated), Rejected, Expired and Triggered.
+
+**Funding History** lists each payment with **Time**, **Market / Side**, **Size**, **Payment** (received is positive, paid is negative) and **Rate**, for crypto and stock markets together. Funding is paid between traders, not to Clypt. See [Fees](/trading/fees#funding).
+
+**Equity** shows **Period PnL** for **1D**, **7D**, **1M** or **All**, with **Period high**, **Period low**, **Net deposits** and **Withdrawn**, plus **Moved to Spot** when you moved money to Spot. The curve adds your Perps account and your copy wallets together, so moving money between them is not drawn as a gain or a loss.
+
+## Share a trade
+
+Press the share icon (**Share this trade**) on a position's PnL or on an exit fill in Trade History. The **Share trade** dialog opens on that trade. **All trades** lists your open positions and your latest 30 closed trades, from your main account and your copy wallets.
+
+<Steps>
+  <Step title="Style the card">
+    Pick a **Background** (**Night**, **Paper**, **Sea** or **Clouds**) and the **Large figure** (**PnL** or **Return**). Turn **Dollar amounts** off to leave out PnL, margin and size in dollars. Turn **Invite code** on to add your referral code and a QR code. Your choices are remembered in this browser.
+  </Step>
+  <Step title="Share it">
+    **Copy image** or **Save** a PNG, post to **X** or **Telegram**, or **Copy link**. Members can also send it to **Community**. On a phone, **Share** opens the system share sheet.
+  </Step>
+</Steps>
+
+The card shows the market, side and leverage, the large figure and the other one beside it, the price path since entry with **Entry** and **Exit** (or **Now** for an open position), margin, size, how long it was held, and the date. A trade from a copy is marked **Copy trade**.
+
+The link opens a public page with the card, the line "Read from the owner's Hyperliquid account on" with the date, a chart button for the market and **Get started**. The figures are a snapshot taken when you shared, signed by Clypt, so changing the link can't change them. Shared pages are not indexed by search engines.
+
+## On your phone
+
+On a phone the account area sits under the chart with tabs **Positions**, **Orders**, **Copy**, **History** and **Assets**, and positions show as cards with the same actions. See [Phone](/mobile/phone).
+
+<CardGroup cols={2}>
+  <Card title="Order ticket" icon="arrow-right-arrow-left" href="/trading/order-ticket">Order types, size, leverage and every check before sending.</Card>
+  <Card title="Start and manage a copy" icon="users" href="/copy/start-and-manage">What copy positions are and how to stop them.</Card>
+</CardGroup>

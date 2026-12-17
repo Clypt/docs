@@ -1,0 +1,122 @@
+---
+title: "Add a widget"
+description: "The Add Widget drawer: open it, browse its seven sections, search, open a family of views, and click or drag a view into the pane you want."
+sidebarTitle: "Add widget"
+---
+
+Every view in the terminal comes from one place: the **Add Widget** drawer. Pick a view and it lands in your workspace as a new tab in a pane, ready to move or link. Each view is its own widget with its own settings, so you can add the same one twice and set them up differently.
+
+## Open the drawer
+
+| From | What happens |
+|---|---|
+| **Add Widget** at the right end of the tab strip, or <kbd>A</kbd> | The new widget goes into the pane you last used. |
+| The **+** at the end of a pane's tab row (**Add widget to this group**) | The new widget goes into that pane. |
+| A pane's **⋯** menu → **Add Widget** | Same as the pane's **+**. Shown when the pane has more than one tab. |
+| An empty workspace | The drawer opens by itself. The canvas reads "Pick one from the list on the right to place it here." |
+
+Close it with the **×**, <kbd>Esc</kbd> or a click outside it. Adding a widget by click also closes it.
+
+The drawer isn't on phones. The phone terminal has an **Analysis** sheet with the same views instead. See [Clypt on your phone](/mobile/phone#analysis-views).
+
+## Inside the drawer
+
+The drawer is a 466 px panel along the right edge of the screen. The workspace stays visible behind it, so you can see where a widget will go. On a window 600 px wide or less it fills the screen.
+
+Under the title, **Pick a view to add to this workspace.**, are the section chips, the search box and the view switch.
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img className="cl-only-light" src="/images/workspace/drawer.webp" alt="The Add Widget drawer in Block view, showing the Trading and Market sections as cards with thumbnails" /><img className="cl-only-dark" src="/images/workspace/drawer-dark.webp" alt="The Add Widget drawer in Block view, dark theme" /></div><div className="cl-shot-cap"><b>Block view.</b> Three cards per row, each with an animated thumbnail. Hover a card to read what it shows.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/workspace/drawer-list.webp" alt="The Add Widget drawer in List view, with a one-line description under each widget name" /></div><div className="cl-shot-cap"><b>List view.</b> One row per card, with the one-line purpose under the name.</div></div>
+</div>
+
+### Sections
+
+The chips across the top filter the drawer. **All** shows every section under its own heading, in this order. With a chip focused, <kbd>←</kbd> and <kbd>→</kbd> move between them.
+
+| Section | What's in it |
+|---|---|
+| **Trading** | Chart, Orderbook, Trades, Execution pressure, Positions & activity, My executions |
+| **Market** | Feed, Economic calendar, Related assets, Equity session, Options, Sentiment & cycle, On-chain activity, Polymarket Chart |
+| **Derivatives** | Funding, Open interest, Hyperliquid Long/Short Trader Ratio, Orderbook Liquidity Delta |
+| **Liquidations** | Liquidation Heatmap, Hyperliquid Liquidation Map, Liquidation history, Liquidation price distribution, Top Liquidation Events |
+| **Smart money** | Whale alerts, Ranked trader exposure, Position distribution, Trader cohorts, Recent moves, Public wallet list, Fixed wallet position history |
+| **Meme · Spot** | Safety score, Buy / sell flow, Holder distribution, Smart money · KOL |
+| **Risk** | My assets, Position risk, Stress test, Trade calculators, Trading review |
+
+What each one shows is in the [widget catalogue](/widgets/overview).
+
+### Block and List view
+
+The two buttons beside the search box switch between **Block view** and **List view**. Block view puts the purpose of each view in a hover tip. List view prints it under the name, which makes it easier to scan. The drawer remembers your choice in this browser.
+
+### Families
+
+Some questions have several answers, so the drawer groups them into one card with a count beside the name, such as **Options 6**. Press the card and its views open in a two-column panel under that row, each with **Add**. Only one family is open at a time.
+
+| Family | Section | Views |
+|---|---|---|
+| **Options** | Market | 6 |
+| **Sentiment & cycle** | Market | 7 |
+| **On-chain activity** | Market | 2 |
+| **Funding** | Derivatives | 4 |
+| **Open interest** | Derivatives | 5 |
+| **Liquidation history** | Liquidations | 3 |
+| **Trade calculators** | Risk | 3 |
+
+The counts follow the data that is available, so a family can show fewer views for a while.
+
+### Search
+
+The cursor starts in the **Search** box. Typing switches the chips to **All** and lists matching **views**, not families, under one set of results. Search reads each view's name, its family's name and its description, so a word like `liquid` or `funding` finds every view about it. Clear it with the **×** in the box.
+
+When nothing matches, the drawer says "No widgets match this search."
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/workspace/drawer-family.webp" alt="The Options family opened in the drawer, listing six views each with an Add button" /></div><div className="cl-shot-cap"><b>A family, opened.</b> Options lists its six views under the row. Each one adds on its own.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/workspace/drawer-search.webp" alt="Search results in the drawer for the word liquid, showing individual views from several sections" /></div><div className="cl-shot-cap"><b>Search.</b> "liquid" finds single views across Trading, Derivatives, Liquidations, Smart money and Risk.</div></div>
+</div>
+
+## Add a view
+
+### Click
+
+Click a card, or a view inside an open family. The drawer closes and the widget appears as a new tab in the pane you last used, or in the pane whose **+** you pressed. The new tab is selected and ringed for a moment so you can find it.
+
+### Drag to the spot you want
+
+1. Press a card or a view and start moving. The drawer closes so the whole workspace is in view, and the pointer carries the widget's name.
+2. Every pane shows a compass of five targets. Hover one: the shaded area previews where the widget will go.
+3. Drop on **left**, **right**, **top** or **bottom** to split that pane, or on the **centre** or the pane's tab row to join it as a tab.
+
+Press <kbd>Esc</kbd> to cancel. Nothing is added until you drop on a target. Moving widgets later works the same way; see [Arrange](/workspace/arrange#move-a-widget).
+
+### Which market it shows
+
+A new widget follows the pane it lands in. Drop an order book next to a BTC chart and it shows BTC. A new chart starts on the tab's market. To point a widget at another chart, see [Linking](/workspace/linking).
+
+A few views only cover certain markets, so they start on one:
+
+- **Options gamma · expiry** and **Options implied volatility** start on BTC, or on ETH if the tab is on ETH.
+- **Equity session** starts on the tab's US stock if it covers it, otherwise on the first stock it covers.
+
+When such a widget's market isn't the one its pane follows, it moves into its own pane beside, pinned to its market. Its link box says so in the hover tip.
+
+## Added, full and other states
+
+| You see | Meaning |
+|---|---|
+| **Added** beside a name, card greyed | That view has reached its limit on this tab. Only **Chart** (4 per tab) and **Polymarket Chart** (2) have one. Every other view can be added again. |
+| Every card greyed, "This page is full. Remove a widget to add another." | The tab holds 24 widgets. **Positions & activity** counts as 7, one per account tab. |
+| "This widget could not be added. Check the page limit or try another widget." | The add was refused, usually because it would pass the limit. |
+| "Checking supported equities. Please select again shortly." | **Equity session** is still loading the stocks it covers. Try again in a moment. |
+| "Some market widgets could not be loaded." with **Retry** | Part of the list didn't load. The rest still works. |
+
+Some views only appear while there is data for them. **Top Liquidation Events** shows at the end of the Liquidations section only while it has readings, and a collected market chart is listed only once it has data.
+
+Views that read your account, such as **Positions & activity**, **My assets** or **Trading review**, can be added signed out, but they ask you to sign in before they show anything.
+
+<CardGroup cols={2}>
+  <Card title="Next: Arrange" icon="arrow-right" href="/workspace/arrange">Move, split, stack, resize and close what you added.</Card>
+  <Card title="Widget catalogue" icon="grid-2" href="/widgets/overview">Every view, what it reads and which markets it covers.</Card>
+</CardGroup>

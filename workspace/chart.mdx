@@ -1,0 +1,156 @@
+---
+title: "The chart"
+description: "The Clypt chart widget: pick a market, set intervals, draw and add indicators, read chart events, and move your orders, TP/SL and alerts right on the price."
+sidebarTitle: "Chart"
+---
+
+The chart is the market source of a workspace. Whatever it shows, the widgets linked to it show too, and the target chart decides what the order panel trades. Signed in, it is also where your positions, orders, stops and alerts live as lines you can move.
+
+<Frame caption="A BTC 1h chart, signed in: a short position with its SL and TP, two resting limit orders, a copy's entry, the liquidation price and two price alerts, with whale and liquidation marks on the candles.">
+  <img src="/images/workspace/chart-lines.webp" alt="A Clypt chart with labelled lines for a position, stop-loss, take-profit, limit orders, a copy trade, the liquidation price and two price alerts, plus whale and liquidation marks on the candles" />
+</Frame>
+
+A tab holds up to 4 charts. From top to bottom, a chart pane has its tab title (the market), a row of market figures, the candles with a volume pane, and Clypt's toolbar under the candles. The drawing tools run down the left side.
+
+## Choose a market
+
+Press the chart's tab title. It shows the market, such as **BTC-USDC**, with that market's leverage cap (for example **40x**). The market picker opens:
+
+| Part | What it does |
+|---|---|
+| **Choose your market** | Search by name or ticker. |
+| **All** · **Crypto** · **Stocks** · **Meme · Spot** | Filter by kind. **Meme · Spot** lists Solana tokens and is only offered on the chart. |
+| **Favourite** | Show only your favourites. Add one with the ☆ on its row. |
+| Columns | **Market**, **Last price**, **24h**, **Funding**, **Volume**, **OI**. Press a column header to sort by it. |
+| Keys | <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to select, <kbd>Esc</kbd> to close. |
+
+Picking a market moves the chart and every widget following it. See [Linking](/workspace/linking#when-the-market-changes).
+
+Picking a **Meme · Spot** token turns the pane into the token's spot chart: intervals 1m, 5m, 15m, 1h, 4h and 1D, chart types **Candles**, **Bars**, **Line** and **Area**, no drawing tools, and an **Avg cost** line when you hold the token. See [Spot](/trading/spot).
+
+### Market figures
+
+The row above the candles shows **Mark**, **Oracle**, **24h Change**, **24h Volume**, **Open Interest** and **Funding / Countdown** (the rate and the time to the next payment). On a small chart it folds into one short row. A market Hyperliquid has delisted shows **DELISTED**: its book is empty, so new orders can't fill, but you can still close a position.
+
+## Intervals and chart type
+
+The left side of the toolbar sets time:
+
+| Control | What it does |
+|---|---|
+| **5m** · **1h** · **4h** · **1D** | Switch interval. |
+| **All** | Load the market's entire history. If it fails, the toolbar says "History could not be loaded · press All to try again". |
+| **More intervals** | 1m, 3m, 15m, 30m, 2h, 8h, 12h, 3d, 1w and 1M. The one you pick takes the button's place. |
+| **Chart type** | **Candles** or **Line**. |
+| **Indicators** | Opens the full indicator library. |
+
+Each chart remembers its own interval as part of the workspace. A new chart starts on 1h. Times on the axis are in your device's local time zone, so they match the tables around them.
+
+## Drawings and indicators
+
+The drawing toolbar is open on the left of the chart, with trend lines, channels, Fibonacci tools, shapes, text, measuring and more. It folds away by itself when the chart is narrower than 480 px and comes back when there is room, unless you folded it yourself. A few decorative tools are left out: emoji, stickers, icons, signposts, flag marks, images and tables.
+
+**Indicators** opens the whole indicator library, with no limit on which ones you add. A volume pane is on by default.
+
+Drawings and indicators are kept **in this browser**, not in your account:
+
+- Drawings are kept per chart and per market, up to 60 per market. Switch BTC to ETH and back, and your BTC lines are still there. A duplicated chart copies them.
+- Indicators and their settings are kept per chart.
+
+To enlarge a chart, use **Expand** in the pane's **⋯** menu ([Arrange](/workspace/arrange#expand-a-pane)).
+
+Island can draw on your chart too: ask for support and resistance, trend lines or Fibonacci. Its lines come with a bar reading **Island chart lines** and **Remove lines**. If Island hides your own layers, a bar such as **Drawings hidden** offers **Restore**. See [Chart studies](/island/chart-studies).
+
+## Toolbar switches
+
+The right side of the toolbar turns layers and tools on. Hover any of them for a short explanation.
+
+| Switch | What it does | Who sees it |
+|---|---|---|
+| **TRACE** | "See who's behind a move." Drag across candles to see what drove them: whales, liquidations and fills. | Everyone. Signed out or on Free, up to one day and 14 candles. Not on a very small chart. |
+| **RECALL** | "Has this happened before?" Circle a move to find past moves shaped like it, and what happened next. | Everyone can draw. The search needs you to be signed in. |
+| **TP/SL** | Shows the take-profit and stop-loss prices of your positions and orders as lines. Off hides them and your trigger orders, and keeps entries and plain limits. | Signed in. On at every load. |
+| **LIQ** | Shows the prices where long and short positions would be liquidated, with a **Long liq.** / **Short liq.** key. | Everyone. Off by default; the Liquidation Radar chart opens with it on. This browser remembers your choice. |
+| Chart events (eye) | Marks fills, whale trades and liquidations on the candles. See below. | Everyone. **My fills** only when signed in. |
+
+The first time you press **TRACE** or **RECALL**, a card explains it with **Try it**. After that, a press starts the tool. The details are in [Chart studies](/island/chart-studies).
+
+### Chart events
+
+The eye opens the **Chart events** menu. Each row is a switch, shows how many marks it is drawing, and stays open while you toggle.
+
+| Row | Marks |
+|---|---|
+| **My fills** | Where your own orders filled: **B** bought, **S** sold. A close is green or red by its result. |
+| **Whale trades** | Where large accounts opened or closed. Green opened long, red opened short, grey closed. Press a mark to see the trader. |
+| **Liquidations** | Candles where many positions were closed by force. Green: longs, red: shorts. A bigger mark is more money. |
+
+**My fills** starts on. **Whale trades** and **Liquidations** start off on the Standard workspace's chart, to keep it calm, and on everywhere else. This browser remembers your choices. A row reads "No record of this market yet." when there is nothing to show for that market.
+
+Hover a mark for what happened there: **Open long**, **Close short**, **Long to short**, **Longs liquidated**, **Your long was liquidated** and so on.
+
+## Your lines on the chart
+
+Signed in, the chart draws what you hold and what is waiting, each with a label by the price axis. Labels stack so none covers another. If your liquidation price is off screen, its label waits at the top or bottom edge with an arrow.
+
+| Line | Label shows | From the label |
+|---|---|---|
+| Your position's entry | Side and size with leverage, and the return on margin at the live mark | **Close position** opens the close dialog. Nothing is sent from the label itself. |
+| Your liquidation price | **Liq. price** and how far away it is | Can't be moved. It changes only when you add or remove margin. |
+| Take profit / stop loss | **TP** or **SL**, with the return if it is reached | Drag to move |
+| A resting limit or trigger order | Type, size and leverage, and how far from the price | **Cancel order**, or drag to move |
+| A draft order (from the **+** below) | **Draft**, its side and type | **Discard draft**, or drag to change the ticket's price |
+| A price alert | **Alert** | Press to see it, with **Remove alert** |
+| A copy's position | The copy and side, such as **Copy 1 · Short** | Locked. The copy manages its own stops. |
+
+Press a row in the **Copy Trade** tab of the account dock and the chart also shows the copied trader's entry and orders.
+
+### Move an order or a stop
+
+1. Drag the label, or the TP/SL line itself. Nothing is sent while you drag; a ghost line and price follow the pointer.
+2. Let go. A confirm appears beside the line: **Confirm move (Enter)** or **Leave it (Esc)**.
+3. While it sends, the label reads **Sending**. The line stays at its new price and can be moved again straight away.
+
+Clypt refuses a move before sending when it would go wrong, and says so:
+
+- "At that price the order would fill at once. Nothing was sent."
+- "A stop there is on the wrong side of the market: it would fire at once. Nothing was sent."
+- "Too close to the market price: Hyperliquid keeps triggers at least 0.1% away. Nothing was sent."
+
+Some orders can't be moved in place. The chart then says "This kind of order cannot be moved. Cancel it and place a new one."
+
+## Order or alert at a price
+
+Signed in, hover near the price axis and a **+** appears at that price (**Order or alert at this price**). Rest on it or press it to open the row:
+
+| Choice | What it does |
+|---|---|
+| **Price alert here** (bell) | Opens a card such as **Add BTC price alert**: a **Trigger** of **Rises above** or **Falls below**, a **Target price** with the last price beside it, and **Save alert**. |
+| **Long Limit** or **Long Stop** | Starts a draft line at that price and fills the order panel. Limit or Stop is chosen from where the price sits against the market. |
+| **Short Limit** or **Short Stop** | The same, for a short. |
+| **TP/SL** | When you hold a position in this market, sets a take profit or stop loss at that price. |
+
+<kbd>Esc</kbd> or a press elsewhere closes the row.
+
+Two shortcuts skip the row:
+
+- **Click a price** on the chart to put it in the order panel as the limit price. The side stays as it was.
+- **Right-click the chart** and choose **Alert at 98,650** (the price you clicked) to set a price alert in one step. A note confirms it with **Alert set**.
+
+Alerts set here are ordinary Island alerts: they show as orange dotted lines and in your Tasks. See [Alerts](/island/alerts).
+
+## Signed out and signed in
+
+| Feature | Signed out | Signed in |
+|---|---|---|
+| Candles, intervals, chart type, drawings, indicators | Yes | Yes |
+| **LIQ**, **Whale trades**, **Liquidations** | Yes | Yes |
+| **TRACE** | Up to one day and 14 candles | By plan |
+| **RECALL** search | Opens sign-in | Yes |
+| **My fills**, the **TP/SL** switch, your position, order, stop and liquidation lines | No | Yes |
+| The **+** price row, click-to-ticket, right-click alerts | No | Yes |
+
+<CardGroup cols={2}>
+  <Card title="Chart studies" icon="pen-ruler" href="/island/chart-studies">TRACE, RECALL and the studies Island draws for you.</Card>
+  <Card title="Order ticket" icon="receipt" href="/trading/order-ticket">Every order type and number on the ticket.</Card>
+</CardGroup>

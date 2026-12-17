@@ -1,0 +1,203 @@
+---
+title: "Alerts"
+description: "Hand Island a price, release, indicator or whale condition in plain words. It reads it back, waits for your confirm, then watches it for you."
+sidebarTitle: "Alerts"
+---
+
+Tell Island what to watch the way you would tell a person: "Tell me when BTC goes above 100,000" or "Remind me 10 minutes before CPI". Island reads the sentence back, you confirm, and the Alerts agent watches it until it happens or expires.
+
+Nothing is saved until you confirm. Alerts only tell you. **They never place, change or close an order.** Handing one off uses no credits.
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-proposal.webp" alt="Island reading back a price alert: Market BTC-USDC Perps, Condition BTC above 100,000, Now 98,650, Repeat Once, with Edit and Looks right" /></div><div className="cl-shot-cap"><b>Price alert.</b> Island shows the market, the condition and how far the price is from it. Press <b>Looks right</b> to go on.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-proposal-release.webp" alt="Island reading back a reminder for 10 minutes before CPI, with Once and Each release choices and a Save reminder button" /></div><div className="cl-shot-cap"><b>Release reminder.</b> Island finds the next release, works out when to remind you and asks <b>Once</b> or <b>Each release</b>.</div></div>
+</div>
+
+## Hand off an alert
+
+<Steps>
+  <Step title="Say what to watch">
+    Type the condition in the pill or in the chat room, for example `Tell me when BTC goes above 100,000`. You can also start from **Tasks → Watch something new**, from the chart, or from an answer's **Alert at entry** button.
+  </Step>
+  <Step title="Check how Island read it">
+    A card titled **Here’s how I read it.** lists the market, the condition and where the price is now. If something is off, press **Edit**. Your sentence goes back into the input so you can change it and send it again.
+  </Step>
+  <Step title="Press Looks right, then choose how often">
+    Pick **Once** or **Every time**. The card shows how far the market is from your level. Press **Hand off** to save it.
+  </Step>
+  <Step title="Keep the receipt">
+    A line reading **Alert saved ·** followed by your alert stays in the chat. It has a **Cancel alert** button if you change your mind. The alert also appears in your inbox under **Tasks → Handed off by you**.
+  </Step>
+</Steps>
+
+Release reminders, whale alerts and indicator alerts skip the two-step card. They show one card with their own button: **Save reminder**, **Set alert** or **Save alert**.
+
+### What the read-back shows
+
+| Row | What it tells you |
+|---|---|
+| **Market** | The market Island will watch, for example **BTC-USDC Perps**. |
+| **Condition** | The condition in plain words, for example **BTC above 100,000**. Reminders show **Reminder** instead. |
+| **Event** | The release or earnings report a reminder is tied to. |
+| **Now** | The live price and how far it is from your level, followed by **to target**. |
+| **Remind at** | For reminders, the exact time you will hear from Island. |
+| **Repeat** | **Once**, or **Every time** with the date the alert ends. |
+| **Note** | Anything Island wants you to know before saving, such as a release time that isn't published yet. |
+
+### Several conditions in one sentence
+
+- **"Or" makes separate alerts.** "BTC 60,000 or ETH 3,000" becomes up to 3 alerts you confirm together. The card reads **Any one of these** and the button reads **Hand off** with the count.
+- **"And" makes one alert.** Up to 3 price levels can be joined: the card reads **All at the same time** and the alert fires once when all of them hold.
+- If the levels can never hold together, Island says **These levels cannot hold at the same time.**
+
+## What Island can watch
+
+| Type | Say something like | Details |
+|---|---|---|
+| **Price level** | "BTC above 100,000", "ETH 3% from here" | Fires when the price crosses the level. |
+| **Move within a window** | "SOL moves 3% within 1 hour" | 0.1% to 50%, over 5 minutes to 1,440 minutes, up, down or either way. |
+| **Indicator** | "BTC 1h RSI above 70", "ETH 4h price crosses the 200 EMA" | RSI, SMA, EMA, WMA, MACD (12, 26, 9) and Bollinger Bands (2σ). Intervals from 1 minute to 1 day, periods from 2 to 200. See [Indicator alerts](#indicator-alerts). |
+| **Whale fills** | "BTC long entries of \$500,000 or more" | Large new trades on one market. See [Whale alerts](#whale-alerts). |
+| **Whale net flow** | "Whales net buy \$1M of ETH in 15 minutes" | Net buying or selling by the busiest wallets over 5, 10, 15, 30 or 60 minutes. |
+| **Economic release** | "30 minutes before CPI", "when payrolls are out" | See [Release and earnings reminders](#release-and-earnings-reminders). |
+| **Earnings** | "24 hours before NVDA earnings" | US-listed companies Island tracks. |
+| **News** | "News about a HYPE listing" | Up to 3 keywords, checked every 15 seconds. |
+| **Macro data** | "When bank reserves publish a new reading", "10Y−2Y goes above 0" | Published series such as net liquidity, bank reserves, Fed assets, the Treasury General Account, reverse repo, EFFR, SOFR, 2-year and 10-year yields, the 10Y−2Y spread, the broad dollar, credit spreads, stablecoin supply and CFTC positioning in BTC and ETH. Fires on a new print, a level, a rise or fall, or a reading in the top or bottom of its history. |
+| **Daily range** | "When BTC nears its daily high" | The high and low since 08:00 your time. Warns as price comes within 0.3% by default, or on a cross. |
+| **Time** | "Remind me tomorrow at 9am" | One reminder, up to a year ahead, in your time zone. |
+| **Scheduled flow review** | "Weekdays at the US open, review the first 30 minutes of BTC flow" | Daily, on weekdays, at the US open or close, or every 1, 2, 4, 6, 8 or 12 hours. Windows of 15, 30 or 60 minutes. The review arrives two minutes after the window closes. |
+| **Your position** | "When my BTC long is up \$20", "5% before liquidation", "back to my entry" | Converted into a price. See the note below. |
+
+<Note>
+An alert about your own position is turned into a fixed price once, from the position as it stands when you save it. If you add to or trim the position later, the alert does not move with it. Ask again to set a new one.
+</Note>
+
+If a price level is already behind you, Island says **This is already true right now.** and offers **Tell me when it crosses again** instead.
+
+## Release and earnings reminders
+
+Ask for a reminder before an economic release and Island finds the next one on the calendar. The card is titled **Economic calendar** and shows **Remind at** and **Release** side by side.
+
+- **Lead time.** 30 minutes before the release unless you say otherwise. You can ask for anything from 1 minute to 30 days before, or "when the figures are published". The second option shows **Notify: When figures are published**.
+- **How often.** **Once** for the next release, or **Each release** to be reminded every time until the date shown under **Watch until**.
+- **Save it.** Press **Save reminder**.
+
+Island covers these releases: CPI, jobs (payrolls), PCE, FOMC, PPI, GDP, retail sales, jobless claims, ISM manufacturing and services, JOLTS, ADP, Michigan sentiment, durable goods, and ECB, BoJ and BoK rate decisions.
+
+The card may carry a note before you save:
+
+| Note | What it means |
+|---|---|
+| The release time is not published yet. | The reminder follows the official time once it is published. |
+| The publisher has confirmed the date. | Only the date is official. The time shown may still change. |
+| The reminder time for the nearest event has passed. | The watch starts with the next release. |
+| No release is scheduled yet. | Island keeps watching and reminds you once a date is set. |
+
+If the time you asked for has already passed for this release, the card offers **Change timing** or **Ask as a question**.
+
+**Earnings reminders** work the same way, from 1 hour to 168 hours before a report. When a company publishes only the report date, the reminder is timed from the 9:30 AM New York market open on that day. Companies without tracked earnings dates get **Earnings dates are not tracked for this company.**
+
+## Whale alerts
+
+Ask about large trades on a market, for example "tell me when someone opens a BTC long over \$500,000". Island shows a draft card headed **BTC · Whale fills** with a live sample of recent fills checked against your rule, so you can see how often it would have fired.
+
+| Control | Choices |
+|---|---|
+| Side | **Both**, **Long** or **Short** (for net flow: **Net buys** or **Net sells**) |
+| Amount | **Per fill** or **Combined**, in whole dollars from \$10,000 to \$1,000,000,000 |
+| How often | **Once**, or **Repeat** for a number of days |
+
+Whale fills count new taker fills only. They exclude wallet balances, combined fills and forced liquidations. Whale net flow ranks the 12 busiest wallets with peak equity of at least \$100K, and checks every minute once a full window has passed.
+
+Press **Set alert** to save, or **Edit request** to change the sentence.
+
+## Indicator alerts
+
+Ask for an indicator crossing, for example "tell me when BTC 4h RSI goes above 70". The draft card titled **Indicator alert** draws a preview of the indicator on recent closed candles and marks where the next cross would be.
+
+- **Once** or **Repeat.** A repeating alert needs the value to spend 10 seconds back on the other side and cross again, with at least 5 minutes between alerts.
+- **Close or live.** Some alerts count only crosses at candle close; intrabar moves are ignored. Others fire on the live price. The card says which.
+- Press **Save alert** to save it, or **Edit request** to change it.
+
+Active indicator alerts are capped by plan: **Free 1, Pro 10, Elite 30**. At the cap, remove an active indicator alert to make room.
+
+## Wallet watches
+
+Ask the Traders agent to watch a wallet, or press **Watch changes** on a wallet card in an answer. Island confirms with a line like **Watching 0x1234…abcd. I'll tell you as soon as it opens, adds to, trims or closes a position.**, followed by a **Stop watching** button.
+
+You can watch up to 20 wallets at once.
+
+## Alerts on the chart
+
+Every active price-level alert for a market is drawn on its chart as a dotted orange line labelled **Alert**. The chart and your Tasks list show the same alerts, so a change in one appears in the other.
+
+<Frame caption="Price alerts appear as dotted orange lines alongside your order, take-profit, stop and liquidation lines.">
+  <img src="/images/workspace/chart-lines.webp" alt="A chart with order, take-profit, stop-loss, liquidation and dotted alert lines" />
+</Frame>
+
+You can add an alert without typing:
+
+- **Right-click the chart** and choose **Alert at** followed by the price. It saves at once, and **Alert set ·** confirms it for a few seconds.
+- **Hover the chart**, press the **+** on the price row that follows your cursor and choose **Price alert here**. A card titled **Add BTC price alert** (with your market's name) opens with **Trigger** (**Rises above** or **Falls below**) and **Target price**. Press **Save alert** or <kbd>Enter</kbd>. <kbd>Esc</kbd> closes it.
+
+Alerts saved from the chart fire once and expire after 30 days. Press a line to see **Now** with the distance left, and **Remove alert** to delete it.
+
+Only price-level alerts are drawn. Moves, releases and whale alerts are listed under Tasks instead. Adding alerts from the chart needs you to be signed in.
+
+## When an alert gets close
+
+When the market comes within 2% of a price alert, the pill shows it, for example **BTC rises to 100,000** with the distance left. Open it to see a two-day line with your level dotted and an **Open chart** button.
+
+Press the pencil (**Edit this alert**) to move the level with **Higher** and **Lower**, then **Save**. To delete the alert instead, press the bin, then press and hold **Hold to delete** until it fills. A level you change is saved again and expires in 30 days.
+
+Release reminders show on the pill as a countdown once the release is less than an hour away: **Coming up**, then **Released**.
+
+## When an alert fires
+
+The alert peeks out of the pill as a small card with the market, the agent that sent it and what happened.
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-peek.webp" alt="An alert peeking out of the pill: BTC above 100,000. BTC is at 100,420, above 100,000." /></div><div className="cl-shot-cap"><b>Alert.</b> Stays for 12 seconds, longer while your pointer is on it. Press it to open the alert in your inbox.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-peek-critical.webp" alt="A critical alert from Positions: Liquidation risk. BTC is 3.6% from liquidation." /></div><div className="cl-shot-cap"><b>Critical.</b> Liquidation warnings stay open until you acknowledge them.</div></div>
+</div>
+
+- **Where it goes.** Every alert lands in the bell inbox under **Received**. If you asked for it in the last 30 minutes, the answer is also posted back into that conversation.
+- **Not too often.** At most 4 alerts open the card by themselves in any 15 minutes. The rest wait quietly in **Received**. Critical alerts always open.
+- **Never mid-sentence.** Island does not open over you while you are typing or have a dialog open.
+- **Off the screen.** Telegram and browser notifications follow your Delivery settings and quiet hours. See [Inbox and Telegram](/island/inbox-and-telegram).
+
+## Manage your alerts
+
+Open the bell and choose **Tasks**. Everything you handed off is listed under **Handed off by you**, with how often it fires and how far the market is from it or how long it has left. Press a row for its detail and **Stop this task** to remove it. See [Tasks](/island/inbox-and-telegram#tasks).
+
+Asking for the same alert again refreshes it rather than adding a copy.
+
+## Limits
+
+| Limit | Value |
+|---|---|
+| Alerts and tasks handed off at once | 50 |
+| Indicator alerts at once | Free 1, Pro 10, Elite 30 |
+| Wallets watched at once | 20 |
+| How long an alert lasts | 30 days unless you say otherwise, up to 365 days |
+| Gap between repeats | 60 minutes unless you say otherwise |
+| Reminder lead for releases | 1 minute to 30 days, 30 minutes by default |
+| Reminder lead for earnings | 1 to 168 hours |
+| Furthest reminder time | One year ahead |
+| News keywords per alert | 3 |
+| Joined price levels | 3 |
+
+At 50, Island says **You already have 50 things handed off. Remove finished ones first.** Handing off needs you to be signed in.
+
+## What Island can't watch
+
+- **Orders.** An alert can't place, close or change a trade. Use the alert to get your attention, then act in the [order ticket](/trading/order-ticket) or ask Island to [prepare an order](/island/orders).
+- **Sequences.** "After BTC hits 100,000, tell me when it falls back to 98,000" is two alerts, not one.
+- **Mixed "and".** Only price levels can be joined with "and". "BTC above 100,000 and RSI above 70" has to be two alerts.
+- **Vague conditions.** "When the market feels toppy" can't be measured, so Island answers **Cannot be handed off as asked** and offers **Ask as a question**.
+- **Releases outside the list above**, such as housing starts, new home sales, the trade balance, ECI, S&P PMI or BoE decisions.
+
+<CardGroup cols={2}>
+  <Card title="Inbox and Telegram" icon="bell" href="/island/inbox-and-telegram">Where alerts arrive, and how to get them on your phone.</Card>
+  <Card title="Briefings" icon="sun" href="/island/briefings">What Island tells you without being asked.</Card>
+</CardGroup>

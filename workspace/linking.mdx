@@ -1,0 +1,123 @@
+---
+title: "Link widgets to a chart"
+description: "How widgets follow a chart's market in Clypt: the target chart, five colour groups, the link box, drag-to-link, padlocked widgets and pinned markets."
+sidebarTitle: "Linking"
+---
+
+Most market widgets show one market at a time. Instead of choosing it in each one, you link them to a chart. Change the chart's market and every widget linked to it switches with it, and the order panel trades whatever the target chart shows.
+
+## How linking works
+
+Every widget plays one of three parts:
+
+| Part | Widgets | Link box shows |
+|---|---|---|
+| **Market source** | The chart. It owns a market and drives everything linked to it. | A coloured square |
+| **Follower** | Widgets that read one market, such as Orderbook, Trades, Funding or Liquidation Heatmap. | A coloured square |
+| **Not tied to a market** | Widgets with a scope of their own, such as the Economic calendar or your account views. | A padlock |
+
+A follower always follows **a chart**: either the tab's target chart, or the chart that shares its colour. Links belong to the **pane**, so every tab stacked in a pane follows the same chart.
+
+## The link box
+
+Each pane header starts with a 20 px box. Its colour says which chart the pane follows.
+
+<div className="cl-panel"><img src="/images/workspace/link-menu.webp" alt="The Orderbook pane with its link box open, showing the grey Target chart option and five colour groups: red, amber, purple, blue and green" /></div>
+<p className="cl-panel-cap">Press the link box to choose what the pane follows: the target chart or one of five colour groups.</p>
+
+| Box | Name | Meaning |
+|---|---|---|
+| <span className="cl-swatch cl-swatch-outline">.</span> grey outline | **Target chart** | Follows the target chart, the one the order panel trades |
+| <span className="cl-swatch" style={{background:'#ff6363'}}>.</span> red | **Group 1** | Follows the chart marked Group 1 |
+| <span className="cl-swatch" style={{background:'#d49b00'}}>.</span> amber | **Group 2** | Follows the chart marked Group 2 |
+| <span className="cl-swatch" style={{background:'#cb3fee'}}>.</span> purple | **Group 3** | Follows the chart marked Group 3 |
+| <span className="cl-swatch" style={{background:'#3e8bff'}}>.</span> blue | **Group 4** | Follows the chart marked Group 4 |
+| <span className="cl-swatch" style={{background:'#70d016'}}>.</span> green | **Group 5** | Follows the chart marked Group 5 |
+| Padlock, with a menu | **Independent** | Each widget in the pane keeps its own market |
+| Padlock, no menu | Not tied to a market | The widget shows the same thing whichever chart you are on |
+
+Hover the box to see its name, where the pane's market comes from right now, and what dragging it does. The middle line reads one of:
+
+- "The target chart (BTC): the order ticket trades it and Target panels follow it"
+- "Follows the target chart (BTC)"
+- "Follows this group's chart (BTC)"
+- "Follows its own chart (BTC)"
+- "Stays on BTC whichever chart you are on. Press to follow a chart instead."
+- "No chart on this tab: shows the tab's market (BTC)"
+
+## Link by dragging
+
+The quickest way to link is to drag the link box itself.
+
+1. Press the link box of the widget you want to connect and drag.
+   - **From a follower**, drag onto a chart.
+   - **From a chart**, drag onto a widget, or onto the order panel.
+2. A cable follows the pointer and the destination is outlined. The label names both ends, for example **BTC 1h → Orderbook**, with **Release to connect** (or **Already connected**).
+3. Release. A note confirms it: "Orderbook now follows BTC".
+
+Press <kbd>Esc</kbd> to cancel. If nothing on the tab can take the link, the hint reads **No compatible destination on this desk**.
+
+What the drop does:
+
+- **Onto the target chart:** the pane becomes **Target chart**.
+- **Onto another chart:** the pane takes that chart's colour. If the chart has no colour yet, a free one is given to both.
+- **Chart onto the order panel:** that chart becomes the target chart.
+
+## Link by colour
+
+Click the link box to open **Symbol source**, a column of swatches: **Target chart** and **Group 1** to **Group 5** (and **Independent** if that is the pane's current setting). Choose the same colour on a chart and on the widgets that should follow it. Arrow keys move between swatches and <kbd>Enter</kbd> picks one.
+
+Each swatch explains itself on hover:
+
+- Target: "Show the market on the target chart."
+- Group: "Choose this color on a chart and its widgets to follow the same market."
+- Independent: "Each widget keeps its own market."
+
+## The target chart
+
+Each tab has one **target chart**. The order panel trades its market, and every pane set to **Target chart** follows it. With two or more charts on a tab, the target chart's pane has an accent ring.
+
+There are three ways to change it:
+
+- In the other chart's **⋯** menu, choose **Use as target chart**.
+- In the order panel's header, click **Target chart**. **Choose target chart** lists the tab's charts under **Order ticket follows**, each with its market and interval. Pick one.
+- Drag the order panel's **Target chart** control onto a chart.
+
+If the order panel is trading a market that no chart on the tab shows, its control reads **Not on a chart**. Click it to trade the target chart again.
+
+## When the market changes
+
+- **Change a chart's market** from its tab title and every widget following that chart switches with it.
+- **Pick a market inside a follower** (where the widget has its own market control) and the chart it follows moves too, so the whole group moves together.
+- **The order panel** follows the target chart, so changing the target chart's market changes what you trade.
+
+A colour group is one chart and the widgets that follow it, so it always shows a single market. To watch two markets side by side, put each on its own chart with its own colour. A tab holds up to 4 charts.
+
+<Tip>Charts you add start on the tab's market. Change a second chart's market and give its followers that chart's colour, and you have two markets on one screen, each with its own book and data.</Tip>
+
+## Pinned and independent widgets
+
+A widget can keep a market of its own instead of following a chart:
+
+- **Pinned.** When a widget is placed with a market no chart on the tab shows (for example an Options view on BTC while your chart is on SOL), it stands in its own pane on that market. Its tip reads "Stays on BTC whichever chart you are on. Press to follow a chart instead." Press the box and pick a colour to make it follow a chart again.
+- **Independent.** In a pane's **⋯** menu, **Use widget markets independently** lets every widget in that pane keep its own market. The link box turns into a padlock with a menu.
+
+## Widgets with no link
+
+These show a padlock with no menu, and the tip "Not tied to a market: it shows the same thing whichever chart you are on."
+
+| Kind | Widgets |
+|---|---|
+| Your account | Positions & activity (all seven tabs), My executions (set to all instruments), My assets, Position risk, Stress test, Trading review |
+| Their own scope | Economic calendar, Chain activity, Stablecoin supply, Whale alerts, Trader cohorts |
+| Their own selector | Polymarket Chart, which picks its event inside the widget |
+| A Solana token | Safety score, Buy / sell flow, Holder distribution, Smart money · KOL |
+
+The four **Meme · Spot** widgets follow the Solana token you have selected instead of a chart link. Until you pick a token in the chart's **Meme · Spot** market tab, they read "Select a meme · Spot token to see this".
+
+Some followers only cover certain markets. **Options** views read BTC or ETH, **Equity session** reads US stock perps, and collected market charts cover the coins their source collects. Several **Sentiment & cycle** views, such as Fear & Greed or Bitcoin Dominance, read BTC or the whole market whatever your chart shows. See the [widget catalogue](/widgets/overview) for each one's coverage.
+
+<CardGroup cols={2}>
+  <Card title="Next: The chart" icon="arrow-right" href="/workspace/chart">The market source itself, and everything on it.</Card>
+  <Card title="Arrange widgets" icon="table-cells-large" href="/workspace/arrange">Move, split and stack panes.</Card>
+</CardGroup>

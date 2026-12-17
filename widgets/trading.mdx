@@ -1,0 +1,220 @@
+---
+title: "Trading widgets"
+description: "Chart, Orderbook, Trades, Execution pressure, Positions & activity and My executions: every column, control and state."
+sidebarTitle: "Trading"
+---
+
+The Trading section holds what you look at while you place orders: the chart that sets the market, the live book and tape, how hard buyers and sellers are pushing, and your own positions and fills. Orderbook, Trades and Execution pressure read public data and work signed out. Positions & activity and My executions show your account, so they need sign-in.
+
+### Chart
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4501.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4501.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Candles, drawings, indicators and your orders on price.</p><div className="cl-tile-tags"><span className="cl-tag">Market source</span></div></div>
+</div>
+
+The chart is where a workspace tab gets its market. Pick a market in the chart's title and every widget linked to that chart moves with it. A tab holds up to **4** charts. When it has four, the drawer shows the Chart card as **Added**.
+
+| Part | What it does |
+|---|---|
+| Market picker | Press the market name in the title. Tabs: **All**, **Crypto**, **Stocks**, **Meme · Spot**. |
+| Intervals | **5m**, **1h**, **4h**, **1D**, **All**, and more under **More intervals**. |
+| Candles / Line | Switch how price is drawn. |
+| **Indicators** | Add studies to the chart. |
+| **TRACE** and **RECALL** | See who bought and sold across a range of candles, or find past moves shaped like one. See [Chart studies](/island/chart-studies). |
+| **TP/SL** and **LIQ** | Show your take-profit and stop lines (signed in) and the liquidation map layer. |
+| Chart events (eye) | Mark **My fills**, **Whale trades** and **Liquidations** on the candles. |
+| **Buy / Long** and **Sell / Short** | Open the order ticket on this chart's market with that side picked. |
+
+**Links:** the chart is a market source. Drag its link square onto another widget or the order ticket to connect them. With two or more charts on a tab, the one the order ticket trades (the target chart) has an accent ring; change it with the pane **⋯** menu → **Use as target chart**.
+
+**Sign-in:** not needed for candles. Your orders, positions, TP/SL lines and fills appear when you are signed in.
+
+**Use it to** set the market for the whole tab and trade straight from price. The full reference is on [Chart](/workspace/chart).
+
+### Orderbook
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4502.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4502.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Live bids and asks by price.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+The live order book of the linked market, on Hyperliquid, for crypto and US stock perps. When the target chart is on a Meme · Spot token, the pane is titled **Market depth**.
+
+| Column | What it shows |
+|---|---|
+| **Price (USDC)** | The price level. |
+| **Size** | Size resting at that price, in the asset or in USDC. |
+| **Total** | Size added up from the spread outward. Hidden in narrow panes (under 224 px wide) and in **Side by side**. |
+
+Between asks and bids, the spread row shows **Spread** as a price gap and as a share of the mid price. The **Mid** marker is the midpoint of the best bid and ask, tinted by its last move. It is not a traded price; actual prints are in [Trades](#trades). In panes at least 300 px tall, a bar at the bottom splits the received levels into bid and ask share (**B** x% · y% **S**). It covers only the levels on screen, not the whole book or traded volume.
+
+The controls sit in one row under the title, shown when the pane is at least 170 px tall:
+
+| Control | Options |
+|---|---|
+| View icons | **Asks and bids** (default), **Side by side**, **Asks only**, **Bids only**. |
+| Levels | **5** or **20** (default). 5 levels update on a faster feed. |
+| Price grouping | Merge levels into steps of a tick multiple. The options are printed as step sizes. |
+| Size unit | The asset's ticker (for example **BTC**) or **USDC**. The choice is shared with Trades for this browser session. |
+
+**Press a row** to put that price in the order ticket as the limit price and open the ticket. Side and size stay as they were.
+
+| State | What you see |
+|---|---|
+| Feed stalled | **Book not updating**, with a retry, above the rows. |
+| Book failed to load | **Order book unavailable**, with a retry. |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** see where size rests near price and set a limit price in one press.
+
+### Trades
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4502.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4502.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Every trade as it prints, by side.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Every trade on the linked market as it prints, newest first. The list holds as many prints as fit the pane. Rows are coloured by the taker's side.
+
+| Column | What it shows |
+|---|---|
+| **Price (USDC)** | The fill price. |
+| **Size** | Fill size, in the asset or USDC. Use the unit button in the header; it is shared with Orderbook. |
+| **Time** | When the trade printed. |
+
+Orderbook and Trades are separate widgets. In the Standard workspace they sit in one pane as two tabs.
+
+**Widget settings** (pane **⋯** → **Widget settings**):
+
+| Setting | Range |
+|---|---|
+| **Lookback (minutes)** | 1–1440 |
+| **Public rows** | 1–200. Setting it turns the tape into a fixed table of recent public prints (**Time**, **Taker side**, **Price**, **Quantity**, **Notional**) marked "Bounded public sample · not the full requested history". |
+
+| State | What you see |
+|---|---|
+| No market yet | **Pick a symbol to watch its trades.** |
+| Quiet market | **Waiting for the next trade…** |
+| Feed lost | **Trade feed disconnected**: "Not a quiet market — we are not receiving prints. Reconnecting automatically." |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** watch the size and side of each print as a level is tested.
+
+### Execution pressure
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0004.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0004.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Market buys against sells, CVD and large trades.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Market (taker) buying against selling on the linked market, from every fill the exchange printed. It also shows liquidations and the largest trades.
+
+| Control | Options |
+|---|---|
+| **Time window** | **5m**, **15m**, **1H** (default), **4H**, **24H**, **7D**, **30D**. A dropdown in narrow panes. |
+| **View** | **Chart** or **Big trades**. Shown when large-trade data exists. |
+
+| Figure | Meaning |
+|---|---|
+| Split bar | **Buy** share and dollars against **Sell** share and dollars. |
+| **Longs liq.** / **Shorts liq.** | Dollars of longs and shorts liquidated in the window. |
+| **Trades** | Number of trades, split into buys and sells. |
+| **Average trade** | Average trade size, for buys and sells. |
+| Chart | **Taker buys** and **Taker sells** bars, and **CVD**: buys minus sells added up from the start of the window. |
+
+**Big trades** lists **Trader**, **Amount**, **Price** and **Age**. One row is one order's fills of \$10K or more added together. Press a wallet to open its [trader details](/widgets/smart-money#trader-details).
+
+The ⓘ hover states the totals and the definition: CVD is market buys minus sells, not position direction.
+
+| State | What you see |
+|---|---|
+| Nothing traded | "No trades in the last hour" (the window's name). |
+| No large trades | **No trades of \$10K or more in this window** |
+| Load failed | **Could not load executions** |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** tell whether a move is driven by aggressive buying or selling, and who did the biggest trades.
+
+<span id="positions-activity" className="cl-anchor">.</span>
+
+### Positions & activity
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4503.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4503.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Your positions, orders and trade history.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+Your account in seven tabs. Adding this card puts all seven into one pane, and they count as **7** of the **24** widgets a tab can hold. Each tab can then be moved, stacked or closed like any widget.
+
+| Tab | What it shows |
+|---|---|
+| **Positions** | **Market / Side** (with leverage and a **C** or **I** chip for cross or isolated margin), **Size**, **Value**, **Entry**, **Mark**, **PnL (ROE%)**, **Liq. price**, **Margin**, **Funding**, the close buttons and **TP/SL**. |
+| **Copy Trade** | Your live copies, with sub-tabs **Positions**, **Trader’s orders** and **Trader’s fills**. |
+| **Open Orders** | **Market**, **Side**, **Type**, **Size**, **Price**, **Time** and **Cancel**. |
+| **Trade History** | **Time**, **Market / Side**, **Entry / Exit**, **Price**, **Size**, **Fee**, **Closed PnL**. |
+| **Funding History** | **Time**, **Market / Side**, **Size**, **Payment**, **Rate**. |
+| **Order History** | **Time**, **Market / Side**, **Type**, **Price**, **Size**, **Order value**, **Status**, **TP/SL**. |
+| **Equity** | The value of Perps and your copy wallets over **1D**, **7D**, **1M** or **All**, with **Period PnL**, **Period high**, **Period low**, **Net deposits** and **Withdrawn**. |
+
+| Action | How |
+|---|---|
+| Filter | **Filter** in the pane header: **Asset class** (**All**, **Crypto**, **Stocks**) and **Side** (**All**, **Long**, **Short**). **Reset** clears both. |
+| Close a position | **Market** or **Limit** in the row opens the close window. |
+| Close everything | **Close all** appears when you hold more than one position. Confirm **Close all positions?** with **Close at market**. |
+| Set TP/SL | Press the **TP/SL** cell (**+ Add** when empty) to open **Position TP/SL**. |
+| Isolated margin | Press the **Margin** cell of an isolated position: **Add or remove margin**. |
+| Go to a market | Press a position row. The target chart switches to that market. |
+
+**Links:** own scope. It shows your whole account whatever the chart shows. When the target chart is on a Meme · Spot token, **Copy Trade**, **Open Orders**, **Funding History**, **Order History** and **Equity** are hidden until a perp is back on the target chart.
+
+| State | What you see |
+|---|---|
+| Signed out | **Positions & orders** with **Sign in to view your account**. |
+| No copies | Copy Trade: **No traders copied yet** with **Find traders**. |
+
+**Use it to** manage open positions, orders and history without leaving the workspace. Closing, TP/SL and margin are covered in [Positions](/trading/positions).
+
+### My executions
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0011.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0011.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Your fills with price, size and fees.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+Your own fills on the linked market. An order filled in parts is one row at its average price, marked "avg · *n* fills".
+
+| Control | Options |
+|---|---|
+| View | **Chart** (fills over time) or **List**. |
+| ⓘ hover | Counts orders and fills, and notes that buy or sell is not holding direction. |
+
+**List** columns: **Asset · Time**, **Side**, **Price**, **Size**, **Fee**.
+
+**Widget settings:**
+
+| Setting | Options |
+|---|---|
+| **All instruments** | Off by default. On shows fills in every market. |
+| **Latest execution count** | 1–200, default 100. |
+| **Period** | **Latest recorded**, **24h**, **7d**, **30d**. |
+| **Book** | **Manual + agents** (default) or **Manual only**. |
+
+**Links:** follows the chart. With **All instruments** on, the pane shows the padlock instead.
+
+| State | What you see |
+|---|---|
+| Signed out | **Sign in to see your fills** |
+| Nothing in scope | **No recorded fills in this scope** |
+| No market | **Choose an instrument** |
+| Load failed | **Could not load executions**, with a retry. |
+
+**Use it to** check exactly what price, size and fee each of your orders filled at.
+
+<CardGroup cols={2}>
+  <Card title="Market widgets" icon="arrow-right" href="/widgets/market">Feed, calendar, related assets, options and more.</Card>
+  <Card title="Link widgets to a chart" icon="link" href="/workspace/linking">How the link square, groups and the target chart work.</Card>
+</CardGroup>

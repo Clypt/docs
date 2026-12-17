@@ -1,0 +1,122 @@
+---
+title: "FAQ"
+description: "Short answers to common questions about Clypt: getting started, Island, widgets, trading, money, copy trading and your account."
+sidebarTitle: "FAQ"
+---
+
+Short answers, each with a link to the full page. If your question isn't here, email [contact@clypt.ai](mailto:contact@clypt.ai).
+
+## Getting started
+
+<AccordionGroup>
+  <Accordion title="What is Clypt?">
+    A trading terminal for perpetual futures on crypto and US stocks, Solana spot tokens and copy trading, with Island, an AI secretary, built in. Perp orders run on Hyperliquid. See [Clypt docs](/) and [Get started](/get-started).
+  </Accordion>
+  <Accordion title="Do I need an account to look around?">
+    No. Signed out, live charts, order books, trades and most market widgets work. To sign up, press **Get Started** and enter your email: a new account starts on the Free plan. See [Get started](/get-started).
+  </Accordion>
+  <Accordion title="Is Clypt custodial?">
+    No. Clypt is self-custodial: your funds sit in your own wallet, and only you can authorize a withdrawal or export its private key. The trading key you approve can place orders but can't withdraw. See [Custody](/account/overview#custody).
+  </Accordion>
+  <Accordion title="Which venue executes my orders?">
+    Perp orders on crypto and stock markets are placed on Hyperliquid, in your own account there. Spot trades are swaps on Solana from your Spot wallet. See [Order ticket](/trading/order-ticket) and [Spot](/trading/spot).
+  </Accordion>
+</AccordionGroup>
+
+## Island
+
+<AccordionGroup>
+  <Accordion title="Can Island trade for me?">
+    No. Island can prepare an order or fill the ticket for you to review, but nothing is sent until you press, and it never closes positions, moves funds or starts a copy on its own. See [Orders from Island](/island/orders).
+  </Accordion>
+  <Accordion title="How many questions can I ask Island?">
+    Free allows 20 questions an hour and 60 a day, Pro 60 and 400, Elite 120 and 800, counted in UTC. See [How many questions you can ask](/island/asking#how-many-questions-you-can-ask).
+  </Accordion>
+  <Accordion title="Which languages does Island answer in?">
+    Island answers in the language you ask in: English, Korean, Japanese or Chinese. The rest of the app is in English. See [Reply language](/island/asking#reply-language).
+  </Accordion>
+  <Accordion title="Can I get alerts on Telegram?">
+    Yes, on Pro and Elite. Connect Telegram from Island's settings, then choose which alerts reach it. See [Telegram](/island/inbox-and-telegram#telegram).
+  </Accordion>
+</AccordionGroup>
+
+## Workspace and widgets
+
+<AccordionGroup>
+  <Accordion title="How do I add a widget?">
+    Open the **Add Widget** drawer, find a view by section or search, then click it or drag it to the pane you want. See [Add a widget](/workspace/add-widget).
+  </Accordion>
+  <Accordion title="How many tabs and widgets can I have?">
+    Up to 24 tabs, with up to 24 widgets and 4 charts on each tab. See [Limits](/workspace/overview#limits).
+  </Accordion>
+  <Accordion title="Is my layout saved?">
+    Signed in, every change is saved to your account within seconds and follows you to other devices. Signed out, changes last only for the browser session. See [How your layout is saved](/workspace/overview#how-your-layout-is-saved).
+  </Accordion>
+</AccordionGroup>
+
+## Trading
+
+<AccordionGroup>
+  <Accordion title="What does trading on Clypt cost?">
+    Clypt charges 0.015% of filled perp notional. With Hyperliquid's fee, that's 0.060% for a taker and 0.030% for a maker at the base tier. Spot swaps carry a 1% Clypt fee. See [Fees](/trading/fees).
+  </Accordion>
+  <Accordion title="What's the smallest order I can place?">
+    \$10.05 for a perp order, which is Hyperliquid's minimum. The ticket blocks anything smaller and never rounds your size up. See [Minimum order size](/trading/order-ticket#minimum-order-size).
+  </Accordion>
+  <Accordion title="Can I trade US stocks?">
+    Yes, as perpetuals such as NVDA or TSLA, with the same ticket and the same USDC balance as crypto. They keep trading when the US stock market is closed. See [Stock markets](/trading/order-ticket#stock-markets).
+  </Accordion>
+  <Accordion title="Why can't I change leverage or margin mode?">
+    Both are locked while you hold a position on that market, because they're set per market on Hyperliquid. Close the position first. See [Margin mode and leverage](/trading/order-ticket#margin-mode-and-leverage).
+  </Accordion>
+  <Accordion title="Can I trade from the United States?">
+    Visitors from the US can trade Spot and can close or reduce perp positions, but can't open new perp positions or start a copy. See [In the United States](/trading/spot#in-the-united-states).
+  </Accordion>
+</AccordionGroup>
+
+## Money
+
+<AccordionGroup>
+  <Accordion title="Where are my funds?">
+    Perps money sits in your account on Hyperliquid, Spot money in your Solana wallet, and each running copy in its own copy wallet. **Account → Wallets** shows each one. See [Withdraw and transfer](/funds/withdraw-and-transfer).
+  </Accordion>
+  <Accordion title="How do I deposit, and what's the minimum?">
+    Send USDC on Arbitrum One (minimum 10 USDC) to trade perps, or USDC on Solana to trade Spot. You can also pay by card or bank transfer. See [Deposit](/funds/deposit).
+  </Accordion>
+  <Accordion title="My deposit hasn't arrived. What should I do?">
+    USDC on Arbitrum usually arrives in about a minute. After 5 minutes the dialog shows **Not here yet**: check that the transfer left your exchange or wallet. Anything that arrives later is still added. See [Follow a deposit](/funds/deposit#follow-a-deposit).
+  </Accordion>
+  <Accordion title="How much does it cost to withdraw?">
+    Withdrawing from Perps costs a flat \$1, with a \$2 minimum. Spot withdrawals pay only the Solana network fee. See [Withdraw and transfer](/funds/withdraw-and-transfer#withdraw-from-perps).
+  </Accordion>
+  <Accordion title="Do I need to move money between crypto and stocks?">
+    No. Crypto and stock perps trade from one balance. To trade Spot, move money with **Transfer**. See [One balance for crypto and stocks](/funds/withdraw-and-transfer#one-balance-for-crypto-and-stocks).
+  </Accordion>
+</AccordionGroup>
+
+## Copy trading
+
+<AccordionGroup>
+  <Accordion title="How much do I need to copy a trader?">
+    At least \$50 per copy, moved from your main account into a wallet used only by that copy. You can run two copies at once. See [Start and manage a copy](/copy/start-and-manage).
+  </Accordion>
+  <Accordion title="What happens when I stop a copy?">
+    Stopping always closes the copy's positions and returns its money to your main account. See [Pause, edit and stop](/copy/start-and-manage#pause-edit-and-stop).
+  </Accordion>
+</AccordionGroup>
+
+## Account
+
+<AccordionGroup>
+  <Accordion title="How do I protect withdrawals?">
+    Turn on two-factor authentication in **Profile & security**, with a passkey, an authenticator app or SMS. It's then required for withdrawals and private key exports. See [Two-factor authentication](/account/overview#two-factor-authentication).
+  </Accordion>
+  <Accordion title="How do I report a bug or contact the team?">
+    Use **Feedback** on your account page to send a bug report or suggestion, with a screenshot if it helps. You can also email [contact@clypt.ai](mailto:contact@clypt.ai). See [Feedback](/account/overview#feedback).
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Get started" icon="play" href="/get-started">A ten-minute first session.</Card>
+  <Card title="Island" icon="sparkles" href="/island/overview">The secretary built into the terminal.</Card>
+</CardGroup>

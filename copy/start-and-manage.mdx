@@ -1,0 +1,181 @@
+---
+title: "Start and manage a copy"
+description: "Fund a copy wallet from $50, choose how trades are sized and limited, then pause, edit or stop the copy and follow every copied trade."
+sidebarTitle: "Start and manage"
+---
+
+A copy follows one trader's trades on your account, automatically, at the size you set. Each copy runs in a wallet of its own, so it never mixes with your own trading, and stopping it always brings the money back to your main account.
+
+<CardGroup cols={3}>
+  <Card title="2 copies" icon="users">Run up to two at once, in wallets labelled **Copy 1** and **Copy 2**.</Card>
+  <Card title="$50 minimum" icon="wallet">Moved from your main account into the copy's wallet. Up to \$10,000,000.</Card>
+  <Card title="Stop anytime" icon="hand">Stopping closes the copy's positions and returns its money to your main account.</Card>
+</CardGroup>
+
+## How copy wallets work
+
+When you start a copy, the amount you choose moves from your **Main account** into a Hyperliquid wallet used only by that copy, labelled **Copy 1** or **Copy 2**. The wallet is yours. Clypt places the copy's orders on it without asking you to sign each one.
+
+- The first time a copy wallet receives money, Hyperliquid charges 1 USDC once, so \$50 sent arrives as \$49.
+- A copy wallet is not a place to deposit to or withdraw from. Its money goes back to your main account when the copy stops.
+- Copy wallets count in your total assets, and appear in **Account → Wallets** with their value.
+- You can copy each trader only once at a time, and only traders on the list.
+
+## Start a copy
+
+<Steps>
+  <Step title="Open the copy settings">
+    Press **Copy** on a trader's card, quick profile or full profile on the [Copy page](/copy/find-traders). The settings open over the page, with the trader's **Balance** and **Copiers** (for example "41/100") in the header. **Preview ↓** jumps to the preview.
+  </Step>
+  <Step title="Clear anything that blocks the start">
+    If something stands in the way, one line at the top says what, with the button that fixes it. The usual ones are below this list.
+  </Step>
+  <Step title="Choose the amount">
+    Type an amount (it starts at \$500) or press a quick amount: **\$50**, **\$100**, **\$500** or **\$1,000**. It **Moves from** your **Main account**, which shows what's available, and **When the copy stops** it **Returns to main account**. Margin held by your own open positions can't be moved.
+  </Step>
+  <Step title="Choose the sizing">
+    Pick **Proportional** or **Fixed amount**, then a **Loss limit**, and decide what the copy **Starts with**. Open **More options** to limit leverage, entry price, margin mode, size and markets.
+  </Step>
+  <Step title="Check the preview">
+    The **Preview** shows what each of the trader's positions would be at your size, before you commit.
+  </Step>
+  <Step title="Confirm and start">
+    Tick **I understand real orders will be placed on my account without asking each time.**, then press **Start live copy**. A notice confirms **Live copy started**.
+  </Step>
+</Steps>
+
+Signed out, the button reads **Sign in to copy**. After you sign in, the same settings open again for that trader.
+
+### What can block a start
+
+| The line says | What to do |
+|---|---|
+| Deposit to start copying | Press **Deposit** with the amount you're missing. A copy's amount moves from your main account, which needs money first. |
+| Your main account can move \$… · a copy starts at \$50 | Deposit more, or free up money held as margin. |
+| \$… more is needed for this amount | **Deposit** the difference, or press **Use \$…** to start with what you have. |
+| Turn on trading for your account once | Press **Turn on trading**. It's the same one-time approval as in the [order ticket](/trading/order-ticket#before-your-first-order). |
+| Your trading approval has expired | Press **Approve again**. Approvals last about 90 days. |
+| 2 copies are already running | Stop one in **My copies** to start another. |
+| Every seat on this trader is taken | Pick **Other traders**. A seat opens when someone stops copying. |
+| You already copy this trader | Change the existing copy in **My copies**. |
+| This trader is not on the list right now | Only listed traders can be copied. |
+| This wallet has no balance to copy in proportion | Press **Use a fixed amount**. |
+| Your account is being set up, or Your Clypt wallet is being prepared | Wait a moment, then **Check again**. |
+
+When **Start live copy** is greyed out, hover it for the reason, such as an amount outside \$50 to \$10,000,000 or the acknowledgement left unticked.
+
+## Copy settings
+
+| Setting | Options | Default |
+|---|---|---|
+| Amount | \$50 to \$10,000,000 | \$500 |
+| **Sizing** | **Proportional**: each position takes the same share of your copy's amount as the trader's takes of their account, times the **Multiplier** (**0.5x**, **1x**, **2x** or **3x**). **Fixed amount**: the same margin, \$10 to \$100,000, put into each new position whatever size the trader takes. | Proportional, 1x |
+| **Loss limit** | **10%**, **20%**, **30%**, **50%** or **Off**. When the copy's loss reaches this share of the amount, it closes everything and ends. | 30% |
+| **Start with** | **Their next trade**: start with no positions and copy the trader's next new one. **Their 3 open now** (with the trader's count): also open their current positions for you now, at today's prices. | Their next trade |
+| **Max leverage** | **1x**, **3x**, **5x**, **10x**, **20x** | 5x |
+| **Entry price gap** | **0.5%**, **1%**, **2%**, **3%**. When the trader opens a new position, your entry is skipped if the price has since moved against you by more than this. | 1% |
+| **Margin mode** | **Isolated** or **Cross** | Isolated |
+| **Max size per position** | **No cap**, or 1×, 2× or 5× your amount | No cap |
+| **Markets not to copy** | Press any of the trader's current markets to exclude it. Press again to copy it. | None |
+
+The entry price gap applies to new entries only. It never checks positions the trader already held, and never holds back an exit.
+
+**Start with** matters most for slow traders. If the trader opens a new position about every 12 days, "Their next trade" can mean nothing is copied for a while, and the line under the choice says so. "Their open positions" enter at today's prices, and the preview shows how far each has already moved.
+
+### The preview
+
+| Column | What it shows |
+|---|---|
+| **Market** | The trader's market. |
+| **Trader · since entry** | The trader's position size and how far the price has moved since they entered. A move in their favour means copying now enters at a worse price. |
+| **Your size** | Your position at your settings, with its leverage. |
+| **Margin** | The margin it would use. |
+
+A meter above it shows the margin used out of your amount, and the **Loss limit** in dollars. A row that would be skipped shows why. Signed out, the preview reads "Sign in to see position sizes for your account."
+
+## My copies
+
+Open **My copies** on the Copy page to see your copies, filtered by **Running**, **Paused** and **Ended**. Each copy card shows:
+
+| Part | What it shows |
+|---|---|
+| Header | The trader, **Copy 1** or **Copy 2**, when it started, and its state: **Running**, **Paused** or **Stopping**. |
+| **Result** | Wallet value now minus the amount moved in, split into **Open** and **Closed**. |
+| **Wallet value** | With **Moved in** and the share in use, or **Free**. |
+| **Open positions** | Long and short totals, and how many were bought at the start. |
+| **Copied / skipped** | How many of the trader's trades were copied and skipped. The footer shows the sizing, for example "Proportional ×1", and the max leverage. |
+| Tabs | **Positions**, **Activity**, and **Closed** once something has closed. |
+
+Figures update by themselves. When they're late, the card says so ("as of 2m ago", "Waiting for the exchange"). A copy with no positions yet says it's waiting for the trader's next trade, and roughly how often they open one.
+
+### Pause, edit and stop
+
+| Button | What it does |
+|---|---|
+| **Pause** | No new positions or increases. Reductions and closes still follow the trader, and open positions stay open. |
+| **Resume** | Follows the trader's next eligible trade. |
+| **Settings** | Reopens the settings to change sizing, loss limit and the options. The amount can't change: it's whatever is in the copy's wallet. |
+| **Stop** | Ends the copy. |
+
+<Warning>
+**Stop always closes all of the copy's positions and returns its money to your main account.** There is no option to keep the positions. The confirmation reads "Stop this copy? Its 3 positions will be closed and the money returns to your main account." with **Close positions and return the money**.
+</Warning>
+
+While it stops, the card shows each step: closing the positions, then returning the money, ending with the amount returned to your main account. Anything that can't close at once is retried automatically, and so is the money transfer, so there's nothing to do. With many positions this takes several seconds.
+
+A copy also ends by itself when:
+
+- **Loss limit reached**: it closes everything and the money returns to your main account.
+- **Trader went inactive**: the trader closed everything and hasn't traded for a week, so they left the list. A notice says "Your copy of … ended on its own", with **Find another trader**.
+
+### When a trader leaves the list
+
+If a trader you copy drops off the list, the card says so and why, for example "no longer on the copy list · 30-day return −12.3%". Press **Stop copy** to end it, or **Keep copying** to carry on; the copy then shows an **Off the list** tag.
+
+### Close one copy position
+
+You can close a single copy position from the copy card, the terminal's **Positions** tab or its **Copy Trade** tab. It closes at market, in full. The copy keeps running and leaves that market alone until the trader exits it.
+
+If you change a copy's position yourself, the copy lets go of it, and it's yours to manage.
+
+### Activity
+
+**Activity** lists everything a copy did, grouped by day. Filter it by **All**, **Trades**, **Money**, **Not copied** and **Failed**, or by market.
+
+- Trades read like "Opened BTC long \$1,200 — followed the trader's entry", with your fill and how it compares with the trader's price.
+- Money rows show what moved into the copy's wallet and what returned to your main account.
+- Skips are grouped into one line a day ("4 entries skipped today"), which opens into reasons and markets.
+
+| Common skip reason | What it means |
+|---|---|
+| Under the \$10 minimum | Your copied order would be smaller than \$10. |
+| Price moved too far after the trader entered | Beyond your **Entry price gap**. |
+| Allocation fully used | No free money left in the copy's wallet. |
+| Position cap reached | **Max size per position** reached. |
+| Market excluded in your settings | In **Markets not to copy**. |
+| You already hold this market | You hold it yourself in your main account. |
+| Held by another copy | Your other copy holds it. |
+| Not enough free margin | The copy's wallet can't fund it. |
+
+## The Copy Trade tab
+
+The terminal's account dock has a **Copy Trade** tab for following copies while you trade.
+
+- **Your copies** on the left: one card per copy with its state (**Live** or **Paused**), **Result**, **Wallet**, **Positions** and **In use**. Its menu has **Pause** or **Resume**, **Settings**, **Activity** and **Stop**. With two copies, press a card to see only its positions. A free slot shows **+ Add a trader**.
+- On the right, three tabs: **Positions** (same columns as the Positions tab), **Trader's orders**, and **Trader's fills**, where the **Your copy** column shows your fill for each of the trader's trades, or why it wasn't copied.
+- **Show on chart** draws the traders' entries and nearest orders, and your copies' orders, on the chart.
+
+Copy positions also appear in the main **Positions** tab, tagged **Copy 1** or **Copy 2**, and on the chart as locked copy lines. See [Positions](/trading/positions).
+
+## From Island
+
+When you ask Island about copying, for example "Who should I copy? Low drawdown" or "How are my copies doing?", its answer can end with trader cards and proposals to start, stop or swap a copy. Nothing starts or stops from the card: **Copy** opens these same settings, and a proposal to stop opens the same confirmation. See [What to ask](/island/what-to-ask).
+
+## In the United States
+
+Visitors from the United States and its territories can't start or resume a copy, because a copy opens perp positions. The settings show "Copy trading isn't available in the United States". Pausing, stopping, changing settings and closing a copy position all still work. There, Island doesn't suggest copies, and the trader cards in its answers have no **Copy** button.
+
+<CardGroup cols={2}>
+  <Card title="Find traders" icon="magnifying-glass" href="/copy/find-traders">Compare traders and read their full record.</Card>
+  <Card title="Fees" icon="receipt" href="/trading/fees#copy-trading">What a copy costs.</Card>
+</CardGroup>

@@ -1,0 +1,155 @@
+---
+title: "Your account"
+description: "Your total assets, performance, wallets, rewards and referrals, profile and security settings, feedback and help, all on your account page."
+sidebarTitle: "Account"
+---
+
+Your account page brings together everything about your money and your profile. Open it from the account menu at the top right with **My Account**, or go straight to a tab from the same menu: **Performance**, **Wallet** or **Rewards & Referrals**.
+
+The header shows your display name, your sign-in email (press it to copy) and your shortened wallet address, with **Deposit** and **Withdraw**. Below it are seven tabs:
+
+| Tab | What's in it |
+|---|---|
+| [**Overview**](#overview) | Total assets and where they sit, a value chart, and your positions, orders and history. |
+| [**Performance**](#performance) | Win rate, hold time, drawdown and leverage, cumulative PnL and a daily PnL calendar. |
+| [**Wallets**](#wallets) | Each place your money sits, recent deposits, withdrawals and transfers, and wallet details. |
+| [**Rewards & Referrals**](#rewards-and-referrals) | Your referral code, commission and payouts, and your fee tier. |
+| [**Profile & security**](#profile-and-security) | Display name, theme, two-factor authentication and account deletion. |
+| [**Feedback**](#feedback) | Send a bug report or a suggestion. |
+| [**Help**](#help) | Common questions and how to reach the team. |
+
+## Overview
+
+### Total assets
+
+**Total assets** is one number, used everywhere in Clypt: the account page, the account menu and the wallet pill in the top bar. It adds up three parts:
+
+<CardGroup cols={3}>
+  <Card title="Perps" icon="chart-line">Your main account on Hyperliquid, crypto and stock perps together.</Card>
+  <Card title="Copy trading" icon="users">Every copy wallet holding money, including one still returning money after a copy ends.</Card>
+  <Card title="Spot" icon="coins">Your Solana wallet: USDC cash plus the tokens you hold.</Card>
+</CardGroup>
+
+**By account** breaks the total down into those three parts, each with its share and value, and lists each copy wallet as "Copy 1 · " and the trader. If any part can't be read, the total shows "—" rather than a smaller number, with **Retry**.
+
+An ended copy's wallet may show **returning to Perps** while its money comes back, or **remainder** when less than \$0.50 is left, which stays for the next copy on that wallet.
+
+### The chart
+
+The chart, **Perps and copy wallets**, shows your Perps account and your copy wallets added together over **1D**, **7D**, **1M** or **All**, with the period's PnL. Money moved between them isn't drawn as a gain or a loss, and deposits and withdrawals are taken out. Spot has no history yet, so it isn't in the chart.
+
+### Activity
+
+Under the chart, five tabs show the same records as the terminal's account dock: **Positions** (including copy positions, and spot tokens with **Sell**), **Open orders**, **Trade history**, **Funding** and **Transfers**. Press a market to open it in the terminal. For the full tables and actions, see [Positions](/trading/positions).
+
+## Performance
+
+Performance reads your trade record: one trade is a position from open to close. When you copy traders, choose **All trades**, **My own** or **Copied** at the top.
+
+| Figure | What it means |
+|---|---|
+| **Win rate** | The share of closed trades that made money, with the count, for example "12 won · 5 lost". |
+| **Avg. hold time** | How long a trade stays open on average. |
+| **Max drawdown** | The largest fall from a high of the Perps account, with deposits and withdrawals taken out. |
+| **Avg leverage** | Trades with no recorded leverage are left out. |
+
+The chart shows **Cumulative PnL · Perps and copy wallets**. Below it, the **Daily PnL** calendar colours each day by its result. Use **Previous month** and **Next month** to move. Select a day to list the trades you closed on it, with side, leverage, hold time and net PnL; copied trades carry a **Copy** badge. Your own trades are after fees and funding, copied trades are before fees, and days follow your local time zone.
+
+For a deeper look at your trading in the terminal, open the **Portfolio Check** tab. See [Workspace](/workspace/overview).
+
+## Wallets
+
+**Status** lists each place your money sits. **Transfer** opens the [Transfer](/funds/withdraw-and-transfer#transfer-between-perps-and-spot) dialog.
+
+| Card | What it shows |
+|---|---|
+| **Crypto & stocks** | Your Perps balance. Crypto and stock perps trade from this one balance. Accounts not yet switched to one balance show **Crypto** and **Stocks** cards instead. |
+| **Copy 1**, **Copy 2** | Each copy wallet, with the trader it copies. You don't deposit to or withdraw from these: see [Copy wallets](/funds/withdraw-and-transfer#copy-wallets-and-your-main-account). |
+| **Spot** | Your Solana wallet, with its cash. |
+
+Below the cards:
+
+- **Spot deposits and withdrawals**: USDC moves in and out of your Spot wallet, with a **View** link to each receipt.
+- **Recent activity**: deposits, withdrawals and transfers on Hyperliquid over the last 30 days. Filter by **All**, **Deposits**, **Withdrawals** or **Transfers**.
+- **Wallet details**: your Perps and Spot addresses with copy buttons. **Custody & signing keys** shows your balance, the custody type and the trading key, and lets you export your private key.
+
+### Custody
+
+Clypt is self-custodial. Your Clypt wallet is created for you when you sign up, and only you can authorize withdrawals or export its private key. Clypt places orders through a trading key you approve once, which can trade but can't withdraw. If you sign in with your own external wallet, export keys and manage protection from that wallet instead.
+
+## Rewards and referrals
+
+This tab has seven sections: **Overview**, **Rewards**, **Referrals**, **History**, **Rules**, **Fees** and, for partners, **Partner**.
+
+| Section | What it does |
+|---|---|
+| **Overview** | Your referral dashboard. **Invite a trader** shows your referral code (press to copy), a QR code and **Copy invite link**. If someone referred you, enter their code in **Have a referral code?** and press **Apply**. Also shows **Lifetime earned**, **Claimed**, your **Commission rate**, and your network's sign-ups and first trades. |
+| **Rewards** | **Available for payout**, with **Request payout**. |
+| **Referrals** | Everyone who joined through you, with search and filters. |
+| **History** | **Referral history** and **Commission history**. |
+| **Rules** | How commission is earned, your rate and how a referral qualifies. |
+| **Fees** | Your **Current tier**, **14-day volume** and how far you are from the next tier, plus the Clypt platform fee. See [Fees](/trading/fees#volume-tiers). |
+
+**How commission works.** Traders who sign up with your code or link join your network. Once the Clypt team grants you a commission rate, their eligible trading fees earn you commission. Referred traders pay the same fees. Commission rates are granted by grade:
+
+| Grade | For | Rate |
+|---|---|---|
+| **General** | Granted by team review | Up to 10% |
+| **Clyption** | Creators, influencers and bloggers, by review | Up to 20% |
+| **Partner** | A separate partnership agreement | Up to 30% |
+
+**Payouts.** You can request a payout from 10 USDC. It's paid as USDC to your Hyperliquid account after the team approves it, usually within about a minute of approval.
+
+Separately, the trading fees you pay earn Island credits: see [Fees](/trading/fees#trading-fee-rewards).
+
+## Profile and security
+
+| Setting | What it does |
+|---|---|
+| **Display name** | The name Island uses when it welcomes you back. One line, up to 32 characters. Press **Save**. |
+| **Email** and **Joined** | Your sign-in email and when you joined. |
+| **Tier** | Your fee tier and taker rate, with **Details**. |
+| **Appearance** | **Light** or **Dark**. |
+| **Compliance** | Available markets depend on your region, with a link to the **Terms of use**. |
+| **Delete account** | Signs you out and marks the account for deletion. Your wallet and positions stay. Type DELETE to confirm. |
+
+### Two-factor authentication
+
+**Two-factor authentication** adds a second verification step for withdrawals and private key exports from your Clypt wallet. It shows **On** with your methods, or **Not set up**.
+
+1. Press **Turn on 2FA**.
+2. Choose a method: a **Passkey**, an **Authenticator app** or **SMS**.
+3. Follow the steps in the security window.
+
+To add or remove methods later, press **Manage methods**. If you sign in with your own external wallet, manage its protection in that wallet's app.
+
+<Tip>
+Turn on 2FA before your first large withdrawal. The withdraw dialog reminds you while it's off.
+</Tip>
+
+## Feedback
+
+Choose **Bug report** or **Suggestion**, describe it (up to 3,000 characters) and, if it helps, **Attach screenshot**: PNG, JPG or WebP up to 3 MB. Press **Send report** or **Send suggestion**. You get a **Reference** number to quote if you contact the team. You can send up to five reports an hour.
+
+## Help
+
+**Help** lists common questions and how to talk to the team: email [contact@clypt.ai](mailto:contact@clypt.ai), Discord and X. For product questions, the [FAQ](/help/faq) in these docs is the most up to date.
+
+## Settings, theme and signing out
+
+**Settings** in the account menu opens a dialog with **Profile**, **Security**, **Wallets**, **Plan & billing**, **Usage**, **Trading**, **Notifications**, **Appearance** and **Privacy**, and a search box. Some places to know:
+
+- **Security** shows how you sign in, this device with **Sign out**, and two-factor authentication.
+- **Trading** holds your order defaults. See [Trading settings](/trading/order-ticket#trading-settings).
+- **Plan & billing** and **Usage** cover Island. See [Plans and credits](/island/plans-and-credits).
+- **Notifications** sets where alerts reach you. See [Inbox and Telegram](/island/inbox-and-telegram).
+- **Appearance** switches between **Light** and **Dark**.
+
+To hide the numbers on screen, open the wallet pill in the top bar and turn on **Hide balances**. To sign out, choose **Log out** at the bottom of the account menu. Signed out, the same row reads **Log in or sign up**.
+
+On a phone, the account opens as a list with the same pages. See [Phone](/mobile/phone).
+
+<CardGroup cols={2}>
+  <Card title="Deposit" icon="wallet" href="/funds/deposit">Add USDC to start trading.</Card>
+  <Card title="Withdraw and transfer" icon="arrow-right-arrow-left" href="/funds/withdraw-and-transfer">Take money out or move it between Perps and Spot.</Card>
+</CardGroup>

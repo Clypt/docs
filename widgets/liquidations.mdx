@@ -1,0 +1,137 @@
+---
+title: "Liquidations widgets"
+description: "Liquidation Heatmap, Hyperliquid Liquidation Map, Liquidation history, Liquidation price distribution and Top Liquidation Events."
+sidebarTitle: "Liquidations"
+---
+
+The Liquidations section shows where open positions would be force-closed and where they already were. The heatmap and map read liquidation prices that Hyperliquid positions report; the history views count liquidations that happened. All of them are public and need no sign-in. They cover crypto markets only.
+
+<Tip>
+For the distance from the mark price to **your own** liquidation price, add **Reported liquidation distance** from the Trade calculators card on the [Risk](/widgets/risk#trade-calculators) page.
+</Tip>
+
+### Liquidation Heatmap
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5470-4626.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5470-4626.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Prices where liquidations cluster.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Where liquidations cluster over time. Each hourly column holds the liquidation prices of the open positions observed on Hyperliquid in that market at that hour, in USD. Price candles are drawn over the cells.
+
+| Detail | Value |
+|---|---|
+| Columns | 72, one per hour (3 days). |
+| Small cells | Cells under 0.5% of the largest cell are left out. |
+| Refresh | About every 5 minutes. |
+| Basis | Observed positions, not a model. A wallet that is not observed is not in it. |
+
+It is a market data chart and uses the [shared controls](/widgets/overview#market-data-charts).
+
+| State | What you see |
+|---|---|
+| Stock perp on the chart | "Not available for …", with "Liquidation Heatmap covers crypto markets only. Change the market on the linked chart to see it." |
+| No readings for this market | **No data for this chart**, with **Show the liquidation map that is collected**. |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** find price bands where a lot of leverage sits, before price gets there.
+
+### Hyperliquid Liquidation Map
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5470-4627.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5470-4627.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Where Hyperliquid positions would liquidate.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Where Hyperliquid positions in the linked market would liquidate, right now. The levels come from wallets checked in the last 15 minutes, within ±35% of the mark price.
+
+| Part | What it shows |
+|---|---|
+| X axis | **Liquidation price** |
+| Y axis | **Quantity** |
+| Bars | **Long** and **Short** size liquidating at each price. |
+| Lines | **Cumulative long** and **Cumulative short**: size added up from the mark outward, on a second axis. |
+| ⓘ hover | "*n* wallets checked on this DEX in 15 min · *m* BTC positions with a liquidation price" |
+
+The chart's **LIQ** layer draws this same map on the candles. See [Chart](/workspace/chart).
+
+| State | What you see |
+|---|---|
+| No levels yet | "Awaiting … liquidation levels", with "Levels appear when a recently observed wallet reports a liquidation price." |
+| Stock perp on the chart | "Not available for …", with the crypto-only line. |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** see how much size a move to a given price would force out, and on which side.
+
+### Liquidation history
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6886-13838.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6886-13838.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Long and short liquidations, per market and market-wide.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Three views of liquidations that already happened. Pick one in the drawer: each view you add is its own widget.
+
+| View | What it shows | Links |
+|---|---|---|
+| **Liquidation History · Short / Long** | Long and short liquidations on Hyperliquid for the linked market, over time. | Follows chart |
+| **Liquidation History · All Markets** | Long and short liquidations, market-wide. A market data chart. | Market-wide |
+| **Liquidation History · Liquidated Traders** | How many traders were liquidated, market-wide. A market data chart. | Market-wide |
+
+**Liquidation History · Short / Long** draws longs above zero and shorts below it.
+
+| Part | What it shows |
+|---|---|
+| Window | **24H**, **3D**, **7D**, **30D**. |
+| **Longs liquidated** / **Shorts liquidated** | Dollars liquidated on each side, with the number of accounts. |
+| **Liquidation fills** | How many liquidation fills there were. |
+| **On record since** | Shown when the window starts before the record does. |
+
+| State | What you see |
+|---|---|
+| Quiet window | **No liquidations in this period** |
+| Load failed | "Could not load BTC liquidations" (with the market's name) |
+
+The two market-wide views use the [shared controls](/widgets/overview#market-data-charts).
+
+**Use it to** see whether a move flushed out longs or shorts, and how many accounts it took.
+
+### Liquidation price distribution
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0012.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0012.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Prices where open positions would liquidate.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+The liquidation prices of open public positions in the linked market, by price. These are levels positions report now, not liquidations that happened.
+
+| Part | What it does |
+|---|---|
+| Range | **±10%** of the mark, or **All prices**. |
+| **Observed mark** | The mark price at the time of the reading, with how many positions sit within ±10% of it (for example "38 of 120 positions"). |
+| **Mark** line | A dashed line at the mark price. |
+| Chart / List | **List** shows the wallets behind the plot. Press a wallet to open its [trader details](/widgets/smart-money#trader-details). |
+
+This is the **Liquidation price** view of [Position distribution](/widgets/smart-money#position-distribution), and it has the same **Widget settings**: **Holding side**, **Cohort**, **Ranking**, **Visible wallets** and **Minimum position (USD)**.
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** see which side has more liquidation prices close to the mark.
+
+### Top Liquidation Events
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5477-4711.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5477-4711.svg" alt="" /></div>
+  <div><p className="cl-spec-line">The largest recent liquidations.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+A market data chart of the largest liquidation events. It sits at the end of the Liquidations section in the drawer, and only while it has readings, so you may not see it. It reads the same reference whatever chart you are on and uses the [shared controls](/widgets/overview#market-data-charts).
+
+**Use it to** check whether one large liquidation set off a move.
+
+<CardGroup cols={2}>
+  <Card title="Smart money widgets" icon="arrow-right" href="/widgets/smart-money">Whales, ranked traders and public positions.</Card>
+  <Card title="Risk widgets" icon="shield" href="/widgets/risk">Your own exposure and distance to liquidation.</Card>
+</CardGroup>

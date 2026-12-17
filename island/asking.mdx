@@ -1,0 +1,184 @@
+---
+title: "Asking Island"
+description: "Open the chat, type or pick a question, talk to one crew member, attach a widget, quote a message and come back to an older chat."
+sidebarTitle: "Asking"
+---
+
+Everything you ask Island happens in one chat room. You open it from the pill, a shortcut or a widget, type in plain language, and Island decides which crew members to bring in. For what the pill, card and room are, start with the [Overview](/island/overview).
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/room-quoted.webp" alt="The chat room with a quoted Market message above the composer and a short follow-up answer" /></div><div className="cl-shot-cap"><b>Asking about a message.</b> Quote a crew member's line and your follow-up goes to that member, with the line attached.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/room-followup.webp" alt="The chat room answering a question about SOXL whale and top-trader positioning" /></div><div className="cl-shot-cap"><b>Following up.</b> Keep typing in the same chat. Island reads the conversation so far, so short follow-ups work.</div></div>
+</div>
+
+## Open the chat
+
+| Way in | Where it works | What happens |
+|---|---|---|
+| Press the pill | Desktop terminal | Opens the room. The pill reads **Ask or Hand off** at rest. |
+| <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd> on Windows) | Desktop, anywhere in the terminal | Opens or closes the room. |
+| <kbd>⌘J</kbd> (<kbd>Ctrl J</kbd> on Windows) | Desktop | Opens or closes the room. Live cards also have a **Messages** button with the same shortcut. |
+| The **Clypt** tab | Phone | Opens the chat full screen. See [Phone](/mobile/phone). |
+| **Ask about** on a widget | Any workspace widget | Opens the room with that widget attached. See [Ask about a widget](#ask-about-a-widget). |
+| A notification or answer card | Island card, inbox, Telegram | Opens the chat that holds that message or answer. |
+
+To close the room, press <kbd>Esc</kbd> or press anywhere outside it. Closing only hides the room. Open it again during the same visit and you are back in the same chat, at the same place. After you reload the page, the room opens on a fresh greeting.
+
+Sending a message does not close the room. Research keeps running in the background while you read, scroll or ask something else.
+
+## The greeting
+
+A fresh room greets you by name, for example "Hey Alex," followed by **Ready to dive in?**. Signed out, it reads "Hey there,". Below sits the composer, **Ask anything you want...**, and up to two suggested questions.
+
+## Type a question
+
+| Key | Does |
+|---|---|
+| <kbd>Enter</kbd> | Sends the message. |
+| <kbd>Shift</kbd> <kbd>Enter</kbd> | Starts a new line. |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Moves through the crew list after `@`. |
+| <kbd>Enter</kbd> or <kbd>Tab</kbd> | Picks the highlighted crew member. |
+| <kbd>Esc</kbd> | Clears the crew list, then steps back out of the room. |
+
+A message can be up to 1,000 characters. The send button stays disabled while the box is empty or while Island is still taking in your previous line. Write the way you would to a colleague: tickers, company names and mixed languages all work.
+
+<Tip>
+For a list of questions that get good answers, grouped by need, see [What to ask](/island/what-to-ask).
+</Tip>
+
+## Suggested questions
+
+Under the greeting, Island offers at most two questions picked from what matters to you right now. Pressing one sends it at once. They disappear while you type, or when a widget or a quoted message is attached.
+
+Island checks these sources in order, most pressing first, and takes the two suggestions from different sources and different markets.
+
+| Source | Example suggestion |
+|---|---|
+| A position less than 15% from liquidation | "ETH long is 9% from liquidation — trim it?" |
+| An unread alert from the last 12 hours | "BTC hit my alert — what now?" |
+| A high-impact release coming up | "Is my BTC long safe into CPI?" or "How could FOMC move ETH?" |
+| A position you hold | "How is my SOL short looking?" |
+| A trader you follow or copy | "What is this trader holding now?" |
+| The market on your screen | "Are HYPE whales long or short now?" |
+| Nothing else to go on | "What moved the market today?" or "What are the top wallets buying?" |
+
+Signed out, suggestions use public sources only, such as the market on your screen.
+
+## Talk to one crew member with @
+
+You never need to pick a crew member. To ask one directly, type `@` at the start of the message. The **Crew members** list opens; pick one and type the rest. `@traders who is long SOL?` sends "who is long SOL?" to Traders alone.
+
+| Member | Ask it about | Also matches |
+|---|---|---|
+| **Market** | Price moves, funding and liquidations for the markets you choose | `@pulse` |
+| **Chart** | The chart windows you circle, and studies on your chart | |
+| **Positions** | Your positions and how far they are from liquidation | `@position` |
+| **Traders** | The big wallets: who holds what, who to copy, what a wallet is doing | `@whales` |
+| **News** | Releases and news for the markets that matter to you | `@calendar` |
+| **Coach** | Risk in how you trade, such as no stop or too much size | |
+| **Alerts** | The conditions you hand off, and what has fired | `@alert` |
+
+Research is not in the list. Clypt brings it in when a question needs several sources or a full report.
+
+## Ask about a widget
+
+Any widget in your workspace can be attached to a question. Island then reads what that widget shows, for that market, instead of guessing which panel you mean.
+
+Open the widget's title menu in one of four ways:
+
+| Input | How |
+|---|---|
+| Mouse | Right-click the widget's title. |
+| Touch | Press and hold the title for half a second (500 ms). Moving your finger cancels it. |
+| Keyboard | Focus the title and press <kbd>Shift</kbd> <kbd>F10</kbd>. |
+| Keyboard with a menu key | Focus the title and press the <kbd>Menu</kbd> (context menu) key. |
+
+The menu holds **Ask about** followed by the widget's name, for example **Ask about Order book**, plus **Duplicate widget** and **Remove widget**. Choose **Ask about** and the room opens with a reference card above the composer.
+
+The reference card shows the widget's name, its market and an excerpt of what it showed. Press the market badge to open its chart, **More** or **Less** to resize the excerpt, and × (**Remove attachment**) to drop it. Then type your question and send. Nothing is sent until you do.
+
+One widget is attached at a time. Choosing **Ask about** on another widget replaces the first.
+
+## Other ways to ask with something attached
+
+A few places in the terminal hand Island a prepared question with the item attached. The question lands in the composer for you to edit; nothing is sent until you press <kbd>Enter</kbd>.
+
+| Where | Press | Question it prepares |
+|---|---|---|
+| A Market Feed item's ⋯ menu | **Ask Clypt**, or <kbd>⌘K</kbd> while the menu is open | "What does this mean for BTC, and what should I watch next?" |
+| The **Thesis** widget | **Challenge with AI** | "Challenge my BTC thesis using current evidence. What would invalidate it?" |
+
+Answers and cards add more ways in. Follow-up buttons under an answer send their question at once, and a live card's **Ask Why** opens the room on that event.
+
+## Quote a message
+
+To ask about one line in the chat, hover over a crew member's message and press **Ask about this**. On a touch screen the button is always visible. A chip above the composer reads **Asking about this · Market** (or whichever member wrote it), and your reply goes to that member with the line attached.
+
+Right-click any message for the full menu.
+
+| Menu item | Shown on | Does |
+|---|---|---|
+| **Ask about this** | Crew messages | Quotes the message and addresses your next line to its author. |
+| **Follow up on this** | Your own messages | Quotes your question. The chip reads **Following up on your question**. |
+| **Copy** | Any message | Copies the text. |
+| **Delete** | Your quick questions and crew messages | Hides the message on this device only. Research questions and answers can't be deleted. |
+
+## Chats and the thread list
+
+Island splits the room into chats on its own. After 20 minutes of quiet, your next message starts a new chat. To start one sooner, press the compose icon, **New chat**, in the chat header. Inside a chat, the next message within 15 minutes shares its context, so "and ETH?" works after a BTC question.
+
+To see older chats, press the chat title in the upper left (tooltip **All chats**). In the empty greeting there is no title; use the stack icon **Thread** instead. The **Thread** list shows **Recent** chats, newest activity first, each with its title, the first line of its last answer and how long ago it was. It loads 40 at a time; press **Show earlier** for more.
+
+Open a chat to read it. Send a message in an older chat and it continues there, moving back to the top of the list.
+
+| Kept | For how long | Where |
+|---|---|---|
+| Research questions and answers | 14 days, up to 15 conversations | Your account, on any device |
+| Quick replies and chart results | The last 60 lines, up to 14 days | This browser only |
+
+Chats can't be renamed, searched or deleted from the list. You can hide single messages with **Delete**.
+
+## When Island asks what you need
+
+Some questions mean different things to different traders. "How does NVDA look?" could be a market read, an entry plan or a long-term view. When the answer would change a lot, Island asks one to three quick questions first, then answers straight away.
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-intent.webp" alt="An Island card asking What do you need on NVDA with four choices and Skip" /></div><div className="cl-shot-cap"><b>On the card.</b> Pick a number, or press <b>Skip</b> to answer with the likely choices.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/room-intent.webp" alt="The same intent questions inside the chat room" /></div><div className="cl-shot-cap"><b>In the room.</b> The same questions appear inline when you asked from the room.</div></div>
+</div>
+
+| Question | Choices |
+|---|---|
+| **What do you need on NVDA?** | **Read the market**, **A new entry plan**, **Longer-term research**, and **Manage my position** when you hold one |
+| **Over what horizon?** | **Scalp / today**, **A few days**, **Weeks or more** |
+| **How far out should the view look?** (after research) | **Weeks or more**, **Months or more** |
+| **Any side in mind?** (after an entry plan) | **Long**, **Short**, **Either** |
+
+The likely choice carries a **Likely** tag. **Something else** lets you write your own, up to 200 characters. Use <kbd>↑</kbd> <kbd>↓</kbd> or the number keys to choose, <kbd>Enter</kbd> to confirm and <kbd>Esc</kbd> to step back. **Skip** answers now with the likely choices.
+
+Island asks less as it learns. Pick the same purpose twice in a row and it stops asking; an open position in that market settles it too. Your choices are remembered for 60 days. The answer then says how it read you, for example "Answered as a market read · as you usually choose", with a one-tap switch such as **See an entry plan?**. These questions never cost credits.
+
+## Reply language
+
+Island answers in the language you asked in. A line in Korean gets a Korean answer, and an English sentence gets an English one. Ask for a language outright and that wins. A bare ticker gets an answer in the conversation's language. Answers come back in English, Korean, Japanese or Chinese.
+
+## Asking while signed out
+
+You can open the room and type without an account. When you press send, Island keeps your question, closes the room and opens the **Log in or sign up** window. After you sign in (and finish setup, for a new account), the question is back in the composer, unsent, so you can check it before sending. It is kept in that browser tab only.
+
+## How many questions you can ask
+
+Each plan has a question limit per hour and per day, counted in UTC.
+
+| Plan | Per hour | Per day |
+|---|---|---|
+| Free | 20 | 60 |
+| Pro | 60 | 400 |
+| Elite | 120 | 800 |
+
+At the limit, Island tells you when questions open again, for example **Opens again at 3:00 PM · in 23 min**, and on Free and Pro adds a **See plans** button. Credits are a separate allowance, covered with prices in [Plans and credits](/island/plans-and-credits).
+
+<CardGroup cols={2}>
+  <Card title="Next: Reading answers" icon="arrow-right" href="/island/answers">Verdict first, the evidence underneath, and the research tab.</Card>
+  <Card title="What to ask" icon="list-check" href="/island/what-to-ask">Questions that work well, grouped by what you need.</Card>
+</CardGroup>

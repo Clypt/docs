@@ -1,0 +1,94 @@
+---
+title: "Get started"
+description: "A ten-minute first session: open the terminal, sign in with your email, answer three setup questions, learn the screen and place a first order."
+sidebarTitle: "Get started"
+---
+
+This page walks through a first session in about ten minutes. You can do the first two steps without an account, so look around before you decide.
+
+<Steps>
+  <Step title="Open the terminal">
+    Go to [clypt.ai/terminal](https://clypt.ai/terminal). Five ready-made workspaces are already open as tabs, with **Standard** in front.
+
+    Signed out, the market side works: live charts, order books, trades and most market widgets. Anything that belongs to an account asks you to sign in when you press it, such as the order ticket, your positions or a question to Island.
+
+    <Note>Signed out, layout changes last only for this browser session. A reload brings back the five starter workspaces. Sign in and your layout is saved to your account.</Note>
+  </Step>
+
+  <Step title="Read the product intro">
+    On your first signed-out visit, a short intro opens over the terminal. It has three slides: **Clypt AI**, **Copytrading** and **Community**. Move between them with the arrows, the arrow keys or a swipe.
+
+    **Get Started** opens the sign-in window. <kbd>Esc</kbd> or a press outside the card closes the intro. It shows once per browser, and once more after you sign out.
+  </Step>
+
+  <Step title="Sign in">
+    Press **Get Started** at the right end of the header, or any sign-in prompt such as **Sign in to trade** in the order panel.
+
+    The **Log in or sign up** window asks for your email: "Enter your email. If you're new, this creates your account." There is no separate sign-up form. A new account starts on the Free plan.
+
+    If you typed a question to Island before signing in, it is kept. After sign-in it waits in the chat composer for you to send. On a new account it comes back once setup and the guide are finished.
+  </Step>
+
+  <Step title="Answer three setup questions">
+    A new account gets a short full-screen setup the first time it opens the terminal. Clypt asks what to call you (skipped if your account already has a name; up to 32 characters), then three questions:
+
+    | Question | Choices | Pick |
+    |---|---|---|
+    | **How do you usually trade?** | Quick in and out (minutes) · Day trades (hours) · Swings (days to weeks) · I mostly hold | One |
+    | **What do you trade most?** | BTC and ETH · Altcoins · Memes · US stocks · I'm just getting started | Any |
+    | **Before a trade, what do you check?** | Charts · News · X posts · Funding and open interest · Macro calendar · Whale wallets · Liquidation levels | Up to three, in the order you check them |
+
+    After **Building your workspace**, the last screen reads **Your workspace is ready.** and lists what it built. Press **Open my terminal**.
+
+    Your answers build a new **My Workspace** tab. Your pace sets the chart interval (minutes → 5m, hours → 1h, swings → 4h, holding → 1D), the first market you picked sets the chart, and your checks fill the panes around it, the first one largest. Positions are always included. The answers also set Island's starting preferences, such as the order of your morning brief. Anything you change later in Island settings takes over.
+
+    <Tip>Press <kbd>Esc</kbd> to skip setup. A skipped setup isn't offered again by itself. To answer later, open Island settings → **Answers** → **Trading profile** → **Open profile**.</Tip>
+  </Step>
+
+  <Step title="Learn the screen">
+    Right after setup, the **Terminal guide** runs once. It has three steps (**Templates**, **Widgets**, **Widget Linking**) and ends on **Your setup is here**, which points at My Workspace. Reopen it any time with the **?** left of **Add Widget**.
+
+    <Frame caption="The Standard workspace, signed out. Header across the top with Island in the centre, workspace tabs under it, the chart and book in the middle, the account dock below and the order panel on the right.">
+      <img className="cl-only-light" src="/images/workspace/templates/standard.webp" alt="The Clypt terminal in the Standard workspace with the header, workspace tabs, chart, order book, account dock and order panel" />
+      <img className="cl-only-dark" src="/images/workspace/templates/standard-dark.webp" alt="The Clypt terminal in the Standard workspace with the header, workspace tabs, chart, order book, account dock and order panel" />
+    </Frame>
+
+    | Area | What it holds |
+    |---|---|
+    | **Header** | **Terminal** and **Copy Trade** on the left (**Community** too, for members). The Island pill in the centre. On the right: your **Total** (all your money in one figure; press it for the breakdown and **Deposit**, **Withdraw**, **Transfer**), **Deposit**, full screen, the notifications bell and your account menu. Signed out, **Get Started** stands in for the last three. |
+    | **Island pill** | Reads **Ask or Hand off**. Press it or <kbd>⌘K</kbd> to ask a question or hand off something to watch. See [Island](/island/overview). |
+    | **Workspace tabs** | Standard, Liquidation Radar, Whale Watch, News & Events and Portfolio Check, plus any you add with **+**. **Add Widget** sits at the right end. See [Workspaces](/workspace/overview). |
+    | **Widgets** | Panes of charts, books, feeds and data. Drag a title to move it, and link a widget to a chart so it follows the chart's market. See [Arrange](/workspace/arrange) and [Linking](/workspace/linking). |
+    | **Order panel** | The ticket on the right. It trades the market of the **Target chart**. At 1024 px wide or less it becomes a sheet you open with **Trade** or <kbd>O</kbd>. |
+    | **Account dock** | The bottom pane: **Positions**, **Copy Trade**, **Open Orders**, **Trade History**, **Funding History**, **Order History** and **Equity**. |
+
+    A small status pill appears in the header only when live data drops: **Reconnecting…** while it recovers, **Live data unavailable** if it can't.
+  </Step>
+
+  <Step title="Fund the account">
+    Press **Deposit** in the header. Send USDC on Arbitrum to trade perps, USDC on Solana for spot tokens, or pay by card or bank transfer. Crypto and stocks share one balance. See [Deposit](/funds/deposit).
+  </Step>
+
+  <Step title="Ask Island your first question">
+    Press the pill or <kbd>⌘K</kbd> and type in plain language, for example `Why did BTC drop in the last hour?`. Island answers with the verdict first and the evidence underneath. Longer research opens its sources in its own workspace tab.
+
+    To ask about one widget, right-click its title and choose **Ask about {'{'}title{'}'}**. See [Asking Island](/island/asking).
+  </Step>
+
+  <Step title="Place a first order">
+    In the order panel, choose **Buy/Long** or **Sell/Short**, pick **Market** or **Limit**, enter a size and place it. The smallest order is \$10.05. Signed in, a click on a price in the chart fills the ticket's limit price.
+
+    Island can fill the ticket for you, but it never sends an order. The last press is always yours. See [Order ticket](/trading/order-ticket).
+  </Step>
+</Steps>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Workspaces" icon="table-columns" href="/workspace/overview">The five starter tabs, limits, saving and keyboard shortcuts.</Card>
+  <Card title="Add a widget" icon="grid-2-plus" href="/workspace/add-widget">Browse the drawer by section, search it or drag a view onto a pane.</Card>
+  <Card title="The chart" icon="chart-line" href="/workspace/chart">Markets, intervals, your lines on price, TRACE and RECALL.</Card>
+  <Card title="Meet Island" icon="sparkles" href="/island/overview">Ask, hand off alerts and get orders prepared for review.</Card>
+  <Card title="Positions" icon="list-check" href="/trading/positions">Close, set TP/SL and adjust margin from the account dock.</Card>
+  <Card title="Clypt on your phone" icon="mobile" href="/mobile/phone">The phone terminal, the Clypt tab and bottom sheets.</Card>
+</CardGroup>

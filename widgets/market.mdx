@@ -1,0 +1,297 @@
+---
+title: "Market widgets"
+description: "Feed, Economic calendar, Related assets, Equity session, Options, Sentiment & cycle, On-chain activity and Polymarket Chart."
+sidebarTitle: "Market"
+---
+
+The Market section is the context around price: news and posts on the market you are watching, the release calendar, assets that trade alongside it, stock sessions, options positioning, market mood, chain activity and prediction-market odds. None of these widgets needs sign-in. Adding X accounts to the Feed is the only part that needs a plan.
+
+Several views here are market data charts. They share one set of controls, settings and empty states, described once in [Market data charts](/widgets/overview#market-data-charts).
+
+### Feed
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14084.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14084.svg" alt="" /></div>
+  <div><p className="cl-spec-line">News, filings, X, Reddit and YouTube in one feed.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+News and filings, X posts, YouTube and Reddit about the linked market in one list. Each item carries a short reading written by Clypt AI.
+
+| Part | What it does |
+|---|---|
+| Source tabs | **All**, **News**, **X**, **YouTube**, and **Reddit** when that source is available. A tab can show **Coming soon**, **Off** or **Paused**. |
+| **Search here** | Filters the feed by text. |
+| **Sources** | Opens **Sources**: order (**Important** or **Latest**), time window (**1h**, **6h**, **24h** default, **7d**), and show or mute each source. |
+| New count | New items waiting above the list, for example **3 new**. Press to show them. |
+| **Earlier posts** | Loads older items at the bottom. |
+| ⓘ | What the feed reads, with **Refresh**. |
+
+Each item can carry a flag: **Filing**, **Official** (released by the central bank, statistics office or regulator itself), **Breaking** or **Macro** (a market-wide story that moves this market). The summary under an item is marked "Written by Clypt AI from the source. Not investment advice." and can end with **Watch for**.
+
+At the top, a mood card sums up the tone of recent items, for example **Mostly neutral** with a story count and a bar split into **Bullish**, **Neutral** and **Bearish**. Other titles are **Mostly bullish**, **Mostly bearish**, **Leaning bullish**, **Leaning bearish** and **Mixed**. Hover the story count to see how busy X is against usual and how many new bearish items arrived.
+
+| Action | How |
+|---|---|
+| Open an item | Press it. The detail view shows **Since the News**, a price chart of the market with a **Posted** marker, and a link out (**Open on X**, **Watch on YouTube**, **Open on Reddit**). **Return**, **Previous** and **Next** move between items. |
+| Trade from an item | **Long** or **Short** beside the market's move since the post opens a quick order right under the button. |
+| Item menu (⋯) | **Pin on chart**, **Ask Clypt**, **Follow this story** (sign-in; Clypt tells you when it is reported again), **Mute** the author or outlet. |
+
+**Add an X account.** In **Sources**, add an X account to the feed. This needs sign-in and a plan that includes it. Free adds up to 3 accounts, Pro 20, Elite 50. The dialog shows "*n* of the *cap* accounts your plan can add."
+
+| State | What you see |
+|---|---|
+| Nothing in the window | "No posts about BTC in the last 24 hours", with "Try a longer window." |
+| Search finds nothing | "Nothing here matches …", with **Clear search**. |
+| Load failed | **Could not load the feed** |
+
+**Links:** follows the chart.
+
+**Use it to** see what is being said about a market and how price moved after each item.
+
+### Economic calendar
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0013.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0013.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Releases, earnings and central banks, with forecasts.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+Official U.S. and euro-area releases, central-bank events and earnings dates, in your local time zone.
+
+| Part | What it does |
+|---|---|
+| Header | The month, **Today**, **Previous week** and **Next week**. |
+| Week strip | Seven days. Press a day, or drag across several days to list only those. Press one day again to see the whole week. |
+| Agenda | One list grouped by day, with a **Now** marker at the current time. |
+| Row | Time (or **TBA**), importance bars ("Importance 2 of 3"), and **Actual** or **Forecast**. |
+| Opened row | **Figure**, **Actual**, **Forecast**, **Previous**, and an **Official source** link. |
+| Key releases | The toggle in each day's heading shows key releases only (importance 2 or 3). |
+
+**Widget settings:** **Key releases only**.
+
+The ⓘ hover notes that missing figures are left blank and that a figure above or below forecast is not a bullish or bearish signal. Date-only events keep the publisher's date.
+
+| State | What you see |
+|---|---|
+| Key-only, nothing this week | **No key releases this week**, with **Show all releases**. |
+| Nothing collected | **No collected releases this week** |
+| Load failed | **Could not verify the schedule** |
+
+**Links:** own scope. No sign-in.
+
+**Use it to** know which release is due before you hold a position through it.
+
+### Related assets
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0002.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0002.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Assets that move with this one.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Markets that trade alongside the linked one, compared side by side. With no list of your own, it compares markets of the same kind: crypto against crypto, stock perps against stock perps.
+
+| Control | Options |
+|---|---|
+| Display | **Table** or **Chart**. |
+| Chart metric | **24h volume**, **24h return**, **Open interest**, **Hourly funding**. |
+
+**Table** columns: **Asset**, **Mark**, **24h**, **24h volume**, **Open interest**, **Hourly funding**. Press an asset to switch the linked chart to it.
+
+**Widget settings:**
+
+| Setting | Options |
+|---|---|
+| **Comparison** | **Listed markets** (default) or **Same category**. |
+| **Candidate count** | 2–100, default 12. |
+| **Minimum 24h volume (USD)** | Hides thinner markets. |
+| **Descending** | Sort order. |
+| **Compare instruments** | Pick up to 20 markets yourself. |
+
+**Same category** lists **Asset**, **Market cap** and **24h** for assets that share a category with this one. The asset you are on is tagged **Viewing**, and assets you hold are marked **You hold**. This is a shared category, not a price correlation.
+
+| State | What you see |
+|---|---|
+| Filters too tight | **No assets match these filters** |
+| Market not covered | **This market is not supported** |
+| Load failed | **Related asset data is unavailable** |
+| No category data | **No category peers available** |
+
+**Links:** follows the chart. No sign-in.
+
+**Use it to** spot which related market is leading and jump to it in one press.
+
+### Equity session
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/5466-4501.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/5466-4501.svg" alt="" /></div>
+  <div><p className="cl-spec-line">A stock's path since a session or event.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+How a US stock perp has traded since the US regular-session close, or around an event such as earnings. It covers US stock perps only.
+
+| Control | Options |
+|---|---|
+| **Analysis view** | **Price**, **Funding**, **Open interest**. |
+| **Price unit** (Price view) | **HL price** or **From baseline**. |
+
+| View | Figures |
+|---|---|
+| **Price** | **Since close** (or **Event change**), **Settled funding**, and **US close in** or **US open in**. |
+| **Funding** | **Settled total**, **Hourly rate**, **Settlements**. |
+| **Open interest** | **OI · USD**, **OI change**, **Observations**. |
+
+**Widget settings** set an event window:
+
+| Setting | What it does |
+|---|---|
+| **Earnings / event time · local timezone** | The event time, within the last 7 days. |
+| **Minutes before** / **Minutes after** | The window around it. |
+| **Apply event window** | Measure from the event instead of the close. |
+| **Use session close** | Go back to measuring from the close. |
+
+The ⓘ hover states this is not an official cash close or an opening-gap forecast: the baseline is a completed candle and the path is completed 5-minute candles.
+
+**Links:** added unlinked, set to the chart's stock if it is covered, otherwise the first covered stock. It stays there whichever chart you are on until you link it to a chart. See [Link widgets to a chart](/workspace/linking).
+
+| State | What you see |
+|---|---|
+| Market not a covered stock | **Session data is unavailable for this instrument**, with "Change the instrument on the linked chart." |
+| Stock list still loading when you add it | "Checking supported equities. Please select again shortly." |
+
+**Use it to** see how a stock perp moved after hours or around earnings, and what funding cost over that time.
+
+### Options
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14058.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14058.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Gamma, implied volatility, open interest and max pain.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Six views of BTC and ETH options. Pick one in the drawer: each view you add is its own widget.
+
+| View | What it shows | Markets |
+|---|---|---|
+| **Options gamma · expiry** | Where option gamma is concentrated, by strike and expiry. | BTC, ETH |
+| **Options implied volatility** | How far options expect price to move (the DVOL index), against its own history. | BTC, ETH |
+| **Options Open Interest** | Money held in open options. | BTC, ETH |
+| **Options OI By Expiry** | Open options by expiry date. | BTC, ETH |
+| **Max Pain** | The price where option buyers lose the most at expiry. | BTC, ETH |
+| **Options/Futures OI Ratio** | Open options against open futures. | Market-wide |
+
+**Options gamma · expiry** controls:
+
+| Control | Options |
+|---|---|
+| **Option expiry** | One expiry, or **All expiries**. |
+| **Gamma measure** | **Gross gamma**, **Call − put convention**, **OI**, **24h volume**. |
+| **Strike display range** | ±10%, ±20%, ±50%, **All strikes**. |
+| **Liquidation overlay** | Draws the liquidation map over the strikes. |
+
+Figures: **Gross gamma** (USD per 1% move), **King node** (the strike with the most gamma, as a distance from the index) and **Next expiry in**. The ⓘ hover notes it is a model built on public open interest, with no dealer sign and no prediction of where price pins at expiry.
+
+**Options implied volatility** controls: **Volatility index** (BTC or ETH), **Realized vol** (adds 30-day realized volatility from Hyperliquid hourly closes), and **Volatility history** (**7D** or **1M**). Figures: **DVOL**, the window's mean, and **Percentile**.
+
+The other four views are market data charts with the [shared controls](/widgets/overview#market-data-charts).
+
+**Links:** Options gamma · expiry and Options implied volatility are added unlinked, set to the chart's market if it is BTC or ETH, otherwise BTC. They stay there until you link them to a chart. Options Open Interest, Options OI By Expiry and Max Pain follow the chart. On a market other than BTC or ETH, a view shows "SOL is not available in this widget" (with that market's name) and asks you to change the market on the linked chart.
+
+**Use it to** see where options positioning could pull or pin price into an expiry.
+
+<span id="sentiment-cycle" className="cl-anchor">.</span>
+
+### Sentiment & cycle
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14057.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14057.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Fear & Greed, dominance, correlations and volatility.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+Seven market data charts that read Bitcoin or the whole crypto market, whatever chart you are on.
+
+| View | What it shows | Collected |
+|---|---|---|
+| **Crypto Fear & Greed Index** | Market mood, from fear to greed. | Daily |
+| **Bitcoin Dominance** | Bitcoin's share of the crypto market. | Hourly |
+| **BTC Correlations** | How closely other assets follow Bitcoin. | Daily |
+| **Bitcoin Historical Volatility** | How much Bitcoin has actually moved. | Hourly |
+| **Coinbase Bitcoin Premium Index** | Bitcoin on Coinbase against other exchanges. | Hourly |
+| **Bitcoin Exchange Balance · BTC** | Bitcoin held in exchange wallets. | Daily |
+| **Bitcoin Exchange Balance · USDT** | USDT held in exchange wallets. | Daily |
+
+All seven use the [shared market data controls](/widgets/overview#market-data-charts).
+
+**Links:** own scope. The reading does not change with the chart. No sign-in.
+
+**Use it to** check the broad market backdrop before you size a trade.
+
+### On-chain activity
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0005.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0005.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Value locked, DEX volume, fees and stablecoins by chain.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+Two views of activity on blockchains, by day.
+
+| View | What it shows |
+|---|---|
+| **Chain activity** | Value deposited on each chain. Switch **TVL**, **DEX volume** or **Fees** inside the widget. |
+| **Stablecoin supply** | Stablecoins in circulation, by chain. |
+
+| Figure | Meaning |
+|---|---|
+| **Value locked** / **Daily DEX volume** / **Daily protocol fees** / **Circulating supply** | The latest daily value for the view. |
+| **Change** | The change over the days shown. |
+| **High / low** | The range over the days shown. |
+
+**Widget settings:**
+
+| Setting | Options |
+|---|---|
+| **Chain names · comma separated** | The chains to draw. Default Ethereum. |
+| **Peg scope** (Stablecoin supply) | **USD** or **All pegs**. |
+
+The ⓘ hover notes that USD supply and value locked include valuation effects, so a move can come from price as well as flows.
+
+| State | What you see |
+|---|---|
+| Load failed | **Network history unavailable** |
+| Chain not found | **No data for this scope** |
+
+**Links:** own scope. No sign-in.
+
+**Use it to** see whether money is moving onto or off a chain.
+
+### Polymarket Chart
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6893-14914.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6893-14914.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Event and price odds, with settlement rules.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+Probability curves from crypto prediction markets on Polymarket: recurring up-or-down rounds and price-target events. It opens on the BTC Up / Down 5-minute round. A tab holds up to **2**.
+
+| Part | What it does |
+|---|---|
+| Market picker | Press the title: **Choose a crypto market**. Search "Search coins and events…", pick **Recurring rounds** or **Targets & events**, and filter by **All**, BTC, ETH, SOL, XRP or DOGE. |
+| Round duration | **5m**, **15m** or **1h** for rounds. Events show **1H**, **24H** or **7D** of history instead. |
+| **Outcomes** | **Displayed outcomes**: choose which outcomes to draw, 1 to 6. |
+| **Fit** | Fits the curves to the pane. |
+| **Rules** | **Resolution rules · original text**: how the market settles. |
+| Countdown | **Remaining** for a round, **Ends** for an event. |
+
+A round auto-advances to the next round of the same coin and duration. The ⓘ hover notes these are traded contract probabilities, not coin prices or certain forecasts.
+
+| State | What you see |
+|---|---|
+| History failed | **Unable to load probability history.** |
+| New market | **No observed history yet.** |
+| Connection failed | **Unable to connect to this market.** |
+
+**Links:** own scope, with its own market picker. No sign-in.
+
+**Use it to** read what traders are paying for a price outcome over the next few minutes or days.
+
+<CardGroup cols={2}>
+  <Card title="Derivatives widgets" icon="arrow-right" href="/widgets/derivatives">Funding, open interest, long/short ratio and liquidity.</Card>
+  <Card title="Ask about a widget" icon="sparkles" href="/island/asking">Right-click a widget title and choose Ask about it.</Card>
+</CardGroup>

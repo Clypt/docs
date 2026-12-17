@@ -1,0 +1,134 @@
+---
+title: "Find traders to copy"
+description: "Browse, filter and compare the Hyperliquid traders on the Copy page, read their full record and understand every figure before you copy."
+sidebarTitle: "Find traders"
+---
+
+The **Copy Trade** page lists active Hyperliquid traders you can copy, with every figure read from each wallet's own account. You can browse, filter, open any trader's full record and preview a copy at your size without signing in. Starting a copy asks you to sign in.
+
+<Frame caption="The Copy page: featured traders at the top, then every listed trader with group and style filters, search, and grid or list view.">
+  <img src="/images/copy/copy.webp" alt="The Copy page with a featured trader carousel, the All traders tab, filter chips and trader cards" />
+</Frame>
+
+## Who is on the list
+
+The list holds two kinds of Hyperliquid wallets: **Whales** (the largest accounts) and **Top traders** (the best recent PnL). Each one has traded in the last 7 days.
+
+- A wallet leaves the list when its own 30-day return turns negative, or its 7-day return falls to −15% or lower.
+- It can come back after 3 days, once its 30-day return is +5% or more and its 7-day return is better than −5%.
+- Card figures are read again within the hour.
+- When a trader you copy leaves the list, your copy keeps running and you decide whether to keep it. See [When a trader leaves the list](/copy/start-and-manage#when-a-trader-leaves-the-list).
+
+Past results don't predict future results. The page says so in its footer, and so do we.
+
+## The page, top to bottom
+
+**Featured traders.** The top three traders by 30-day Copy score, in a carousel under "Trade alongside top traders. At your size. Stop anytime." Featured cards show 30-day PnL in place of equity.
+
+**Tabs.** **All traders** shows how many traders are listed. **My copies** shows how many of your copies are running or paused. While you have copies, the right side of the tab bar shows:
+
+| Figure | What it means |
+|---|---|
+| **Copying 1/2** | Copies running or paused, out of your limit of 2. |
+| **Result** | What your running and paused copies have made or lost together: each copy wallet's value now, minus what you moved in. |
+| **In use** | Margin held by open positions, out of what your copies are worth now. |
+
+## Filter and sort
+
+| Control | Options |
+|---|---|
+| Trader group | **All**, **Whales**, **Top PnL**, **Stocks** (wallets that trade stock perps) |
+| Trading style (pick any) | **Short-term**: average hold under 24 hours. **Swing**: 1 to 7 days. **Mid-term**: 7 to 30 days. **Long-term**: 30 days or more. Hover a chip to see how many traders it holds. |
+| Search | **Name or address**. <kbd>Esc</kbd> clears it. |
+| View | **Grid view** or **List view**. Your choice is remembered. |
+
+The **Filters** button opens the rest. It stays lit while anything is changed from its default.
+
+| Filter | Options | Default |
+|---|---|---|
+| **Period** | **7D**, **30D**, **All** | 30D |
+| **Sort** | **Copy score**, **ROI**, **PnL**, **Smallest drawdown**, **Winning days**, **Account size**, **Copiers**, **Most new positions** | Copy score |
+| **Account** | Any, \$1M+, \$10M+, \$50M+ | Any |
+| **Max drawdown** | Any, Under 10%, Under 20%, Under 30% | Any |
+| **Winning days** | Any, 50%+, 60%+, 70%+ | Any |
+| **Seats available** | Hides traders whose seats are all taken | Off |
+
+**Reset** clears everything except the trader group. If nothing matches, **Clear filters** brings the list back.
+
+## Trader cards
+
+Each card shows the trader's name or shortened address, up to five of the markets they trade, a **Whale** or **Top trader** tag and their style. "Last trade 3h ago" says when they last opened or closed a position.
+
+The body shows **ROI** for the chosen period, **Equity** and a PnL curve. The footer shows **Max drawdown**, **Winning days**, **Copy score** (a 0–100 bar), **Avg hold** (for example "6.5h" or "3.2d") and **New positions** (for example "4/wk").
+
+| Button | When |
+|---|---|
+| **Copy** | Opens the copy settings. See [Start a copy](/copy/start-and-manage#start-a-copy). |
+| **Manage copy** | You already copy this trader. |
+| **Seats full** | Every seat is taken. Each trader has 100 seats, and one opens when someone stops copying. |
+
+**List view** shows the same traders as rows: **Trader**, **ROI · 30D**, **Equity** with a sparkline, **Assets**, **Style**, **Drawdown**, **Score** and the button.
+
+## What the numbers mean
+
+| Figure | Meaning |
+|---|---|
+| **PnL** | The change in the wallet's value over the period, with deposits and withdrawals taken out. It includes open positions, so unrealized gains and losses count. |
+| **ROI** | That PnL divided by the wallet's value at the start of the period. |
+| **Equity** | The wallet's account value now. |
+| **Max drawdown** | The largest fall from a high in the period, as a share of the account's value at that high. |
+| **Winning days** | The share of the last 30 days (UTC) that ended with a gain, counting only days the value changed. |
+| **Avg hold** | How long a position is held: the median, weighted by the money in each position. |
+| **New positions** | How often the trader opens a new position. A copy that doesn't take their open positions starts with the next one, so a slow pace means a long wait. |
+| **Copiers** | How many people copy this trader, out of 100 seats. |
+
+Account value and PnL are the figures Hyperliquid publishes for the wallet, and can include its spot and vault holdings.
+
+### Copy score
+
+The Copy score, from 0 to 100, estimates how well a trader's results would survive being copied. It adds up five parts:
+
+| Part | Up to | What earns points |
+|---|---|---|
+| **Return** | 25 | ROI for the period. Full marks from 80%. Above 300% it counts for less, because returns that high usually come from deposits or extreme leverage. |
+| **Profit per trade** | 30 | Profit per dollar traded. A copy always fills a little worse than the trader, so a thin edge per trade doesn't survive copying. |
+| **Easy to follow** | 20 | How fast the trader turns over their account. Slow enough is easy to follow; a wallet that trades its equity many times over is hard for a copy to keep up with. |
+| **Account size** | 10 | Account equity, from \$100,000 to \$10M. |
+| **Winning days** | 15 | Recent winning days, from 40% to 65%. Counted only with enough history. |
+
+A part with no data is left out and the others are scaled up, so a trader isn't marked down for figures that aren't available. With fewer than two parts known, there is no score. A score of 70 or more is shown as high.
+
+## Look closer at a trader
+
+Press a card's name or performance area to open a quick profile beside the list. It shows:
+
+- **Trading PnL** with ROI and a curve you can switch between **7D**, **30D** and **All**.
+- **Activity**: tabs for **Positions**, **Closed trades** and **Open orders**. The first three rows show, then **View all**.
+- **Returns** for 7D, 30D and All, a **Trading profile** (Equity, PnL, Max drawdown, Winning days, **Profit factor**) and **Trading style** (Style, Avg hold, New positions, **Orders a day**, **Leverage**).
+- **View full profile**, and the **Copy** button.
+
+### The full trader profile
+
+**View full profile** opens the full record in a dialog. So does any wallet address you click anywhere in Clypt: in a table, on a chart, in an Island answer or on a copy card. The page address updates while it's open, so you can share a link to the trader.
+
+| Part | What it shows |
+|---|---|
+| Header | The name or address with a copy button, when the data was captured, a refresh button, and **Copy** if the trader is on the list. |
+| Tiles | **Period PnL · 7D** with ROI and max drawdown; **Unrealized PnL** with how many positions are in profit or loss and the share of margin; **Direction bias** (for example "Long 72%"); **Position leverage**. |
+| Chart | **PnL** or **Account value**, over **1D**, **7D** (the default), **30D** or **ALL**. |
+| Tabs | **Positions**, **Open orders**, **Fills**, **Closed trades** (net result after fees, held time, closing time), **Spot balances**, and **Realized by market** when there is data. |
+| **Risk now** | Account leverage, margin usage (highlighted at 80% or more), direction and open positions. |
+| **Analysis** | Trading style, average and median hold, longest win streak and fills per week. |
+| **Account details** | Equity, withdrawable, position margin, all-time PnL, volume and max drawdown for the period, and perp exposure. |
+| **Recent closes** | Win rate, average win and loss per fill, profit factor and fees paid, from the latest fills. Not a lifetime record. |
+
+**Capture times and basis** at the bottom explains when each part was read and what it includes. Close the dialog with ✕, <kbd>Esc</kbd> or a press outside it. Opening it never adds a widget to your workspace.
+
+## Find traders from Island
+
+You can also ask Island, for example "Who are the best BTC traders to copy this month?". The Traders specialist answers with wallets you can open. See [What to ask](/island/what-to-ask).
+
+<CardGroup cols={2}>
+  <Card title="Start and manage a copy" icon="play" href="/copy/start-and-manage">Fund a copy wallet, size the copy, then pause, edit or stop it.</Card>
+  <Card title="Positions" icon="table-list" href="/trading/positions">Where copy positions appear in the terminal.</Card>
+</CardGroup>

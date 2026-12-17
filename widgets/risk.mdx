@@ -1,0 +1,224 @@
+---
+title: "Risk widgets"
+description: "My assets, Position risk, Stress test, Trade calculators and Trading review: your account's size, exposure and track record."
+sidebarTitle: "Risk"
+---
+
+The Risk section is about your own account: what you hold, how close it is to liquidation, what a price shock would do, the math before a trade, and how your closed trades went. Everything here reads your account, so sign in first. The one exception is **Trade scenarios**, which is plain arithmetic and works signed out.
+
+### My assets
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6893-15135.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6893-15135.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Total assets, period PnL and drawdown.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+Everything you hold in one number, and how it changed.
+
+| Part | What it shows |
+|---|---|
+| **Total assets** | Your Perps account, your copy wallets and your Spot wallet added up. |
+| Composition bar | **Perps**, **Copy 1**, **Copy 2** and **Spot** shares of the total. |
+| **Deposit** / **Move funds** | Open the deposit and transfer windows. See [Deposit](/funds/deposit) and [Withdraw and transfer](/funds/withdraw-and-transfer). |
+
+| Control | Options |
+|---|---|
+| **Chart view** | **PnL**, **Value**, **Drawdown**. |
+| **Period** | **1D**, **7D**, **1M** (default), **All**. |
+
+| Figure | Meaning |
+|---|---|
+| **Period PnL** | Profit or loss over the period. |
+| **Max drawdown** | The deepest fall from the period's high. |
+| **Net deposits** | Deposits minus withdrawals, with the amount withdrawn under it. |
+| **Available** | What you can withdraw now, with the amount held as margin under it. |
+
+The chart, period PnL and drawdown cover Perps and copy wallets. Spot has no history yet. Deposits and withdrawals are not counted as PnL.
+
+| State | What you see |
+|---|---|
+| Signed out | **Sign in to see your assets** |
+| No wallet yet | **Connect your wallet to see your assets** |
+| Short history | **Not enough history for this period** |
+| Load failed | **Could not load the history** |
+
+**Links:** own scope. Sign-in.
+
+**Use it to** see your whole balance and how the period went, in one place.
+
+### Position risk
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/9100-0010.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/9100-0010.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Exposure, leverage and room to liquidation.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+Every open perp position in your account and your copy wallets, ranked by how close each is to liquidation. Spot is not included. It never follows the chart.
+
+| Figure | Meaning |
+|---|---|
+| **Total exposure** | Long and short notional added up, split as "Long … · short …". |
+| **Effective leverage** | Total exposure over what your Perps account and copy wallets are worth. |
+| **Margin used** | Margin held by open positions. |
+| **Nearest liquidation** | The position closest to its liquidation price, and that price. |
+
+With no open positions, the last two read **Available** and **Resting orders** instead.
+
+| Column | What it shows |
+|---|---|
+| **Market** | The market and side. |
+| **Size** | Position size. |
+| **PnL** | Unrealized profit or loss. |
+| **To liquidation** | Distance to the liquidation price as a bar and a percentage, with the price. Under 5% is marked critical; under 15% is marked near. |
+| **Stop** | Your stop: its price, a count such as "2 set", **Set**, **With trader** for a copied position, or **None**. |
+
+**If the price moves** tests a price change on your positions:
+
+| Control | What it does |
+|---|---|
+| **Price change from mark** | A slider from −10% to +10% in 0.5% steps. |
+| **Reset to mark** | Back to 0%. |
+| **Scenario for** | **All positions** or one position. |
+| **Estimated PnL** | The result at that price, and the change from now. Fees and funding are left out. |
+
+| State | What you see |
+|---|---|
+| Signed out | **Sign in to see position risk** |
+| No positions | **No open positions** |
+| No wallet yet | **Connect your wallet to see position risk** |
+| Load failed | **Could not load positions** |
+
+**Links:** own scope. Sign-in.
+
+**Use it to** find the position nearest to liquidation and see whether it has a stop.
+
+### Stress test
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14083.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14083.svg" alt="" /></div>
+  <div><p className="cl-spec-line">What a price shock would do to your account.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+What a sudden price move would do to your account. It has no inputs.
+
+| Figure | Meaning |
+|---|---|
+| **Account equity** | Your account value, with the number of open positions. |
+| **PnL at −10%** / **PnL at +10%** | Profit or loss if every market moved 10% at once. The sub-line reads **Price-only PnL**, or how many positions would hit liquidation. |
+
+The chart draws one curve per position plus a **Net PnL** line, for moves from −50% to +50%. A curve stops where that position would liquidate. The ⓘ hover notes that the shocks move every price by the same share, count price only, and leave out fees, funding and how a liquidation would actually fill.
+
+| State | What you see |
+|---|---|
+| Signed out | **Sign in to stress-test your positions** |
+| No positions | **No open positions** |
+
+**Links:** own scope. Sign-in.
+
+**Use it to** check how much a sharp market-wide move would cost and which positions would go first.
+
+### Trade calculators
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6886-13839.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6886-13839.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Position size from your stop, margin and liquidation math.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Three calculators. Pick one in the drawer: each view you add is its own widget.
+
+| View | What it works out | Sign-in |
+|---|---|---|
+| **Trade scenarios** | Position size from your entry, stop and risk, plus averaging, split entries and break-even. | No |
+| **Reported liquidation distance** | Distance from the mark price to the liquidation price the exchange reports for your position. | Yes |
+| **Add isolated margin** | What adding margin does to an isolated position's liquidation price. | Yes |
+
+All three follow the chart: they use its market and, for the last two, your position in it.
+
+**Trade scenarios**
+
+| Control | Options |
+|---|---|
+| **Calculation** | **Risk size**, **Average down**, **Average up**, **Split entry**, **Break-even**. |
+| **Position side** | **Long** or **Short**. |
+
+| Calculation | Inputs | Results |
+|---|---|---|
+| **Risk size** | **Entry price · USD**, **Stop price · USD**, **Maximum price loss · USD** | **Position quantity**, **Position notional**, **Loss at stop, before costs** |
+| **Average down** / **Average up** | **Entry price · USD**, **Current quantity · coin**, **New price · USD**, **Add quantity · coin** | **Average entry**, **Total quantity**, **Added notional** |
+| **Split entry** | **Entry price · USD**, **Last entry price · USD**, **Budget · USD**, **Number of entries** (2–20) | **Notional per entry**, **Average entry**, **Total quantity**, **Entries** |
+| **Break-even** | **Entry price · USD**, **Entry fee · %**, **Exit fee · %** | **Break-even price**, **Price change** |
+
+The plot appears once every input is filled ("Enter the values to draw the scenario" until then). **Review in order ticket** opens an order draft with these numbers: "Draft opened. Review size, side and stop before placing an order."
+
+| Error | Message |
+|---|---|
+| Stop on the wrong side | "A long stop must be below entry; a short stop must be above." |
+| Entries out of range | "Use 2–20 whole entries." |
+| Fee out of range | "Enter a fee from 0% to below 100%." |
+
+**Reported liquidation distance** shows **Mark price**, **Reported liquidation** and **Distance to liquidation** for your position in the chart's market, with a curve. It notes that funding and other cross-margin positions can change the reported level.
+
+| State | What you see |
+|---|---|
+| Signed out | **Sign in to inspect reported liquidation** |
+| No position | "No open BTC position" (with the chart's market) |
+
+**Add isolated margin** works on an isolated position in the chart's market.
+
+| Part | What it does |
+|---|---|
+| **Add margin · USD** | Type an amount, or press **\$100**, **\$250**, **\$500** or **Max**. |
+| Results | **Price move to liquidation**, **Margin**, **Effective leverage** and **Estimated liq. price**, with the curve **Estimated liquidation by added isolated margin**. |
+
+| State | What you see |
+|---|---|
+| Signed out | **Sign in to simulate isolated margin** |
+| No position | "Select an open position to simulate adding margin." |
+| Cross position | "Cross margin is shared across the account. This control models isolated margin." |
+| Amount too high | "Scenario exceeds currently withdrawable collateral." |
+
+To actually add or remove margin, press the **Margin** cell of the position in [Positions & activity](/widgets/trading#positions-activity).
+
+**Use it to** size a trade from your stop before you place it, and check how far your liquidation price is.
+
+### Trading review
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6886-13840.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6886-13840.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Win rate, average win and loss, and patterns.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span><span className="cl-tag cl-tag-sign">Sign-in</span></div></div>
+</div>
+
+How your closed trades went. A position from open to close counts as one trade.
+
+| Control | Options |
+|---|---|
+| **Analysis view** | **Result**, **Calendar**, **By market**, **Hours**, **Wins vs losses**, **Long vs short**, **Recent fills**. |
+| **Review period** | **7D**, **30D** (default), **90D**, **All**. Hidden on **Calendar**. |
+| **Whose trades** | **All trades**, **My own**, **Copied**. Shown only if you have copied trades. |
+
+| View | What it shows |
+|---|---|
+| **Result** | **Net PnL** for the period, **Win rate**, **Avg win**, **Avg loss**, **Per trade**, **Avg hold**, **Avg leverage**, **Best** and **Worst**, with PnL bars for each closed trade, day or week. |
+| **Calendar** | A month of days coloured by result, with **Days in profit**, **Best day** and **Worst day**. **Previous month** / **Next month** move between months. |
+| **By market** | **Earned the most**, **Lost the most**, **Traded the most**, and a table of **Market · trades**, **Net PnL**, **Win rate**, **Per trade** and **Avg hold**. |
+| **Hours** | **Net PnL by local hour**, with **Best hour**, **Worst hour** and **Busiest hour**. |
+| **Wins vs losses** | **Winners** against **Losers**: average, total, largest and hold time, plus **Current run**, **Longest win run**, **Longest loss run** and **Stop set at entry**. |
+| **Long vs short** | Win rate, per-trade result and averages for longs against shorts. |
+| **Recent fills** | Fills of your own orders. One line per order; an order filled in parts shows its average price. |
+
+Your own trades are counted after fees and funding; copied trades before fees. It counts the latest 500 of your own trades and 1,000 copied. Times are your local time.
+
+| State | What you see |
+|---|---|
+| Signed out | **Sign in to see your trade review** |
+| Quiet period | **No closed trades in this period** |
+| Load failed | **Review unavailable** |
+
+**Links:** own scope. Sign-in.
+
+**Use it to** find which markets, hours and habits make or lose you money.
+
+<CardGroup cols={2}>
+  <Card title="All widgets" icon="grid-2" href="/widgets/overview">The full gallery and what each tag means.</Card>
+  <Card title="Positions" icon="list" href="/trading/positions">Close, set TP/SL and adjust margin.</Card>
+</CardGroup>

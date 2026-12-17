@@ -1,0 +1,151 @@
+---
+title: "Derivatives widgets"
+description: "Funding, Open interest, Hyperliquid Long/Short Trader Ratio and Orderbook Liquidity Delta: views, controls and coverage."
+sidebarTitle: "Derivatives"
+---
+
+The Derivatives section shows what holding a perp costs and how crowded it is: funding across venues and over time, open interest and its change, how many traders lean long, and how the resting book is tilted. None of these widgets needs sign-in.
+
+Views marked as market data charts share one set of controls, settings and empty states, described in [Market data charts](/widgets/overview#market-data-charts). Which markets each one covers is listed under [Coverage](#coverage) at the end of this page.
+
+### Funding
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6886-13836.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6886-13836.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Funding across venues, settled funding and history.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Four views of funding. Pick one in the drawer: each view you add is its own widget.
+
+| View | What it shows | Links |
+|---|---|---|
+| **Funding Comparison** | The current funding forecast for the market at Binance, Hyperliquid and Bybit, side by side. | Follows chart |
+| **Funding history** | Funding that was actually settled, and which side paid. | Follows chart |
+| **Funding Rate History** | Funding on each exchange over time. A market data chart. | Follows chart |
+| **Funding Rate** | Funding now, coin by coin, as a heatmap. A market data chart. | Market-wide |
+
+**Funding Comparison**
+
+| Part | What it does |
+|---|---|
+| **Funding basis** | **1H**, **8H** (default) or **APR**. Every venue is shown on the same basis. |
+| Venue rows | Each venue's rate, its settlement interval (for example "8h interval") and the countdown to the next settlement ("next 03:12:45"). |
+
+The ⓘ hover notes the rates are forecasts scaled to one basis, not settled cost or yield. Positive means longs pay; negative means shorts pay.
+
+| State | What you see |
+|---|---|
+| No venue reports this market | "No funding observations for …", with "Change the instrument on the linked chart." |
+| Load failed | **Funding unavailable** |
+
+**Funding history**
+
+| Control | Options |
+|---|---|
+| **Funding venue** | **Hyperliquid** or **Binance**. |
+| Window | **24H**, **3D**, **7D**. |
+
+The plot, **Settled funding**, draws one bar per settlement: above zero longs paid, below zero shorts paid.
+
+| Figure | Meaning |
+|---|---|
+| **Window total** | Funding summed over the window, from the long side. |
+| **Annualized** | The window's rate scaled to a year, with the number of settlements. |
+| **Payer · long / short** | How many settlements each side paid. |
+
+**Widget settings:** **History hours** (1h, 4h, 8h, 24h, 72h, 168h) and **Venue** (Hyperliquid, Binance).
+
+| State | What you see |
+|---|---|
+| Nothing settled | **No settlements in this window**, with "Try a longer window or another venue." |
+| Gaps | "Some settlements are missing. The window total is unavailable." |
+| Load failed | **Funding history unavailable** |
+
+Binance does not list stock perps, so pick **Hyperliquid** for those.
+
+**Use it to** compare what a position costs to hold on each venue, and check who has been paying.
+
+### Open interest
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6893-15135.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6893-15135.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Open contracts over time, with volume and change.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+Five views of open contracts. Pick one in the drawer: each view you add is its own widget.
+
+| View | What it shows | Links |
+|---|---|---|
+| **Market open interest** | Money held in open contracts on Hyperliquid over time, in USD. | Follows chart |
+| **Open Interest & Volume** | Open contracts and volume together, with price. A market data chart. | Follows chart, crypto |
+| **Exchange open interest** | Open contracts on each exchange for the same stock. A snapshot, not a history. | Follows chart, stock perps |
+| **Exchange turnover** | Volume traded on each exchange for the same stock. A snapshot, not a history. | Follows chart, stock perps |
+| **Open Interest Change (%)** | Where contracts were opened or closed, coin by coin, as a heatmap. A market data chart. | Market-wide |
+
+**Market open interest**
+
+| Part | What it does |
+|---|---|
+| Window | **24H**, **3D**, **7D**. |
+| **Open interest** | The latest value in USD. |
+| **Change** | The change over the window, for example **Change · 24H**. The sub-line shows the change in coin units, or "Includes price repricing" when only the USD figure is known. |
+| **High / low** | The range over the window. |
+
+**Widget settings:** **History** (1h, 4h, 24h, 72h, 168h).
+
+The ⓘ hover notes that open interest counts both sides, in USD at the price of the time. It moves with price and does not tell new longs from new shorts.
+
+| State | What you see |
+|---|---|
+| No readings | **No market OI observations for this window**, with "Try a longer window." |
+| Load failed | **Market OI history unavailable** |
+
+**Use it to** tell whether a move is being joined by new positions or driven by positions closing.
+
+<span id="long-short-ratio" className="cl-anchor">.</span>
+
+### Hyperliquid Long/Short Trader Ratio
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14059.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14059.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Traders long against traders short.</p><div className="cl-tile-tags"><span className="cl-tag">Own scope</span></div></div>
+</div>
+
+The number of Hyperliquid traders holding longs against those holding shorts, over time. It counts accounts, not position size. A market data chart, collected hourly, with the [shared controls](/widgets/overview#market-data-charts).
+
+**Links:** market-wide. The reading does not change with the chart. No sign-in.
+
+**Use it to** see when the crowd is leaning hard one way.
+
+### Orderbook Liquidity Delta
+
+<div className="cl-spec">
+  <div className="cl-spec-art"><img className="cl-only-light" src="/images/widgets/thumbs/6892-14058.svg" alt="" /><img className="cl-only-dark" src="/images/widgets/thumbs/dark/6892-14058.svg" alt="" /></div>
+  <div><p className="cl-spec-line">Bids against asks resting near price.</p><div className="cl-tile-tags"><span className="cl-tag">Follows chart</span></div></div>
+</div>
+
+The balance between bids and asks resting near price for the linked market, over time. A market data chart, collected hourly, with the [shared controls](/widgets/overview#market-data-charts).
+
+**Links:** follows the chart, for 21 crypto markets (see [Coverage](#coverage)). No sign-in.
+
+**Use it to** see whether resting liquidity is building under price or above it.
+
+## Coverage
+
+Market data charts that follow the chart only cover the markets they are collected for. On any other market they show "*market* is not available in this widget" and ask you to change the market on the linked chart.
+
+| Chart | Markets |
+|---|---|
+| **Funding Rate History** | 20 crypto markets and 20 stock perps (lists below). |
+| **Open Interest & Volume** | The 20 crypto markets. |
+| **Exchange open interest**, **Exchange turnover** | The 20 stock perps. |
+| **Orderbook Liquidity Delta** | The 20 crypto markets and ETC. |
+| **Funding Rate**, **Open Interest Change (%)**, **Hyperliquid Long/Short Trader Ratio** | Market-wide: one reading for every market. |
+
+- **Crypto:** AAVE, ADA, AVAX, BCH, BNB, BTC, DOGE, DOT, ENA, ETH, HYPE, LINK, LTC, NEAR, SOL, SUI, TRX, UNI, XRP, ZEC.
+- **Stock perps:** AAPL, AMD, AMZN, COIN, CRCL, GOOGL, HOOD, INTC, KIOXIA, META, MSFT, MU, NVDA, ORCL, PLTR, SKHX, SKHY, SMSN, SNDK, TSLA.
+
+<CardGroup cols={2}>
+  <Card title="Liquidations widgets" icon="arrow-right" href="/widgets/liquidations">Heatmap, liquidation map, history and price distribution.</Card>
+  <Card title="Market data charts" icon="chart-line" href="/widgets/overview#market-data-charts">The range, settings and states every market data chart shares.</Card>
+</CardGroup>

@@ -1,0 +1,107 @@
+---
+title: "Clypt Island"
+description: "The secretary built into the terminal. Ask it anything about the market, hand it something to watch, and get the order ready when you decide."
+sidebarTitle: "Overview"
+---
+
+Island is the black pill at the top of the terminal. Press it or <kbd>⌘K</kbd> and type in plain language. It answers with a verdict first and the evidence underneath, watches what you hand off, and prepares orders for you to review. **It never trades for you.** Every order still needs your press.
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/pill.webp" alt="The Island pill reading Ask or Hand off with the ⌘K shortcut" /></div><div className="cl-shot-cap"><b>At rest.</b> The pill reads <b>Ask or Hand off</b>. Press it, or press <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd> on Windows).</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-proposal.webp" alt="An Island card showing how it read a price alert, with Edit and Looks right buttons" /></div><div className="cl-shot-cap"><b>Handing off.</b> Ask for an alert and Island shows how it read it. Press <b>Looks right</b> and it starts watching.</div></div>
+</div>
+
+## What you can do with it
+
+<CardGroup cols={2}>
+  <Card title="Ask about the market" icon="message" href="/island/asking">Why something moved, who is positioned where, what a release means for your position.</Card>
+  <Card title="Read an answer" icon="file-lines" href="/island/answers">Verdict first, then the evidence. The charts and books it read open in their own workspace tab.</Card>
+  <Card title="Hand off an alert" icon="bell" href="/island/alerts">Prices, releases, whale wallets and indicators. Confirm once and Island watches.</Card>
+  <Card title="Study a chart" icon="chart-line" href="/island/chart-studies">Ask for trend lines, support and resistance or Fibonacci, and Island draws them on your chart.</Card>
+  <Card title="Run the terminal" icon="sliders" href="/island/terminal-control">Switch markets, add widgets, change the theme or open a workspace by asking.</Card>
+  <Card title="Prepare an order" icon="receipt" href="/island/orders">Island fills the order ticket for you to review. Nothing is sent until you press.</Card>
+</CardGroup>
+
+## One secretary, a crew of eight
+
+Behind the pill, Island is a coordinator named **Clypt** with eight specialists. You never have to choose one. Ask your question and Clypt brings in whoever it needs. You can also address one directly by typing `@` at the start of a message, for example `@traders who is long SOL?`.
+
+<div className="cl-crew">
+  <div className="cl-agent" data-role="watch"><div className="cl-agent-head"><div className="cl-agent-name">Market</div><div className="cl-agent-role">Always watching</div></div><div className="cl-agent-body">Price moves, funding and liquidations for the markets you choose.</div></div>
+  <div className="cl-agent" data-role="watch"><div className="cl-agent-head"><div className="cl-agent-name">Positions</div><div className="cl-agent-role">Always watching</div></div><div className="cl-agent-body">Your open positions. Warns you before liquidation gets close.</div></div>
+  <div className="cl-agent" data-role="watch"><div className="cl-agent-head"><div className="cl-agent-name">News</div><div className="cl-agent-role">Always watching</div></div><div className="cl-agent-body">Economic releases, earnings and headlines for the markets that matter to you.</div></div>
+  <div className="cl-agent" data-role="watch"><div className="cl-agent-head"><div className="cl-agent-name">Alerts</div><div className="cl-agent-role">Always watching</div></div><div className="cl-agent-body">Every condition you hand off, until it happens or expires.</div></div>
+  <div className="cl-agent" data-role="work"><div className="cl-agent-head"><div className="cl-agent-name">Research</div><div className="cl-agent-role">Works when asked</div></div><div className="cl-agent-body">Researches your question with sources, charts and tables. Answers under the name Clypt.</div></div>
+  <div className="cl-agent" data-role="work"><div className="cl-agent-head"><div className="cl-agent-name">Chart</div><div className="cl-agent-role">Works when asked</div></div><div className="cl-agent-body">Draws studies on your chart and reads the windows you circle.</div></div>
+  <div className="cl-agent" data-role="work"><div className="cl-agent-head"><div className="cl-agent-name">Traders</div><div className="cl-agent-role">Works when asked</div></div><div className="cl-agent-body">Knows the big wallets: who holds what, who to copy, what a wallet is doing.</div></div>
+  <div className="cl-agent" data-role="work"><div className="cl-agent-head"><div className="cl-agent-name">Coach</div><div className="cl-agent-role">Works when asked</div></div><div className="cl-agent-body">Points out risk in how you trade, such as a missing stop or too much size.</div></div>
+</div>
+
+When the room is empty, its status line reads **Crew of eight, standing by**.
+
+## Three sizes: pill, card and room
+
+Island changes size with what it is doing. It stays small while it works so you can keep trading, and grows only when there is something to read or confirm.
+
+<div className="cl-stages">
+  <div className="cl-stage">
+    <div className="cl-stage-art"><span className="cl-mini-pill"><i style={{width:'14px'}}>.</i><i style={{width:'60%'}}>.</i></span></div>
+    <div className="cl-stage-n">1 · Pill</div>
+    <p className="cl-stage-title">Working in the background</p>
+    <p className="cl-stage-body">After you send a question the pill reads <b>Working on it</b>. Live activity such as a close liquidation or an upcoming release also shows here.</p>
+  </div>
+  <div className="cl-stage">
+    <div className="cl-stage-art"><span className="cl-mini-card"><i>.</i><i style={{width:'90%'}}>.</i><i style={{width:'70%'}}>.</i></span></div>
+    <div className="cl-stage-n">2 · Card</div>
+    <p className="cl-stage-title">Something to read or confirm</p>
+    <p className="cl-stage-body">Short replies, alert confirmations, prepared orders and finished research open as a card under the pill. Press <kbd>Esc</kbd> or anywhere else to fold it back.</p>
+  </div>
+  <div className="cl-stage">
+    <div className="cl-stage-art"><span className="cl-mini-room"><i>.</i><i>.</i><i>.</i></span></div>
+    <div className="cl-stage-n">3 · Room</div>
+    <p className="cl-stage-title">The full conversation</p>
+    <p className="cl-stage-body">The chat room holds every message, research answer and follow-up. Open it with the pill, <kbd>⌘K</kbd> or <kbd>⌘J</kbd>.</p>
+  </div>
+</div>
+
+<div className="cl-shots">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-work.webp" alt="The Island card while a question is being worked on" /></div><div className="cl-shot-cap"><b>Working.</b> The card names what Island is reading. Close it and the work carries on in the pill.</div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/card-reply.webp" alt="A short reply card from Island" /></div><div className="cl-shot-cap"><b>Reply.</b> Quick answers land on a card with <b>Done</b> and a way into the chat.</div></div>
+</div>
+
+Sending from inside the room keeps the room open. Cards that need a decision, such as a prepared order or a refused request, still appear on the island so you can't miss them.
+
+## Live activity on the pill
+
+When something needs your attention, the pill shows it without opening. Hover for a moment, or press it, to open the matching card.
+
+| The pill shows | When |
+|---|---|
+| Liquidation distance | One of your positions is within 7% of its liquidation price. The figure turns red under 2%. |
+| Research progress | A research question is still running. |
+| Answer ready | A research answer finished while you were looking elsewhere. |
+| Release countdown | An economic release you follow is less than an hour away. |
+| Price target | A price you asked about is within 2% of the market. |
+
+<div className="cl-shots cl-shots-3">
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/live-risk.webp" alt="The pill showing a position close to liquidation" /></div><div className="cl-shot-cap"><b>Liquidation risk</b></div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/live-release.webp" alt="The pill counting down to an economic release" /></div><div className="cl-shot-cap"><b>Release countdown</b></div></div>
+  <div className="cl-shot"><div className="cl-shot-art"><img src="/images/island/live-near.webp" alt="The pill showing a price target close to the market" /></div><div className="cl-shot-cap"><b>Price near a target</b></div></div>
+</div>
+
+## On your phone
+
+On a phone there is no pill. A **Clypt** tab in the bottom bar takes its place. It turns green and breathes while Island works, shows a count of unread items up to **9+**, and opens the chat full screen. See [Phone](/mobile/phone).
+
+## What Island will not do
+
+- **Place, change or cancel an order without you.** It can fill the order ticket or show a plan with an order button. The press is always yours.
+- **Ask for keys or passwords.** Island refuses any request for a seed phrase, private key or password, and Clypt staff will never ask for them either.
+- **Promise outcomes.** Answers separate what the data shows from what is uncertain. When Island cannot support a claim, it says so.
+
+Read more in [Safety and privacy](/island/safety-and-privacy).
+
+<CardGroup cols={2}>
+  <Card title="Next: Asking Island" icon="arrow-right" href="/island/asking">Open the chat, attach a widget and follow up.</Card>
+  <Card title="Plans and credits" icon="receipt" href="/island/plans-and-credits">What a question costs and what is always free.</Card>
+</CardGroup>

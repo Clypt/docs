@@ -1,0 +1,154 @@
+---
+title: "Terminal control"
+description: "Everything Island can change in the terminal when you ask: widgets, tabs, charts, theme, pages and settings, and how each change is confirmed."
+sidebarTitle: "Terminal control"
+---
+
+Besides answering, Island can rearrange the terminal for you. Ask in plain words, such as "add the order book" or "switch to light mode", and it makes the change. It works with the same widgets, tabs and settings you use by hand, so anything Island adds you can move, edit or remove yourself.
+
+Island never places, changes or cancels an order this way. The closest it gets is filling the order ticket for you to review. See [Orders](/island/orders).
+
+## How a change is confirmed
+
+**From the room.** When you type the request in the chat, Island makes the change at once and answers with a short line, such as "Order book added" or "Switched to light mode." Your request stays in the chat above it. If the room is closed by then, the pill shows the same line for a moment.
+
+**From a card.** Some requests reach Island from a button on an island card rather than from a chat line. Those open a small action card first, so nothing changes until you agree. After you confirm, the pill flashes **Done**.
+
+<Frame caption="An action card. It says what will change; press the button to apply it, Cancel to drop it, or type below to adjust the request.">
+  <img src="/images/island/card-action.webp" alt="An Island action card reading Change appearance to light with Cancel and Apply change buttons" />
+</Frame>
+
+The action card's main button names the change:
+
+| Button | For |
+|---|---|
+| **Add to this page** | Adding a widget to the tab you are on |
+| **Add to a new page** | Adding a widget when the current tab can't take it |
+| **Open page** | Going to another page of Clypt |
+| **Apply change** | Theme and other settings |
+
+The box under the buttons reads **Reply or adjust your request…**. Type there to change the request before applying it, or close the card with ×.
+
+## Widgets
+
+Island adds regular widgets from the catalog, the same ones you would add from [Add widget](/workspace/add-widget). There are no special Island-only widgets. A widget it adds is set to the market you named, or to the one on your screen, and links like any widget you add by hand. See [Linking](/workspace/linking).
+
+| Ask | What happens |
+|---|---|
+| "Add the order book" | Adds that widget to the tab you are on. Reply: "Order book added". |
+| "Add the funding widget for ETH" | Adds it set to ETH. |
+| "Add widgets to check the market" | Island picks three to five widgets that fit the purpose and adds them together. Reply: "Order book and 3 more added". |
+| "Remove the news widget" | Removes it. Reply: "News removed". |
+| "Remove what you just added" | Removes exactly the set it added last. |
+| "How does this widget work?" (with a widget attached) | Explains the widget's controls and what it shows. Nothing changes. |
+
+When something gets in the way, Island says so in the chat instead:
+
+| Situation | Reply |
+|---|---|
+| The tab already has 24 widgets | "This page is full. Remove one widget and I will add it." |
+| Only some of a set fit | The reply ends with " · 2 did not fit" |
+| Two widgets of the same kind | "There are 2 Funding widgets here. Which one?", with a button per market |
+| No such widget on the tab | "There is no News widget on this page." |
+| A research tab | Widgets go to a new tab, since a research tab holds what Island read for that answer |
+
+Every tab is yours to change, **Standard** included.
+
+## Tabs
+
+| Ask | What happens |
+|---|---|
+| "Add the Portfolio Check tab" | Adds a ready-made tab. Reply: "Added the Portfolio Check tab." If that tab is already open, Island goes to it instead. |
+| "Open Whale Watch" | Goes to that tab: "Opened Whale Watch." If you are already there: "You are on Whale Watch." |
+| "Close this tab" | Closes the tab on screen: "Closed Whale Watch." |
+| "Make a tab for stocks" | Builds a new tab for the purpose, with up to 12 widgets grouped into panels and a chart first. The reply names the tab, its market and the widgets it chose. |
+
+Island keeps at least one tab open ("This is the last tab, so it stays open.") and stops at 24 tabs ("All 24 tabs are in use. Close one and I will add Portfolio Check."). For arranging tabs by hand, see [Arrange widgets](/workspace/arrange).
+
+## Charts
+
+Island works on the chart in the tab you are on. If no chart there shows the market you named, it switches the tab's main chart to that market; if you name a timeframe, it switches the interval too. Attach a chart with **Ask about** to point Island at one chart in particular.
+
+| Ask | What happens |
+|---|---|
+| "Draw support and resistance on ETH 4h" | Draws Island's study on the chart. See [Chart studies](/island/chart-studies). |
+| "Plot VWAP and EMA 20 on my chart" | Adds the indicators through the chart's own ƒx list. Reply: "BTC 1h · VWAP, EMA 20 added". |
+| "Remove MACD" | Removes that indicator. |
+| "Show liquidations on my BTC 1D chart" | Turns on the chart's liquidation map. The **LIQ** toggle under the chart turns it off. |
+| "Hide the drawings" or "Plain chart" | Hides drawings, indicators or both. A bar on the chart reads **Drawings hidden**, **Indicators hidden** or **Chart layers hidden**, with **Restore**. |
+| "Remove Island's lines on BTC" | Removes the studies Island drew. Reply: "Removed drawings from BTC." |
+
+**Indicators Island can add:** RSI, EMA, SMA and ATR with any period from 2 to 500, MACD (12/26/9), Bollinger Bands (20/2), VWAP, Stochastic, SuperTrend, OBV, Ichimoku, Volume and ADX. Up to four per request, on one market and one timeframe. For anything else, or other settings, use ƒx under the chart.
+
+Indicators go on a chart that already shows that market; Island doesn't switch the market for them. If none does, it replies "Open the ETH chart first. Other charts stayed unchanged." Hiding applies to all drawings on the chart, including the ones you drew yourself.
+
+The liquidation map covers crypto perpetual markets only. On a stock, Island replies that there is none and leaves the chart as it is.
+
+**Open chart** buttons on answers and cards also move your chart: they take you to a tab with a chart and set it to that market.
+
+## Pages, settings and theme
+
+Ask for a whole page and Island opens it. The reply is "Opened Copy trading.", for example.
+
+| Ask | Opens |
+|---|---|
+| "Open the terminal" | **Terminal** |
+| "Go to spot" | **Spot** |
+| "Open copy trading" | **Copy trading** |
+| "Show onchain" | **Onchain** |
+| "Show my performance" | **My performance** |
+| "Open my account" | **My account** |
+
+Ask for a setting or one section of your account, such as "where can I manage connected wallets?", and Island answers in the chat with a button that opens the right place. Buttons ending in → open a panel; buttons ending in ↗ go to another page.
+
+| Area | Buttons Island can offer |
+|---|---|
+| Account | **Profile settings** · **Security settings** · **Connected wallets** · **Plan and billing** · **Plan usage** · **Trading settings** · **Notification settings** · **Appearance** · **Privacy** |
+| Island | **Alert types and quiet hours** · **Telegram and browser delivery** · **Answer preferences** · **Order defaults** · **Morning brief settings** · **Remaining credits** |
+| History and inbox | **Chat history** · **Received alerts** · **Active tasks** |
+| Elsewhere | **Help center** ↗ · **Community** ↗ · **Fees and rewards** ↗ |
+
+"What are the fees?" is answered in the chat with the fee schedule and a button, **Open the fees page**. "Switch to dark mode" changes the theme at once: "Switched to dark mode."
+
+### Change a setting by asking
+
+Some settings can be changed right in the chat. Ask for the change, such as "turn off deposit alerts", and Island shows the matching switches, up to four at a time, set the way you asked. Check them and press **Save changes**. The button reads **Saved** after, or **Already set** when nothing would change.
+
+| Settings | Switches |
+|---|---|
+| Alert types | **Fills, take profit and stop loss** · **Copy trading updates** · **Deposits and withdrawals** · **Low credits** · **News on holdings** · **News on recently discussed markets** · **Market discovery** · **Funding cost alerts** · **Smart money alerts** · **Trade review** · **Weekly trading review** |
+| Order defaults | **Suggest a stop loss** · **Default ticket size** (**Ask me**, **\$100** or **Last order**). "Only the order ticket defaults change. No order is placed." |
+| Morning brief | **Briefing days** (**Every day** or **Weekdays**) · **Briefing time** (7, 8 or 9 AM) |
+
+The morning brief has to be on before its days and time can change: "Turn on the morning brief before editing its schedule." See [Briefings](/island/briefings).
+
+### Tell the crew what to bring you
+
+Standing instructions to a crew member work the same way. Each is confirmed in that member's voice, with a button to undo it.
+
+| Say | Changes |
+|---|---|
+| "Only tell me about BTC and ETH" | Market alerts narrow to those markets. |
+| "Market alerts for major coins only" | Market alerts cover the majors only. |
+| "No news about SOL" | News leaves SOL out. |
+| "Warn me at 8% from liquidation" | Moves the liquidation warning. The undo button, **Back to 5% · 2%**, restores the defaults. Warnings can be moved, not turned off. |
+| "Don't tell me about missing stops" | Coach stops that reminder. |
+
+## Wallets and trading permission
+
+- **Watch a wallet.** "Tell me when this wallet changes: 0x1234…abcd" or **Watch changes** on a wallet card. Reply: "Watching 0x1234…abcd. I'll tell you as soon as it opens, adds to, trims or closes a position." Undo with **Stop watching**. More in [Alerts](/island/alerts).
+- **Trading permission.** "How do I turn on trading permission?" brings the approval into the chat so you can grant it in one step.
+- **Prepare an order.** "Prepare a BTC long with 30% of my balance" fills the order ticket. You review and send it yourself. See [Orders](/island/orders).
+
+## When Island can't make the change
+
+Island answers in the chat instead of guessing:
+
+- It asks one short question when a request is ambiguous, such as which of two widgets to remove.
+- It says what is in the way, such as a full page, a missing chart ("Add a price chart to this tab.") or a chart that changed while it worked ("The chart changed. Try again on the visible chart.").
+- If it can't confirm the result, it says "I couldn't verify the requested change. Your chart is unchanged."
+
+<CardGroup cols={2}>
+  <Card title="Next: Chart studies" icon="arrow-right" href="/island/chart-studies">Trend lines, levels, TRACE and RECALL on your chart.</Card>
+  <Card title="Widgets overview" icon="grid-2" href="/widgets/overview">Every widget Island can add, by section.</Card>
+</CardGroup>

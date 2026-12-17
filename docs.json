@@ -1,147 +1,43 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "almond",
   "name": "Clypt",
   "colors": {
-    "primary": "#087657",
-    "light": "#52D9AF",
-    "dark": "#07684E"
-  },
-  "favicon": "/favicon.png",
-  "navigation": {
-    "languages": [
-      {
-        "language": "en",
-        "groups": [
-          {
-            "group": "Start here",
-            "pages": [
-              "index",
-              "terminal/start"
-            ]
-          },
-          {
-            "group": "Workspace",
-            "pages": [
-              "terminal/workspace",
-              "terminal/add-widgets",
-              "terminal/arrange",
-              "terminal/link-markets"
-            ]
-          },
-          {
-            "group": "Widget reference",
-            "pages": [
-              "terminal/widgets",
-              "terminal/trade-widgets",
-              "terminal/market-widgets",
-              "terminal/derivatives",
-              "terminal/liquidations",
-              "terminal/wallet-widgets",
-              "terminal/spot-widgets",
-              "terminal/risk-widgets"
-            ]
-          },
-          {
-            "group": "Island",
-            "pages": [
-              "terminal/assistant",
-              "terminal/chart-tools",
-              "terminal/alerts"
-            ]
-          },
-          {
-            "group": "Trading",
-            "pages": [
-              "terminal/trading",
-              "terminal/copy",
-              "terminal/manage-copy",
-              "terminal/solana"
-            ]
-          },
-          {
-            "group": "Funds and account",
-            "pages": [
-              "terminal/funding",
-              "terminal/withdrawals",
-              "terminal/transfers",
-              "terminal/account"
-            ]
-          }
-        ]
-      },
-      {
-        "language": "ko",
-        "groups": [
-          {
-            "group": "시작하기",
-            "pages": [
-              "ko/index",
-              "ko/terminal/start"
-            ]
-          },
-          {
-            "group": "작업 공간",
-            "pages": [
-              "ko/terminal/workspace",
-              "ko/terminal/add-widgets",
-              "ko/terminal/arrange",
-              "ko/terminal/link-markets"
-            ]
-          },
-          {
-            "group": "위젯 사용법",
-            "pages": [
-              "ko/terminal/widgets",
-              "ko/terminal/trade-widgets",
-              "ko/terminal/market-widgets",
-              "ko/terminal/derivatives",
-              "ko/terminal/liquidations",
-              "ko/terminal/wallet-widgets",
-              "ko/terminal/spot-widgets",
-              "ko/terminal/risk-widgets"
-            ]
-          },
-          {
-            "group": "Island 비서",
-            "pages": [
-              "ko/terminal/assistant",
-              "ko/terminal/chart-tools",
-              "ko/terminal/alerts"
-            ]
-          },
-          {
-            "group": "거래",
-            "pages": [
-              "ko/terminal/trading",
-              "ko/terminal/copy",
-              "ko/terminal/manage-copy",
-              "ko/terminal/solana"
-            ]
-          },
-          {
-            "group": "자금과 계정",
-            "pages": [
-              "ko/terminal/funding",
-              "ko/terminal/withdrawals",
-              "ko/terminal/transfers",
-              "ko/terminal/account"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "logo": {
-    "light": "/logo/logo_light.png",
-    "dark": "/logo/logo_dark.png",
-    "href": "https://clypt.ai"
+    "primary": "#06080B",
+    "light": "#F2F5F9",
+    "dark": "#06080B"
   },
   "background": {
     "color": {
-      "light": "#FEFEFF",
-      "dark": "#0E1218"
+      "light": "#FFFFFF",
+      "dark": "#0B0D10"
     }
+  },
+  "logo": {
+    "light": "/logo/logo-light.svg",
+    "dark": "/logo/logo-dark.svg",
+    "href": "https://clypt.ai"
+  },
+  "favicon": {
+    "light": "/logo/mark-light.svg",
+    "dark": "/logo/mark-dark.svg"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Clypt Geist",
+      "source": "/fonts/Geist-Medium.woff2",
+      "format": "woff2",
+      "weight": 500
+    },
+    "body": {
+      "family": "Clypt Geist",
+      "source": "/fonts/Geist-Regular.woff2",
+      "format": "woff2",
+      "weight": 400
+    }
+  },
+  "appearance": {
+    "default": "light"
   },
   "navbar": {
     "links": [
@@ -156,13 +52,342 @@
       "href": "https://clypt.ai/terminal"
     }
   },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "index",
+          "get-started"
+        ]
+      },
+      {
+        "group": "Clypt Island",
+        "pages": [
+          "island/overview",
+          "island/asking",
+          "island/answers",
+          "island/what-to-ask",
+          "island/terminal-control",
+          "island/chart-studies",
+          "island/alerts",
+          "island/briefings",
+          "island/inbox-and-telegram",
+          "island/orders",
+          "island/plans-and-credits",
+          "island/safety-and-privacy"
+        ]
+      },
+      {
+        "group": "Workspace",
+        "pages": [
+          "workspace/overview",
+          "workspace/add-widget",
+          "workspace/arrange",
+          "workspace/linking",
+          "workspace/chart"
+        ]
+      },
+      {
+        "group": "Widgets",
+        "pages": [
+          "widgets/overview",
+          "widgets/trading",
+          "widgets/market",
+          "widgets/derivatives",
+          "widgets/liquidations",
+          "widgets/smart-money",
+          "widgets/meme-spot",
+          "widgets/risk"
+        ]
+      },
+      {
+        "group": "Trading",
+        "pages": [
+          "trading/order-ticket",
+          "trading/positions",
+          "trading/spot",
+          "trading/fees"
+        ]
+      },
+      {
+        "group": "Copy trading",
+        "pages": [
+          "copy/find-traders",
+          "copy/start-and-manage"
+        ]
+      },
+      {
+        "group": "Funds and account",
+        "pages": [
+          "funds/deposit",
+          "funds/withdraw-and-transfer",
+          "account/overview"
+        ]
+      },
+      {
+        "group": "Phone and help",
+        "pages": [
+          "mobile/phone",
+          "help/faq"
+        ]
+      }
+    ]
+  },
   "footer": {
     "socials": {
       "x": "https://x.com/clyptai",
       "linkedin": "https://www.linkedin.com/company/clypt-ai"
     }
   },
-  "appearance": {
-    "default": "light"
-  }
+  "redirects": [
+    {
+      "source": "/terminal/start",
+      "destination": "/get-started"
+    },
+    {
+      "source": "/terminal/workspace",
+      "destination": "/workspace/overview"
+    },
+    {
+      "source": "/terminal/add-widgets",
+      "destination": "/workspace/add-widget"
+    },
+    {
+      "source": "/terminal/arrange",
+      "destination": "/workspace/arrange"
+    },
+    {
+      "source": "/terminal/link-markets",
+      "destination": "/workspace/linking"
+    },
+    {
+      "source": "/terminal/widgets",
+      "destination": "/widgets/overview"
+    },
+    {
+      "source": "/terminal/trade-widgets",
+      "destination": "/widgets/trading"
+    },
+    {
+      "source": "/terminal/market-widgets",
+      "destination": "/widgets/market"
+    },
+    {
+      "source": "/terminal/derivatives",
+      "destination": "/widgets/derivatives"
+    },
+    {
+      "source": "/terminal/liquidations",
+      "destination": "/widgets/liquidations"
+    },
+    {
+      "source": "/terminal/wallet-widgets",
+      "destination": "/widgets/smart-money"
+    },
+    {
+      "source": "/terminal/spot-widgets",
+      "destination": "/widgets/meme-spot"
+    },
+    {
+      "source": "/terminal/risk-widgets",
+      "destination": "/widgets/risk"
+    },
+    {
+      "source": "/terminal/assistant",
+      "destination": "/island/overview"
+    },
+    {
+      "source": "/terminal/chart-tools",
+      "destination": "/island/chart-studies"
+    },
+    {
+      "source": "/terminal/alerts",
+      "destination": "/island/alerts"
+    },
+    {
+      "source": "/terminal/trading",
+      "destination": "/trading/order-ticket"
+    },
+    {
+      "source": "/terminal/copy",
+      "destination": "/copy/find-traders"
+    },
+    {
+      "source": "/terminal/manage-copy",
+      "destination": "/copy/start-and-manage"
+    },
+    {
+      "source": "/terminal/solana",
+      "destination": "/trading/spot"
+    },
+    {
+      "source": "/terminal/funding",
+      "destination": "/funds/deposit"
+    },
+    {
+      "source": "/terminal/withdrawals",
+      "destination": "/funds/withdraw-and-transfer"
+    },
+    {
+      "source": "/terminal/transfers",
+      "destination": "/funds/withdraw-and-transfer"
+    },
+    {
+      "source": "/terminal/account",
+      "destination": "/account/overview"
+    },
+    {
+      "source": "/backtesting/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/competitive/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/data/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/engine/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/getting-started/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/operators/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/platform/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/roadmap/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/tutorials/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/quickstart",
+      "destination": "/get-started"
+    },
+    {
+      "source": "/glossary",
+      "destination": "/"
+    },
+    {
+      "source": "/development",
+      "destination": "/"
+    },
+    {
+      "source": "/ko/terminal/start",
+      "destination": "/get-started"
+    },
+    {
+      "source": "/ko/terminal/workspace",
+      "destination": "/workspace/overview"
+    },
+    {
+      "source": "/ko/terminal/add-widgets",
+      "destination": "/workspace/add-widget"
+    },
+    {
+      "source": "/ko/terminal/arrange",
+      "destination": "/workspace/arrange"
+    },
+    {
+      "source": "/ko/terminal/link-markets",
+      "destination": "/workspace/linking"
+    },
+    {
+      "source": "/ko/terminal/widgets",
+      "destination": "/widgets/overview"
+    },
+    {
+      "source": "/ko/terminal/trade-widgets",
+      "destination": "/widgets/trading"
+    },
+    {
+      "source": "/ko/terminal/market-widgets",
+      "destination": "/widgets/market"
+    },
+    {
+      "source": "/ko/terminal/derivatives",
+      "destination": "/widgets/derivatives"
+    },
+    {
+      "source": "/ko/terminal/liquidations",
+      "destination": "/widgets/liquidations"
+    },
+    {
+      "source": "/ko/terminal/wallet-widgets",
+      "destination": "/widgets/smart-money"
+    },
+    {
+      "source": "/ko/terminal/spot-widgets",
+      "destination": "/widgets/meme-spot"
+    },
+    {
+      "source": "/ko/terminal/risk-widgets",
+      "destination": "/widgets/risk"
+    },
+    {
+      "source": "/ko/terminal/assistant",
+      "destination": "/island/overview"
+    },
+    {
+      "source": "/ko/terminal/chart-tools",
+      "destination": "/island/chart-studies"
+    },
+    {
+      "source": "/ko/terminal/alerts",
+      "destination": "/island/alerts"
+    },
+    {
+      "source": "/ko/terminal/trading",
+      "destination": "/trading/order-ticket"
+    },
+    {
+      "source": "/ko/terminal/copy",
+      "destination": "/copy/find-traders"
+    },
+    {
+      "source": "/ko/terminal/manage-copy",
+      "destination": "/copy/start-and-manage"
+    },
+    {
+      "source": "/ko/terminal/solana",
+      "destination": "/trading/spot"
+    },
+    {
+      "source": "/ko/terminal/funding",
+      "destination": "/funds/deposit"
+    },
+    {
+      "source": "/ko/terminal/withdrawals",
+      "destination": "/funds/withdraw-and-transfer"
+    },
+    {
+      "source": "/ko/terminal/transfers",
+      "destination": "/funds/withdraw-and-transfer"
+    },
+    {
+      "source": "/ko/terminal/account",
+      "destination": "/account/overview"
+    },
+    {
+      "source": "/ko",
+      "destination": "/"
+    },
+    {
+      "source": "/ko/:slug*",
+      "destination": "/:slug*"
+    }
+  ]
 }

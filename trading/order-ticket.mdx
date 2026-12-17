@@ -1,0 +1,227 @@
+---
+title: "Order ticket"
+description: "Place perp orders on crypto and stock markets: order types, size, leverage, margin mode, TP/SL, the summary rows and every check before an order is sent."
+sidebarTitle: "Order ticket"
+---
+
+The order ticket places perpetual orders on Hyperliquid, for crypto and stock markets alike. It always trades the market on your **target chart**, so you change what you trade on the chart, not in the ticket. Every number under the form is worked out from the size you type, and nothing is sent until you press the button.
+
+## Open the ticket
+
+| From | What happens |
+|---|---|
+| The right side of the terminal | On wide screens the ticket is always docked on the right. Its header reads **Trade** with the market and **Target chart**. |
+| **Trade** or <kbd>O</kbd> | At 1,024 px wide or less, the ticket opens as a sheet. Close it with **Close order panel**. |
+| **Buy / Long** and **Sell / Short** on a chart | Opens the ticket as a popup titled **Order Ticket** on that chart's market, with the side already chosen. |
+| A row in the order book, or a price on the chart | Puts that price into the limit price. Side and size stay as they were. |
+| Island | Island can fill the ticket for you to review. See [Orders from Island](/island/orders). |
+| Your phone | The **Long** and **Short** bar opens the ticket as a bottom sheet. See [Phone](/mobile/phone). |
+
+To trade a different market, change the market on the chart, or open another chart's **More** menu and choose **Use as target chart**. When the ticket trades a market that no chart on the tab shows, its header reads **Not on a chart**. See [Link widgets to a chart](/workspace/linking).
+
+What you type stays in the ticket for 10 minutes while you switch panes in the same browser tab.
+
+### Before your first order
+
+| The button reads | What to do |
+|---|---|
+| **Sign in to trade** | Sign in. The button opens the sign-in window. |
+| **Deposit USDC to trade** | Your balance is empty. The button opens [Deposit](/funds/deposit). |
+| **Turn on trading** | Approve trading once. This press runs the approval only, never the order. |
+
+**Turn on trading** is a single approval for your account: Clypt's trading key and the 0.015% Clypt fee on perpetual fills. No funds move. You can revoke it on Hyperliquid at any time, and it lapses by itself after about 90 days. When it's on, the ticket reads "Trading is on. Check the order and press again." If it expires later, the ticket asks you to approve again before the next order.
+
+## The ticket, top to bottom
+
+<div className="cl-panel"><img className="cl-only-light" src="/images/trading/ticket.webp" alt="The order ticket: Trade BTC-USDC with Target chart, Market, Limit and Stop Market tabs, Buy/Long and Sell/Short, Available to trade, Size in USD with a percentage slider, Reduce Only, TP/SL, the summary rows and the order button" /><img className="cl-only-dark" src="/images/trading/ticket-dark.webp" alt="The order ticket in dark mode" /></div>
+<p className="cl-panel-cap">The ticket on a signed-out visit. Signed in, the button reads <b>Buy/Long</b> or <b>Sell/Short</b> and the summary rows fill in as you type a size.</p>
+
+| Part | What it is |
+|---|---|
+| Margin mode and leverage | Two pills, for example **Cross** and **10×**. Each opens its own popup. |
+| Order type | **Market**, **Limit**, and a third tab named after the advanced type you picked (**Stop Market** until you pick another). |
+| Side | **Buy/Long** or **Sell/Short**. Hidden for Trailing Stop. |
+| **Available to trade** | The largest order this side can place right now. A transfer icon beside it opens Transfer. |
+| **Current Position** | What you hold on this market, for example "0.0123 BTC · Long · \$1,234", or "0 BTC". |
+| Trigger, Price and type fields | Shown only for the order types that use them. |
+| **Size** | The amount, in USD or the coin, with a slider. |
+| Time in force | **GTC**, **IOC** or **ALO**. Limit tab only. |
+| **Reduce Only** and **TP/SL** | Two toggles. TP/SL opens a take-profit and a stop-loss price field. |
+| Summary | Six rows: Liq. price, Order value, Margin required, Est. fill, Slippage, Available after. |
+| Button | Places the order. The popup also has **Cancel**. |
+
+## Margin mode and leverage
+
+Margin mode and leverage are account settings on Hyperliquid, one pair per market. The ticket applies them with your next order on that market.
+
+<Warning>
+Both are locked while you hold a position on that market, and the pills read **Position open · margin settings locked**. Changing leverage would re-margin the open position, so close it first, or switch the chart to another market.
+</Warning>
+
+| Margin mode | What it means |
+|---|---|
+| **Cross** | Shared margin across positions. All cross positions use the same cross margin as collateral. If one is liquidated, your cross margin balance and the other cross positions can be lost with it. |
+| **Isolated** | Margin set per position. Each position risks only the margin you give it. When an isolated position's margin ratio reaches 100%, only that position is liquidated. You can add or remove margin later. See [Adjust margin](/trading/positions#adjust-margin). |
+
+Pick one and press **Confirm**. Press outside the popup or <kbd>Esc</kbd> to cancel.
+
+The **Leverage** popup shows the market's limit, for example "BTC · max 40×". Set any whole number from 1× to that limit with the slider or the value field, or press a preset: **2×**, **5×**, **10×** or **Max**. Presets above the market's limit are disabled. Press **Confirm 10×** (with your number) to apply it.
+
+Above your leverage warning level (25× unless you change it in [Settings](#trading-settings)), the pill turns to a warning colour and the popup tells you how far the market has to move against you to liquidate the position, for example "A 3.2% move liquidates you".
+
+## Order types
+
+The first two tabs are **Market** and **Limit**. The third tab opens a list of eight advanced types; hover any of them for a one-line explanation. Once you pick one, the tab shows its name.
+
+| Type | What it does | Fields |
+|---|---|---|
+| **Market** | Fills now against the order book. | **Size**. Bounded by your Max slippage setting (1% by default). |
+| **Limit** | Rests at your price until it fills or you cancel it. | **Price (USDC)** with a **Mid** button that snaps to the middle of the live book, **Size**, and time in force. |
+| **Scale** | Several limit orders spread between two prices, with the size split across them. | **Start (USDC)**, **End (USDC)**, **Orders** (2 to 40, 10 by default), **Size skew** (1 by default), **Size** as the total. |
+| **Stop Limit** | When the price reaches the trigger, a limit order goes up at your price. | **Trigger (USDC)**, **Price (USDC)**, **Size**. |
+| **Stop Market** | When the price reaches the trigger, it buys or sells at market. | **Trigger (USDC)**, **Size**. |
+| **Take Limit** | When the price moves in your favour to the trigger, a limit order goes up at your price. | **Trigger (USDC)**, **Price (USDC)**, **Size**. |
+| **Take Market** | When the price moves in your favour to the trigger, it fills at market. | **Trigger (USDC)**, **Size**. |
+| **TWAP** | Splits the order into small market slices, one every 30 seconds, over the time you set. | **Hours**, **Minutes** (30 minutes by default), **Randomize** (on by default), **Size**. |
+| **Trailing Stop** | A stop that follows the price up behind a long (down behind a short) and stays your distance behind it. | **Trail by** (**Percent** or **Dollars**) and **Trail**. No side and no size. |
+| **Chase** | A post-only limit order that keeps moving to the best price on the book until it fills. | **Max chase** (optional, in %), **Size**. |
+
+### Details by type
+
+- **Stop and take triggers.** A buy stop fires when the price rises through the trigger, a sell stop when it falls through it. A take works the other way: a buy take fires when the price falls to the trigger, a sell take when it rises to it. A trigger that is already on the wrong side of the market is refused before sending, because it would fire at once as a market order.
+- **Time in force** (Limit only). **GTC** (the default) rests on the book until it fills or you cancel it. **IOC** fills whatever crosses right now and cancels the rest. **ALO** only ever rests as a maker order: if it would cross the book on arrival, Hyperliquid rejects it instead of filling it.
+- **Scale.** **Size skew** is the last order's size divided by the first's: 1 splits evenly, 2 makes the last order twice the first. The readouts show **Average price**, **First → last order**, and **Fill at once**, the orders that are already past the current price and fill as soon as they are placed. Each order must be at least \$10.05.
+- **TWAP.** It runs from 5 minutes to 24 hours. **Runs for** shows the length and **Slices** shows the count and size of each slice, for example "60 × \$25". **Randomize** varies each slice's size a little so the pattern is harder to spot.
+- **Trailing Stop.** It protects the whole open position and closes it when hit, so it needs a position on this market. **Protects** shows which one, and **Stop starts at** shows the first stop price. It only ever moves in your favour. The button reads **Start trailing stop**.
+- **Chase.** It starts at the best bid (or best ask for a sell). Past the **Max chase** distance from where it started, it stops following and rests. It also stops following after 30 minutes.
+
+You can have at most 10 trailing stops and chases working at once. Running TWAPs, trailing stops and chases are listed in [Open Orders](/trading/positions#open-orders), where you can cancel them.
+
+## Size
+
+Type the size in **USD** or in the coin. Choose the unit from the menu beside the field. Either way, the order is sent in USD: a coin amount is converted at the live price.
+
+The slider below is labelled **% of capital**. Its stops at **0%**, **25%**, **50%**, **75%** and **100%** act as one-press sizes, and 100% equals **Available to trade**. If you hold the opposite side, a notch marks the size that closes your position.
+
+**Available to trade** is not your wallet balance. It's the largest order this side can place at your current leverage: your free collateral times leverage, less the taker fee set aside, plus the value of any opposite position the order would close. With **Reduce Only** on, it shows the amount you can close. Hover it for the breakdown.
+
+## Reduce Only and TP/SL
+
+**Reduce Only** caps the order at your position, so it can only shrink it and never open the other side. When you open the ticket to close a position, it's locked on.
+
+**TP/SL** adds a take-profit price and a stop-loss price to a new position. Type prices in USDC; a badge shows how far each is from the current price, and hovering a field shows the return on margin at your leverage, before fees. Both are placed as reduce-only triggers on Hyperliquid for the full position. Leave a field empty to skip that trigger.
+
+| Order type | TP/SL at entry |
+|---|---|
+| Market, Limit | Available, unless **Reduce Only** is on. |
+| Stop Limit, Stop Market, Take Limit, Take Market | Shown but disabled. Hyperliquid doesn't attach triggers to a trigger order, so set TP/SL on the position once it fills. |
+| Scale, TWAP, Trailing Stop, Chase | Hidden. |
+
+A take profit on a long must sit above the current price, and its stop below it; a short is the reverse. A price on the wrong side blocks the order. Quick presets based on your margin are in the [Position TP/SL](/trading/positions#set-tp-and-sl-on-a-position) editor once the position is open.
+
+## The summary rows
+
+The block under the form stays empty until you type a size ("Type a size — every number in this block derives from it."). Hover any row for its definition.
+
+| Row | What it shows |
+|---|---|
+| **Liq. price** | An estimate of the liquidation price for the position this order leaves you holding, from Hyperliquid's published maintenance-margin model. Once you hold the position, Hyperliquid's own figure replaces it. **no liq** means your collateral covers the position outright. |
+| **Order value** | The USD notional this order commits. The coin figure is that notional at the estimated fill price, rounded to the venue's size step. |
+| **Margin required** | Added exposure divided by leverage: the initial margin Hyperliquid locks for new exposure. A reduce posts nothing. A flip posts margin only on the part that opens the other way. |
+| **Est. fill** | The size-weighted average of the live book levels this order would consume. |
+| **Slippage** | The cost of crossing the book, measured against the mid. It turns amber past 0.15%. |
+| **Available after** | Your free collateral after the venue locks initial margin and takes the taker fee. |
+
+There is no separate fee row. The estimated taker fee is already taken out of **Available to trade**, **Available after** and the liquidation estimate. If your size is larger than the visible depth, a warning says the real fill may be worse than shown. For what you pay, see [Fees](/trading/fees).
+
+## Place the order
+
+The button reads **Buy/Long** or **Sell/Short** (or **Start trailing stop**), then **Placing…** while it sends. A notice confirms **Order filled** or **Order accepted**, with **View position** or **Check orders**.
+
+Some orders ask for a second press first:
+
+| When | What you see |
+|---|---|
+| A **Market** order of at least \$200 that is also at least 60% of **Available to trade** | The first press arms **Confirm — large BTC market order** (with your market). Press again to send. |
+| **Confirm before placing** is on in Settings | Every order arms **Confirm order** first. |
+| The order is opposite to your position and larger than it, without Reduce Only | A dialog, **This flips your position**, shows what you will be holding. Press **FLIP TO SHORT** (or LONG) or **CANCEL**. Hyperliquid holds one position per market, so the order closes yours and opens the rest on the other side. If you only meant to close, tick **Reduce Only**. |
+
+An armed confirm resets after 5 seconds, or as soon as you change anything.
+
+## Minimum order size
+
+Hyperliquid doesn't accept an order under \$10.05. The ticket checks this before sending: below the minimum the button stays blocked, nothing is sent, and your size is never rounded up for you. The same minimum applies to each order in a Scale, and to both the closed part and the remainder when you [partly close a position](/trading/positions#close-a-position).
+
+## Stock markets
+
+Stock perps (for example NVDA or TSLA) use the same ticket, the same order types and the same checks as crypto.
+
+- **One balance.** Crypto and stock markets trade from the same USDC balance, so there is nothing to move before a stock order. If your account still shows separate Crypto and Stocks balances, a stock order can only use the Stocks balance and an empty one shows **Transfer to TradeXYZ to trade**. See [One balance for crypto and stocks](/funds/withdraw-and-transfer#one-balance-for-crypto-and-stocks).
+- **Trading hours.** Stock perps keep trading when the US stock market is closed. If the venue closes a market, the order is refused with "The venue reports this market is closed."
+- **Prices** step on each market's own tick size.
+- **Fees** are priced differently from crypto. See [Stock perps](/trading/fees#stock-perps). When it works out **Available to trade** for a stock market, the ticket sets aside the higher exchange rate, so the figure can be slightly conservative.
+
+## Quick orders from Market Feed
+
+The **Market Feed** widget has **Long** and **Short** buttons beside each story. They open a small quick-order card for that market:
+
+- Order type: **Market**, **Limit** (rests at the best price on your side), **Chase** or **TWAP 5m**.
+- Four size buttons, **10%**, **25%**, **50%** and **Max** of what this side can open, shown in dollars. Pressing one places the order.
+- You then have 3 seconds to cancel ("Sending Market in 3s" with **Cancel**). <kbd>Esc</kbd> or a press outside also cancels. Nothing is sent until the countdown ends.
+
+A quick order never flips a position. If it would, it asks you to use the ticket.
+
+## Trading settings
+
+Open the account menu, choose **Settings**, then **Trading**.
+
+| Setting | Options | Default |
+|---|---|---|
+| **Fee tier** | Shows your tier and taker rate, for example "T0 · 0.060% taker", with **Details**. | — |
+| **Confirm before placing** | On or off. On makes every order need a second press. | Off |
+| **Default order type** | **Market** or **Limit**: the tab the ticket opens on. | Market |
+| **Max slippage** | **0.5%**, **1%** or **2%**. Applies to market orders only. Reduce-only orders always get at least 1%. | 1% |
+| **Leverage warning** | **10x**, **25x** or **50x**. | 25x |
+| **Show PnL as** | **\$**, **%** or **Both**, in the Positions table. | Both |
+| **Suggest a stop loss** | Whether Island adds a stop to the orders it prepares. | — |
+| **Order size** | The size Island uses for orders it prepares: **Ask each time**, **\$100** or **Last size**. | — |
+
+The first six are kept on this device. The two Island settings are saved to your account.
+
+## In the United States
+
+Visitors from the United States and its territories see the same ticket, but can't open new perp positions. The form stays visible under a notice, **Perps aren't available in the United States**: "You can still close or reduce open positions, and trade Spot." **Trade Spot** takes you to [Spot](/trading/spot). Reduce-only orders, closing, cancelling and TP/SL changes all still work.
+
+## Errors you may see
+
+The ticket checks your order before sending. When something blocks it, hover the button for the reason.
+
+| Message | What to do |
+|---|---|
+| Hyperliquid will not take an order under \$10.05. | Raise the size. |
+| That is more than the \$… this side can order right now — margin plus the taker fee. | Lower the size or raise leverage. |
+| Post-only (ALO) never crosses the book… | Move the price behind the best bid or ask, or switch to GTC. |
+| IOC cancels anything it cannot fill immediately… | Price it through the book, or switch to GTC to rest. |
+| A buy stop fires when the price moves up through the trigger… | The trigger is already past the market. Move it, or use a market order. |
+| A stop loss on a long has to sit below the market… | Move the TP or SL to the correct side of the current price. |
+| A scale is 2 to 40 orders. | Change **Orders**. |
+| Each of the orders must be at least \$10… | Raise the total or use fewer orders. |
+| A TWAP runs from 5 minutes to 24 hours. | Change the duration. |
+| A trailing stop protects an open position, and you hold no BTC. | Open a position first. |
+| Reduce-only, but you hold no BTC position… | Untick **Reduce Only** to open one. |
+| Your BTC position is long. A reduce-only order on this side would open exposure… | Switch sides to close. |
+| You already have 10 trailing stops and chase orders working. | Cancel one in Open Orders first. |
+| Available margin is insufficient. | Lower the size or add funds. |
+| The price moved beyond the order limit. | Check the current price and try again. |
+| The venue request limit was reached. | Wait a moment before trying again. |
+| Hyperliquid did not respond. Nothing was placed… | Try again. |
+| Trading permission expired… | Approve trading again, then place the order. |
+
+<Warning>
+If the connection drops while an order is in flight, the ticket says it may already be live at Hyperliquid. Check **Positions** before doing anything. Pressing the button again sends the same order under the same id, so it can only ever fill once.
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Positions and history" icon="table-list" href="/trading/positions">Close, protect and share what you hold.</Card>
+  <Card title="Fees" icon="receipt" href="/trading/fees">What a fill costs, by market and tier.</Card>
+</CardGroup>

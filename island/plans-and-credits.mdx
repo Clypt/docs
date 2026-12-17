@@ -1,0 +1,126 @@
+---
+title: "Plans and credits"
+description: "Island's Free, Pro and Elite plans, what a question costs in credits, what is always free, and how billing works."
+sidebarTitle: "Plans and credits"
+---
+
+Questions to Island are paid for in credits. Every plan, including Free, comes with an allowance. A quick answer uses about 10 credits and a typical research about 30. Alerts, chart studies and everything Island tells you on its own are free.
+
+<Frame caption="The plans window. Switch between monthly and annual billing at the top, and see your balance on the Credits tab.">
+  <img src="/images/island/plans.webp" alt="The plans window with Plans and Credits tabs, a Monthly or Annually switch marked Save 20%, and three cards: Free at $0 with 60 credits a day, Pro at $199 a month with 6,000 credits a month, and Elite at $399 a month with 20,000 credits a month" />
+</Frame>
+
+## Plans
+
+| | Free | Pro | Elite |
+|---|---|---|---|
+| **Monthly** | \$0 | \$199 a month | \$399 a month |
+| **Annually** | — | \$1,908 a year (\$159 a month) | \$3,828 a year (\$319 a month) |
+| **Credits** | 60 a day | 6,000 a month | 20,000 a month |
+| **Roughly** | About 2 researches a day | About 200 researches a month | About 650 researches a month |
+| **Model** | Default model | Pro model | Pro model |
+| **Morning brief** | — | Included | Included |
+| **Telegram alerts** | — | Included | Included |
+| **Trade review** | — | Included | Included |
+| **Questions per hour** | 20 | 60 | 120 |
+| **Questions per day** | 60 | 400 | 800 |
+| **Indicator alerts** | 1 | 10 | 30 |
+
+Annual billing saves 20%. On the annual plans you pay once for the year and the monthly credits arrive every month.
+
+**The Pro model** reasons more deeply. It thinks longer before it writes and reads the data in every answer and the morning brief more closely. An answer costs the same credits on either model.
+
+Some chart tools also read further on paid plans. In TRACE, the flow inspector, Free reads up to 14 candles within one day, and some buyer and seller details stay hidden. See [Chart studies](/island/chart-studies).
+
+## What costs credits
+
+Only answers to your questions use credits. The cost depends on how much of the crew works on it:
+
+| Part of an answer | Credits |
+|---|---|
+| Routing (Clypt reading your question) | 5 |
+| Each specialist that takes part | 5 |
+| A research report | 10 more |
+
+| Typical answer | Credits |
+|---|---|
+| A quick answer from one specialist | 10 |
+| A research answer with three specialists and a report | 30 |
+
+- **A failed answer is free.** An answer that fails or times out uses no credits. Only the work you actually receive is charged.
+- **Credits are held while Island works.** They show as **Held for answers in progress** and are released if the answer doesn't arrive.
+- **Short on credits.** Island trims the answer rather than refusing it: the report is dropped first, then specialists. The answer then says **A full report needs more credits** or **A fuller answer from more of the crew needs more credits**, with **See plans**.
+- **Out of credits.** Island tells you **There are not enough research credits for this question.** with **See plans**.
+
+## What is always free
+
+These never use credits, on any plan:
+
+- [Alerts](/island/alerts) you hand off, and everything they send you.
+- [Chart studies](/island/chart-studies) Island draws on your chart.
+- [Briefings](/island/briefings): the morning brief, liquidation warnings, coach warnings, trade and weekly reviews, discovery and smart money.
+- Opening widgets and workspace tabs when you ask. See [Terminal control](/island/terminal-control).
+
+## When credits refill
+
+- **Free:** 60 credits every day at 00:00 UTC.
+- **Pro and Elite:** your plan's credits every month. The **Credits** tab shows the next refill date.
+
+Unused plan credits don't carry over. Purchased credits and trading rewards never expire, and plan credits are always used first.
+
+On Pro and Elite, Clypt tells you when 10% of your plan's credits are left. Turn this off with **Low credits** in Account settings, under **Notifications**.
+
+## Question limits
+
+Separately from credits, each plan has a ceiling on questions per hour and per day (see the [plans table](#plans)). The hour and the day are counted in UTC.
+
+When you reach one, Island shows **You've used this hour's 20 questions** (or today's) with the time it opens again, for example **Opens again at 3:00 PM · in 23 min**. On Free and Pro it adds **See plans**.
+
+<div className="cl-panel cl-panel-wide"><img src="/images/island/question-cap.webp" alt="The question limit card: You've used this hour's 20 questions, opens again in 42 minutes, Pro allows 60 an hour, with Done and See plans" /></div>
+
+## See your balance
+
+You can check your credits in three places:
+
+- **Island's settings → Credits.** Open the chat room and press the gear. **Available assistant credits** splits into **Plan**, **Top-ups** and **Rewards**, with the next refill date. **How charges work** shows the cost of each part of an answer.
+- **The plans window → Credits.** **Available credits** lists **Today’s allowance** or **This month’s plan allowance**, **Purchased**, **Trading rewards** and **Held for answers in progress**.
+- **Account settings → Usage.** Open Account settings from the account menu in the header. **Usage** shows your balance, what is left of your allowance and the next refill.
+
+## Get more credits
+
+### Credit packs
+
+Packs of 500 and 2,000 credits are one-time purchases. Pack credits never expire and are used after your plan's credits. Buy them on the **Credits** tab of the plans window with **Add credits**.
+
+### Trading-fee rewards
+
+Trading on Clypt earns credits. Every \$0.40 in confirmed trading fees earns 1 credit. Rewards never expire.
+
+The **Trading rewards** section of Island's **Credits** tab shows how much more in fees earns your next credit and how many you have earned to date.
+
+## Subscribe, upgrade or cancel
+
+Open the plans window from any **See plans** or **Manage plan** button. **Manage plan** is also in Account settings, under **Plan & billing**, which opens from the **Plan** row of the account menu in the header.
+
+<Steps>
+  <Step title="Choose a plan">
+    Pick **Monthly** or **Annually**, then press **Start Pro** or **Start Elite** (or **Upgrade to** on a paid plan).
+  </Step>
+  <Step title="Pay on Stripe">
+    Checkout opens in a new tab on Stripe. The plans window says **Checkout continues in a new tab.** and updates as soon as the payment is confirmed.
+  </Step>
+  <Step title="Start asking">
+    When the payment clears you see **Payment complete · your plan is active.** Your new credits are available at once.
+  </Step>
+</Steps>
+
+**Discount codes.** If you have a code, enter it on Stripe's checkout page. Codes work on your first subscription only, not on renewals, credit packs or an account that has paid before.
+
+**Upgrading** starts the new plan today at its full price. Your old plan stops renewing and keeps working, with its credits, until its end date. Unused time isn't refunded.
+
+**Billing and cancelling** live in Account settings (from the account menu in the header), under **Plan & billing**: **Manage plan**, your payment method (**Update**), **Billing details** (**Edit**), **Invoices** and **Cancel plan**. These open Stripe's billing page in a new tab. When you cancel, you keep your plan until the end of the period you paid for, then move to Free.
+
+<CardGroup cols={2}>
+  <Card title="Fees" icon="percent" href="/trading/fees">Trading fees, and how they earn credits.</Card>
+  <Card title="Account overview" icon="user" href="/account/overview">Plan & billing, usage and your other account settings.</Card>
+</CardGroup>

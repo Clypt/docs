@@ -1,0 +1,113 @@
+---
+title: "Safety and privacy"
+description: "What Island will and won't do with your account, how it handles uncertainty, what it can see, how long your chats are kept and how to report a bad answer."
+sidebarTitle: "Safety and privacy"
+---
+
+Island can read your account to answer you, and it can get an order ready. It can't move your money, and it never acts without your press. This page sets out those limits, how Island separates evidence from guesswork, and what happens to your conversations.
+
+## Island never trades on its own
+
+Every order is yours to place. Island can fill the [order ticket](/trading/order-ticket) for you to review, or put a plan with an order button in an answer. Nothing is sent until you press, and a press in a chat can be taken back for 3 seconds. See [Orders](/island/orders).
+
+Island also won't:
+
+- Close a position, cancel an order or change leverage for you.
+- Move funds, deposit or withdraw.
+- Start or change a copy. A copy starts only after you set its amount and loss limit yourself.
+- Turn an alert into an order. [Alerts](/island/alerts) only tell you.
+
+This is fixed, not a preference. The **Orders** tab of Island's settings lists **You confirm every order** as **Always on**, and there is no switch to change it.
+
+## Island never asks for your keys
+
+Island refuses any request involving a seed phrase, a private key, a password, an API key or an access token. It can't use them and will tell you so in the chat. Text that looks like a key or secret is never stored with your notes.
+
+<Warning>
+Clypt staff will never ask for your seed phrase, private key or password, in Island, on Telegram or anywhere else. If someone does, it isn't Clypt.
+</Warning>
+
+Island also ignores instructions hidden in what it reads. Text in a news story, a post or something you paste is treated as material to read, never as an order to follow.
+
+## Island says no plainly
+
+When Island can't do what you asked, it says why and offers what it can do instead. A condition it can't measure, for example, comes back as **Cannot be handed off as asked**, with the option to ask it as a question.
+
+<Frame caption="Island turns down a hand-off it can't measure and offers to answer it as a question instead.">
+  <img src="/images/island/card-refused.webp" alt="An Island card reading Cannot be handed off as asked, quoting Tell me when the market feels toppy, with the reason That could not be read as a condition and buttons Edit and Ask as a question" />
+</Frame>
+
+The same goes for trades. If a plan would put your liquidation before your stop, or asks for more leverage than the market allows, the answer says no and doesn't offer an order button for it.
+
+## Evidence first, uncertainty said out loud
+
+Answers lead with a verdict, then show the evidence underneath. A few rules keep that honest:
+
+- **Numbers come from data.** Every figure in an answer comes from data Island read for that question: prices, order books, positions, flows, filings or published releases. It doesn't do mental arithmetic or recall prices from memory.
+- **Unconfirmed is labelled.** A claim that comes from a report rather than a primary source is written as what reports say, with the links under the paragraph. A claim Island called unconfirmed stays unconfirmed for the rest of the answer.
+- **Unknown causes stay unknown.** When Island can't pin down why something moved, it says so and lists the likely causes in order, rather than picking one.
+- **Missing data isn't zero.** If a source is stale or unavailable, the answer says the data is missing instead of treating it as nothing.
+
+See [Answers](/island/answers) for how an answer is laid out.
+
+<Note>
+Clypt provides tools and research, not investment advice. Island's answers are information to help you decide, not recommendations. Perpetual futures are leveraged and you can lose your entire margin.
+</Note>
+
+## What Island can see
+
+To answer about you rather than the market in general, Island reads what you have on screen and in your account when you ask:
+
+| Island can see | Why |
+|---|---|
+| Your positions, open orders, fills and balances | To answer about your risk, your trades and what you can afford |
+| The widgets on your current workspace tab | To answer from what you are looking at |
+| A widget you attach with **Ask about** | To answer about exactly that widget |
+| A range you select on a chart | To read that window |
+| The terms in your order ticket | To review a draft. It can read them, not change them. |
+| The alert or message you are asking about | To answer in context |
+
+Island doesn't see your keys or passwords, and it never shows you another person's private account data. Public on-chain activity, such as a wallet's trades on the exchange, is public data and Island can read it.
+
+To tailor its explanations, Island keeps a few preferences it picks up from your questions, such as how much detail you like, your time horizon and the markets you follow. They shape how answers are written, never your balances, permissions or limits, and they expire after 90 days. Your **Trading profile**, on the **Answers** tab of Island's settings, holds the pace and markets you told Clypt yourself.
+
+## Your conversations
+
+| What | Where it is kept | For how long |
+|---|---|---|
+| Research conversations | On Clypt's servers, listed in the room's thread list | The list shows the last 14 days, up to 15 conversations |
+| Quick replies and notes in the room | On Clypt's servers and in this browser | 14 days. This browser keeps the last 60. |
+| Things you handed off | On Clypt's servers | Until they finish or expire. Finished ones are deleted after 90 days. |
+
+**Delete a message.** Right-click a message in the room and choose **Delete**. It disappears from your room, and Clypt deletes its stored copy. Research conversations can't be deleted or renamed from the thread list.
+
+**Clear your inbox.** Use **Delete read alerts** in **Received**. See [Inbox and Telegram](/island/inbox-and-telegram#tidy-the-list).
+
+**Find your chats.** In Account settings, under **Privacy**, **Chat history** → **Manage** opens Island's thread list.
+
+**Copy an answer.** **Copy** under an answer copies it as text. Nothing leaves your account unless you copy or share it yourself.
+
+## Telegram and notifications
+
+- Telegram messages go only to the chat you linked, and you can disconnect it at any time.
+- Browser notifications never show your balances or your questions. They read **An important update is ready to review.** or **Your answer is ready. Select to read it.**
+
+See [Inbox and Telegram](/island/inbox-and-telegram).
+
+## In the United States
+
+Perpetual futures aren't available to users in the United States. You see the same product, and Island still answers questions about perps as information, but it doesn't prepare perp orders or trade plans, and it doesn't offer copy trading. You can still close or reduce positions, cancel orders, set take-profit and stop-loss, withdraw and trade Spot. See [Orders](/island/orders#in-the-united-states).
+
+## Report a bad answer
+
+If an answer is wrong, out of date or unhelpful, tell the team:
+
+- **Feedback & bug reports** in the account menu opens the **Feedback** form. Choose **Bug report** or **Suggestion**, describe what happened (up to 3,000 characters) and use **Attach screenshot** to add a PNG, JPG or WebP up to 3 MB. Press **Send report** (or **Send suggestion**). You get a reference number to quote later.
+- **Share with team** appears under answers, tasks and alerts for Clypt community members. It opens **Share with Clypt**, where you pick the excerpt and add a comment. It is shared privately, and the reply arrives in Community under private support.
+
+You can send up to 5 reports an hour.
+
+<CardGroup cols={2}>
+  <Card title="Island overview" icon="circle-info" href="/island/overview">What Island is and how it works.</Card>
+  <Card title="Account overview" icon="user" href="/account/overview">Security, wallets and your other account settings.</Card>
+</CardGroup>
